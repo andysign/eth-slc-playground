@@ -13,3 +13,42 @@ All the details about hos the AccordProject work are presented in:
 * The second Accord write-up - Markus: **[digicatapult.atlassian.net/wiki/spaces/DS1/pages/2725019662/Wayl-Ease+Smart+Legal+Contract+Markdown+Research](https://digicatapult.atlassian.net/wiki/spaces/DS1/pages/2725019662/Wayl-Ease+Smart+Legal+Contract+Markdown+Research)**
 
 ---
+
+## Ethereum Smart Legal Contracts Playground: Background
+
+According to the **[official AccordProject documentation](https://docs.accordproject.org/)**, the usual composition of a SLC is as follows:
+
+```
+.
+|
+|- text/
+|- text/grammar.tem.md ( the grammar or the contract template )
+|- text/sample.md ( the human readable MD contract )
+|- model/
+|- model/model.cto ( AND other optional CTOs - the data model or types )
+|- logic/
+|- logic/logic.ergo ( OR logic/logic.js - the actual SLC logic )
+|- data.json ( Deal Data/Points JSON - all specific entities defined in using double quotes in the contract )
+```
+
+The idea in here is to strip out the LOGIC which is normally written in Ergo or JS ( because Ergo is not well documented while JS is not fully deterministic ) and add in its place a simple Solidity contract ( or _AssemblyScript / Rust / Ink_ ).
+
+In addition this prototype should include some cryptographic guarantees as in the **Deal Data JSON** will be cryptographically co-signed by both **Alice** and **Bob**. The Deal Data JSON should be modified to include a pointer to the place on the chain where the **template** ( **grammar.tem.md** ) is stored. The template will include two pointers to the place on the chain where the **logic** ( **`SOL`** ) is stored plus the place where the model ( **`CTO`** ) is located, respectively.
+
+The new composition of our custom SLC is as follows:
+
+```
+.
+|
+|- text/
+|- text/grammar.tem.md ( the grammar or the contract template )
+|- text/sample.md ( could be derived by combining data, cto and tem.md )
+|- model/
+|- model/model.cto ( just one CTO file for now )
+|- contracts/ ~~logic~~
+|- contracts/Logic.sol ( the actual SLC logic )
+|- data.json ( Deal Data/Points JSON - all specific entities in the contract )
+|- data-signed.json ( Deal Data/Points JSON - all specific entities plus the template address plus crypto signature(s) )
+```
+
+---
