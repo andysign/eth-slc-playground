@@ -52,3 +52,29 @@ The new composition of our custom SLC is as follows:
 ```
 
 ---
+
+## Ethereum Smart Legal Contracts Playground: Running the Dev Node
+
+To run Geth in DEV solo mode, use the following:
+
+Just to make sure clean the data folder:
+
+```sh
+./scripts/geth-cleanup.sh
+```
+
+Prepare the dev node:
+
+```sh
+./scripts/geth-prepare.sh
+```
+
+Run the dev node:
+
+```sh
+./scripts/geth-start-console.sh
+```
+
+---
+
+---
