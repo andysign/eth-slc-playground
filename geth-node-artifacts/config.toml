@@ -8,10 +8,6 @@ SnapDiscoveryURLs = []
 Preimages = false
 EnablePreimageRecording = false
 
-[Eth.Ethash]
-PowMode = 0
-NotifyFull = false
-
 [Node]
 DataDir = "geth-data"
 UseLightweightKDF = true
