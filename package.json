@@ -1,0 +1,21 @@
+{
+  "name": "eth-slc-playground",
+  "version": "0.0.1",
+  "description": "Ethereum Smart Legal Contracts Playground",
+  "main": "index.js",
+  "scripts": {
+    "clear": "$(npm root)/.bin/hardhat clean",
+    "compile:w-cache": "$(npm root)/.bin/hardhat compile",
+    "compile": "npm run compile:w-cache",
+    "hhnode:localhost": "$(npm root)/.bin/hardhat node --hostname 127.0.0.1",
+    "hhnode": "npm run hhnode:localhost",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "ethers": "6.13.4",
+    "hardhat": "2.18.3"
+  },
+  "keywords": [],
+  "author": "AB",
+  "license": "ISC"
+}

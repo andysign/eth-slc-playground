@@ -1,4 +1,4 @@
-ln -s geth-$(uname -s)-$(uname -m) geth;
+ln -sf geth-$(uname -s)-$(uname -m) geth;
 ./geth --config geth-node-artifacts/config.toml \
        --dev \
        --datadir geth-data/ \

@@ -53,7 +53,17 @@ The new composition of our custom SLC is as follows:
 
 ---
 
-## Ethereum Smart Legal Contracts Playground: Running the Dev Node
+## Ethereum Smart Legal Contracts Playground: Install Dependencies
+
+To install the required NPMs just run the usual:
+
+```sh
+npm install
+```
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Running With the Dev Node
 
 To run Geth in DEV solo mode, use the following:
 
@@ -72,7 +82,35 @@ Prepare the dev node:
 Run the dev node:
 
 ```sh
-./scripts/geth-start-console.sh
+./scripts/geth-start.sh
+```
+
+**Note**: Alternatively you can run **`./scripts/geth-start-console.sh`**.
+
+Run the deployer script:
+
+```sh
+./scripts/deployer.js
+```
+
+This should output something like:
+
+**`Deployed at:  0x1234567890123456789012345678901234567890`**
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Running With the HH Node
+
+To run the HH built-in node, use the following:
+
+```sh
+npm run hhnode
+```
+
+Then in a separate terminal run:
+
+```sh
+npm run compile && ./scripts/deployer.js
 ```
 
 ---
