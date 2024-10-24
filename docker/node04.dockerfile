@@ -26,7 +26,7 @@ SHELL ["/bin/bash", "-c"]
 RUN mkdir -p node04
 
 # Building: 1st Time: Step 2: Create a node specific environment file (.env) that has account and node info and move it to the root folder
-COPY ./.env.node04 /root/.env
+COPY ./docker/.env.node04 /root/.env
 
 # Building: 1st Time: Step 3: Importing the corresponding account of the node with password
 RUN source .env && \
