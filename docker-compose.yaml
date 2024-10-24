@@ -1,0 +1,111 @@
+# docker-compose down --remove-orphans -v && docker-compose up --build -d
+version: "3.8"
+
+services:
+
+  node01:
+    hostname: node01
+    container_name: node01
+    build:
+      context: .
+      dockerfile: node01.dockerfile
+    ports:
+      - "0.0.0.0:8541:8541"
+    image: geth-poa-node01
+    volumes: [ "node01-data:/root/node01" ]
+    restart: unless-stopped
+    networks:
+      test:
+        ipv4_address: 172.30.0.101
+
+  node02:
+    hostname: node02
+    container_name: node02
+    build:
+      context: .
+      dockerfile: node02.dockerfile
+    ports:
+      - "0.0.0.0:8542:8542"
+    image: geth-poa-node02
+    volumes: [ "node02-data:/root/node02" ]
+    restart: unless-stopped
+    networks:
+      test:
+        ipv4_address: 172.30.0.102
+
+  node03:
+    hostname: node03
+    container_name: node03
+    build:
+      context: .
+      dockerfile: node03.dockerfile
+    ports:
+      - "0.0.0.0:8543:8543"
+    image: geth-poa-node03
+    volumes: [ "node03-data:/root/node03" ]
+    restart: unless-stopped
+    networks:
+      test:
+        ipv4_address: 172.30.0.103
+
+  node04:
+    hostname: node04
+    container_name: node04
+    build:
+      context: .
+      dockerfile: node04.dockerfile
+    ports:
+      - "0.0.0.0:8544:8544"
+    image: geth-poa-node04
+    volumes: [ "node04-data:/root/node04" ]
+    restart: unless-stopped
+    networks:
+      test:
+        ipv4_address: 172.30.0.104
+
+  node05:
+    hostname: node05
+    container_name: node05
+    build:
+      context: .
+      dockerfile: node05.dockerfile
+    ports:
+      - "0.0.0.0:8545:8545"
+    image: geth-poa-node05
+    volumes: [ "node05-data:/root/node05" ]
+    restart: unless-stopped
+    networks:
+      test:
+        ipv4_address: 172.30.0.105
+
+  # ethstats-server:
+  #   hostname: ethstats-server
+  #   container_name: ethstats-server
+  #   build:
+  #     context: .
+  #     dockerfile: ethstats.dockerfile
+  #   ports:
+  #     - "0.0.0.0:3000:3000"
+  #   image: ethstats-server
+  #   volumes: [ "ethstats-data:/ethstats-server" ]
+  #   restart: unless-stopped
+  #   networks:
+  #     test:
+  #       ipv4_address: 172.30.0.100
+
+volumes:
+  node01-data:
+  node02-data:
+  node03-data:
+  node04-data:
+  node05-data:
+  # ethstats-data:
+
+networks:
+  test:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+# docker-compose logs node01 node02 node03 node04 node05 -f
+# watch -ct docker-compose logs node01 node02 node03 node04 node05 --tail 5
