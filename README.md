@@ -85,7 +85,7 @@ Run the dev node:
 ./scripts/geth-start.sh
 ```
 
-**Note**: Alternatively you can run **`./scripts/geth-start-console.sh`**.
+**Note**: Alternatively you can run **`./scripts/geth-console.sh`**.
 
 Compile the smart contract:
 
