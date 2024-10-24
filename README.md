@@ -87,6 +87,12 @@ Run the dev node:
 
 **Note**: Alternatively you can run **`./scripts/geth-start-console.sh`**.
 
+Compile the smart contract:
+
+```sh
+npm run compile
+```
+
 Run the deployer script:
 
 ```sh
@@ -112,6 +118,18 @@ Then in a separate terminal run:
 ```sh
 npm run compile && ./scripts/deployer.js
 ```
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Running The Tests
+
+To run the tests, use the following:
+
+```sh
+npm run test
+```
+
+Alternatively you can run the test in using two terminals: in terminal ONE run **`npm run hhnode`** and in terminal TWO run **`npm run test:solo`**.
 
 ---
 
