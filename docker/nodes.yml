@@ -1,5 +1,4 @@
 # docker-compose down --remove-orphans -v && docker-compose up --build -d
-version: "3.8"
 
 services:
 
@@ -123,9 +122,10 @@ volumes:
 
 networks:
   test:
+    name: geth-cluster
     ipam:
       config:
         - subnet: 172.30.0.0/24
 
-# docker-compose logs node01 node02 node03 node04 node05 -f
-# watch -ct docker-compose logs node01 node02 node03 node04 node05 --tail 5
+# docker compose logs node01 node02 node03 node04 node05 -f
+# watch -ct docker compose logs node01 node02 node03 node04 node05 --tail 5
