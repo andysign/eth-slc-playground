@@ -8,7 +8,11 @@ services:
     container_name: node01
     build:
       context: .
-      dockerfile: node01.dockerfile
+      dockerfile: ../Dockerfile
+      args:
+        NODE_ID: "01"
+        NODE_IP: "1"
+        ENV_FILE: ".env.node01"
     ports:
       - "0.0.0.0:8541:8541"
     image: geth-poa-node01
@@ -23,7 +27,11 @@ services:
     container_name: node02
     build:
       context: .
-      dockerfile: node02.dockerfile
+      dockerfile: ../Dockerfile
+      args:
+        NODE_ID: "02"
+        NODE_IP: "2"
+        ENV_FILE: ".env.node02"
     ports:
       - "0.0.0.0:8542:8542"
     image: geth-poa-node02
@@ -38,7 +46,11 @@ services:
     container_name: node03
     build:
       context: .
-      dockerfile: node03.dockerfile
+      dockerfile: ../Dockerfile
+      args:
+        NODE_ID: "03"
+        NODE_IP: "3"
+        ENV_FILE: ".env.node03"
     ports:
       - "0.0.0.0:8543:8543"
     image: geth-poa-node03
@@ -53,7 +65,11 @@ services:
     container_name: node04
     build:
       context: .
-      dockerfile: node04.dockerfile
+      dockerfile: ../Dockerfile
+      args:
+        NODE_ID: "04"
+        NODE_IP: "4"
+        ENV_FILE: ".env.node04"
     ports:
       - "0.0.0.0:8544:8544"
     image: geth-poa-node04
@@ -68,7 +84,11 @@ services:
     container_name: node05
     build:
       context: .
-      dockerfile: node05.dockerfile
+      dockerfile: ../Dockerfile
+      args:
+        NODE_ID: "05"
+        NODE_IP: "5"
+        ENV_FILE: ".env.node05"
     ports:
       - "0.0.0.0:8545:8545"
     image: geth-poa-node05
