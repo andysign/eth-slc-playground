@@ -34,7 +34,7 @@ ENV NODE_IP=${NODE_IP}
 ENV ENV_FILE=${ENV_FILE}
 
 # Step 1: Create a root folder for the node
-RUN mkdir -p node${NODE_ID}
+RUN mkdir -p node
 
 # Step 2: Copy the node-specific environment file
 COPY ${ENV_FILE} /root/.env
@@ -44,16 +44,16 @@ RUN <<EOF
     set -ex
     source .env
     export VARNAME=PRIVKEY$NODE_ID
-    ./geth --datadir node${NODE_ID} account import --password <(echo) <(echo ${!VARNAME})
+    ./geth --datadir node account import --password <(echo) <(echo ${!VARNAME})
 EOF
 
 # Step 4: Set up the node's key
 RUN <<EOF
     set -ex
     source .env
-    mkdir -p node${NODE_ID}/geth
+    mkdir -p node/geth
     export TEMP=NODEKEY$NODE_ID
-    echo ${!TEMP} >> node${NODE_ID}/geth/nodekey
+    echo ${!TEMP} >> node/geth/nodekey
 EOF
 
 # Step 5: Create a static JSON file for the peer nodes
@@ -66,7 +66,7 @@ RUN <<EOF
     echo "StaticNodes = [" >> config.toml
     echo $ARRAY >> config.toml
     echo "]" >> config.toml
-    mv config.toml node${NODE_ID}
+    mv config.toml node
 EOF
 
 # Step 6: Copy the genesis template
@@ -86,50 +86,48 @@ RUN <<EOF
 EOF
 
 # Step 8: Initialize the node
-RUN ./geth init --datadir node${NODE_ID} genesis.json
+RUN ./geth init --datadir node genesis.json
 
 # Create a node-specific start script
 RUN <<EOF
     set -ex
     source .env
     export VARNAME1="ADDRESS${NODE_ID}"
-    touch start${NODE_ID}.sh
-    chmod +x start${NODE_ID}.sh
-    echo "touch /tmp/pwd && ./geth \\" >> start${NODE_ID}.sh
-    echo "  --datadir=node${NODE_ID} \\" >> start${NODE_ID}.sh
-    echo "  --syncmode \"full\" \\" >> start${NODE_ID}.sh
-    echo "  --port 3031${NODE_IP} \\" >> start${NODE_ID}.sh
-    echo "  --networkid 20230901 \\" >> start${NODE_ID}.sh
-    echo "  --identity ${NODE_ID} \\" >> start${NODE_ID}.sh
-    echo "  --miner.gasprice 0 \\" >> start${NODE_ID}.sh
-    echo "  --miner.gaslimit 30000000 \\" >> start${NODE_ID}.sh
-    echo "  --http \\" >> start${NODE_ID}.sh
-    echo "  --http.addr 0.0.0.0 \\" >> start${NODE_ID}.sh
-    echo "  --http.corsdomain \"*\" \\" >> start${NODE_ID}.sh
-    echo "  --http.port 854${NODE_IP} \\" >> start${NODE_ID}.sh
-    echo "  --authrpc.port 855${NODE_IP} \\" >> start${NODE_ID}.sh
-    echo "  --http.vhosts \"*\" \\" >> start${NODE_ID}.sh
-    echo "  --http.api admin,clique,debug,eth,miner,net,personal,rpc,txpool,web3 \\" >> start${NODE_ID}.sh
-    echo "  --mine \\" >> start${NODE_ID}.sh
-    echo "  --gpo.ignoreprice 0 \\" >> start${NODE_ID}.sh
-    echo "  --allow-insecure-unlock \\" >> start${NODE_ID}.sh
-    echo "  --rpc.enabledeprecatedpersonal \\" >> start${NODE_ID}.sh
-    echo "  --unlock ${!VARNAME1} \\" >> start${NODE_ID}.sh
-    echo "  --miner.etherbase ${!VARNAME1} \\" >> start${NODE_ID}.sh
-    echo "  --maxpeers 4 \\" >> start${NODE_ID}.sh
-    echo "  --nodiscover \\" >> start${NODE_ID}.sh
-    echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start${NODE_ID}.sh
-    echo "  --config node${NODE_ID}/config.toml \\" >> start${NODE_ID}.sh
-    echo "  --password /tmp/pwd \$1" >> start${NODE_ID}.sh
+    touch start.sh
+    chmod +x start.sh
+    echo "touch /tmp/pwd && ./geth \\" >> start.sh
+    echo "  --datadir=node \\" >> start.sh
+    echo "  --syncmode \"full\" \\" >> start.sh
+    echo "  --port 3031${NODE_IP} \\" >> start.sh
+    echo "  --networkid 20230901 \\" >> start.sh
+    echo "  --identity ${NODE_ID} \\" >> start.sh
+    echo "  --miner.gasprice 0 \\" >> start.sh
+    echo "  --miner.gaslimit 30000000 \\" >> start.sh
+    echo "  --http \\" >> start.sh
+    echo "  --http.addr 0.0.0.0 \\" >> start.sh
+    echo "  --http.corsdomain \"*\" \\" >> start.sh
+    echo "  --http.port 854${NODE_IP} \\" >> start.sh
+    echo "  --authrpc.port 855${NODE_IP} \\" >> start.sh
+    echo "  --http.vhosts \"*\" \\" >> start.sh
+    echo "  --http.api admin,clique,debug,eth,miner,net,personal,rpc,txpool,web3 \\" >> start.sh
+    echo "  --mine \\" >> start.sh
+    echo "  --gpo.ignoreprice 0 \\" >> start.sh
+    echo "  --allow-insecure-unlock \\" >> start.sh
+    echo "  --rpc.enabledeprecatedpersonal \\" >> start.sh
+    echo "  --unlock ${!VARNAME1} \\" >> start.sh
+    echo "  --miner.etherbase ${!VARNAME1} \\" >> start.sh
+    echo "  --maxpeers 4 \\" >> start.sh
+    echo "  --nodiscover \\" >> start.sh
+    echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start.sh
+    echo "  --config node/config.toml \\" >> start.sh
+    echo "  --password /tmp/pwd \$1" >> start.sh
 EOF
 
 # Ports: Expose the node's port and protocol dynamically
 EXPOSE 3031${NODE_IP} 3031${NODE_IP}/udp
 
-ENTRYPOINT ["sh", "-c", "/root/start${NODE_ID}.sh"]
+ENTRYPOINT ["sh", "-c", "/root/start.sh"]
 
 # docker network create --subnet=172.30.0.0/24 eth-slc-infra_test
 
 # docker run --rm -h node${NODE_ID} --name node${NODE_ID} -p 0.0.0.0:854${NODE_IP}:854${NODE_IP} --network eth-slc-infra_test --ip 172.30.0.10${NODE_IP}  geth-poa-node${NODE_ID}
-
-# echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start${NODE_ID}.sh && \
