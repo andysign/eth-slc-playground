@@ -4,8 +4,6 @@
 FROM alpine:3.13
 ## Optionally specify a specific platform image
 ## FROM --platform=linux/arm64 alpine:3.13@sha256:448028a5480dcea5eae6ed1442fb85a44921c41972a405987883aee3abdaf410
-## FROM --platform=linux/arm64 alpine:3.13
-## FROM alpine:3.13
 
 WORKDIR /root
 
@@ -35,7 +33,7 @@ ENV NODE_IP=${NODE_IP}
 RUN mkdir -p node
 
 # Step 2: Copy the node environment file
-COPY .nodes.env /root/.env
+COPY ./cluster/.env.nodes /root/.env
 
 # Step 3: Import the account of the node with a password
 RUN <<EOF
@@ -69,7 +67,7 @@ RUN <<EOF
 EOF
 
 # Step 6: Copy the genesis template
-COPY genesis-template.json /root/genesis-template.json
+COPY ./cluster/genesis-template.json /root/genesis-template.json
 
 # Step 7: Create the actual genesis file from the template
 RUN <<EOF
