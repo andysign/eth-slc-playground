@@ -118,6 +118,7 @@ RUN <<EOF
     echo "  --miner.etherbase ${!VARNAME1} \\" >> start${NODE_ID}.sh
     echo "  --maxpeers 4 \\" >> start${NODE_ID}.sh
     echo "  --nodiscover \\" >> start${NODE_ID}.sh
+    echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start${NODE_ID}.sh
     echo "  --config node${NODE_ID}/config.toml \\" >> start${NODE_ID}.sh
     echo "  --password /tmp/pwd \$1" >> start${NODE_ID}.sh
 EOF
