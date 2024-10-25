@@ -33,7 +33,7 @@ ENV NODE_IP=${NODE_IP}
 RUN mkdir -p node
 
 # Step 2: Copy the node environment file
-COPY ./cluster/.env.nodes /root/.env
+COPY .env.nodes /root/.env
 
 # Step 3: Import the account of the node with a password
 RUN <<EOF
@@ -67,7 +67,7 @@ RUN <<EOF
 EOF
 
 # Step 6: Copy the genesis template
-COPY ./cluster/genesis-template.json /root/genesis-template.json
+COPY genesis-template.json /root/genesis-template.json
 
 # Step 7: Create the actual genesis file from the template
 RUN <<EOF
