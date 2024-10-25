@@ -1,4 +1,4 @@
-# docker-compose down --remove-orphans -v && docker-compose up --build -d
+# docker compose down --remove-orphans -v && docker-compose up --build -d
 
 services:
 
@@ -11,7 +11,6 @@ services:
       args:
         NODE_ID: "01"
         NODE_IP: "1"
-        ENV_FILE: ".env.node01"
     ports:
       - "0.0.0.0:8541:8541"
     image: geth-poa-node01
@@ -30,7 +29,6 @@ services:
       args:
         NODE_ID: "02"
         NODE_IP: "2"
-        ENV_FILE: ".env.node02"
     ports:
       - "0.0.0.0:8542:8542"
     image: geth-poa-node02
@@ -49,7 +47,6 @@ services:
       args:
         NODE_ID: "03"
         NODE_IP: "3"
-        ENV_FILE: ".env.node03"
     ports:
       - "0.0.0.0:8543:8543"
     image: geth-poa-node03
@@ -68,7 +65,6 @@ services:
       args:
         NODE_ID: "04"
         NODE_IP: "4"
-        ENV_FILE: ".env.node04"
     ports:
       - "0.0.0.0:8544:8544"
     image: geth-poa-node04

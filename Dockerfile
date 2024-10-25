@@ -26,25 +26,23 @@ SHELL ["/bin/bash", "-c"]
 # Build-time arguments for dynamic node configuration
 ARG NODE_ID
 ARG NODE_IP
-ARG ENV_FILE
 
 # ENV is at runtime, ARG is buildtime
 ENV NODE_ID=${NODE_ID}
 ENV NODE_IP=${NODE_IP}
-ENV ENV_FILE=${ENV_FILE}
 
 # Step 1: Create a root folder for the node
 RUN mkdir -p node
 
-# Step 2: Copy the node-specific environment file
-COPY ${ENV_FILE} /root/.env
+# Step 2: Copy the node environment file
+COPY .nodes.env /root/.env
 
 # Step 3: Import the account of the node with a password
 RUN <<EOF
     set -ex
     source .env
-    export VARNAME=PRIVKEY$NODE_ID
-    ./geth --datadir node account import --password <(echo) <(echo ${!VARNAME})
+    export TEMP=PRIVKEY$NODE_ID
+    ./geth --datadir node account import --password <(echo) <(echo ${!TEMP})
 EOF
 
 # Step 4: Set up the node's key
@@ -64,7 +62,8 @@ RUN <<EOF
     echo "[Node.P2P]" >> config.toml
     echo "BootstrapNodes = []" >> config.toml
     echo "StaticNodes = [" >> config.toml
-    echo $ARRAY >> config.toml
+    export TEMP=ARRAY$NODE_ID
+    echo ${!TEMP} >> config.toml
     echo "]" >> config.toml
     mv config.toml node
 EOF
@@ -92,7 +91,7 @@ RUN ./geth init --datadir node genesis.json
 RUN <<EOF
     set -ex
     source .env
-    export VARNAME1="ADDRESS${NODE_ID}"
+    export TEMP="ADDRESS${NODE_ID}"
     touch start.sh
     chmod +x start.sh
     echo "touch /tmp/pwd && ./geth \\" >> start.sh
@@ -114,14 +113,16 @@ RUN <<EOF
     echo "  --gpo.ignoreprice 0 \\" >> start.sh
     echo "  --allow-insecure-unlock \\" >> start.sh
     echo "  --rpc.enabledeprecatedpersonal \\" >> start.sh
-    echo "  --unlock ${!VARNAME1} \\" >> start.sh
-    echo "  --miner.etherbase ${!VARNAME1} \\" >> start.sh
+    echo "  --unlock ${!TEMP} \\" >> start.sh
+    echo "  --miner.etherbase ${!TEMP} \\" >> start.sh
     echo "  --maxpeers 4 \\" >> start.sh
     echo "  --nodiscover \\" >> start.sh
-
     echo "  --config node/config.toml \\" >> start.sh
     echo "  --password /tmp/pwd \$1" >> start.sh
 EOF
+
+# Step 10: Clean up the unnecessary .env file
+RUN rm /root/.env
 
 # Ports: Expose the node's port and protocol dynamically
 EXPOSE 3031${NODE_IP} 3031${NODE_IP}/udp
