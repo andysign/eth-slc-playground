@@ -88,7 +88,7 @@ EOF
 # Step 8: Initialize the node
 RUN ./geth init --datadir node genesis.json
 
-# Create a node-specific start script
+# Step 9: Create a node-specific start script
 RUN <<EOF
     set -ex
     source .env
@@ -118,7 +118,7 @@ RUN <<EOF
     echo "  --miner.etherbase ${!VARNAME1} \\" >> start.sh
     echo "  --maxpeers 4 \\" >> start.sh
     echo "  --nodiscover \\" >> start.sh
-    echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start.sh
+
     echo "  --config node/config.toml \\" >> start.sh
     echo "  --password /tmp/pwd \$1" >> start.sh
 EOF
@@ -129,5 +129,8 @@ EXPOSE 3031${NODE_IP} 3031${NODE_IP}/udp
 ENTRYPOINT ["sh", "-c", "/root/start.sh"]
 
 # docker network create --subnet=172.30.0.0/24 eth-slc-infra_test
-
 # docker run --rm -h node${NODE_ID} --name node${NODE_ID} -p 0.0.0.0:854${NODE_IP}:854${NODE_IP} --network eth-slc-infra_test --ip 172.30.0.10${NODE_IP}  geth-poa-node${NODE_ID}
+
+## Put the following line back into Step 9 to reactivate Ethstats
+# echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start.sh
+

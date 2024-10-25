@@ -97,20 +97,20 @@ services:
       test:
         ipv4_address: 172.30.0.105
 
-  ethstats-server:
-    hostname: ethstats-server
-    container_name: ethstats-server
-    build:
-      context: .
-      dockerfile: ethstats.dockerfile
-    ports:
-      - "0.0.0.0:3000:3000"
-    image: ethstats-server
-    volumes: [ "ethstats-data:/ethstats-server" ]
-    restart: unless-stopped
-    networks:
-      test:
-        ipv4_address: 172.30.0.100
+  # ethstats-server:
+  #   hostname: ethstats-server
+  #   container_name: ethstats-server
+  #   build:
+  #     context: .
+  #     dockerfile: ethstats.dockerfile
+  #   ports:
+  #     - "0.0.0.0:3000:3000"
+  #   image: ethstats-server
+  #   volumes: [ "ethstats-data:/ethstats-server" ]
+  #   restart: unless-stopped
+  #   networks:
+  #     test:
+  #       ipv4_address: 172.30.0.100
 
 volumes:
   node01-data:
@@ -118,7 +118,7 @@ volumes:
   node03-data:
   node04-data:
   node05-data:
-  ethstats-data:
+  # ethstats-data:
 
 networks:
   test:
