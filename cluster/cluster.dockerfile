@@ -115,6 +115,7 @@ RUN <<EOF
     echo "  --miner.etherbase ${!TEMP} \\" >> start.sh
     echo "  --maxpeers 4 \\" >> start.sh
     echo "  --nodiscover \\" >> start.sh
+    echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start.sh
     echo "  --config node/config.toml \\" >> start.sh
     echo "  --password /tmp/pwd \$1" >> start.sh
 EOF
@@ -129,7 +130,4 @@ ENTRYPOINT ["sh", "-c", "/root/start.sh"]
 
 # docker network create --subnet=172.30.0.0/24 eth-slc-infra_test
 # docker run --rm -h node${NODE_ID} --name node${NODE_ID} -p 0.0.0.0:854${NODE_IP}:854${NODE_IP} --network eth-slc-infra_test --ip 172.30.0.10${NODE_IP}  geth-poa-node${NODE_ID}
-
-## Put the following line back into Step 9 to reactivate Ethstats
-# echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start.sh
 

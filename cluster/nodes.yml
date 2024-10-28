@@ -7,17 +7,17 @@ services:
     container_name: node01
     build:
       context: .
-      dockerfile: ../Dockerfile
+      dockerfile: cluster.dockerfile
       args:
         NODE_ID: "01"
         NODE_IP: "1"
     ports:
-      - "0.0.0.0:8541:8541"
+      - "8541:8541"
     image: geth-poa-node01
     volumes: [ "node01-data:/root/node" ]
     restart: unless-stopped
     networks:
-      test:
+      cluster:
         ipv4_address: 172.30.0.101
 
   node02:
@@ -25,17 +25,17 @@ services:
     container_name: node02
     build:
       context: .
-      dockerfile: ../Dockerfile
+      dockerfile: cluster.dockerfile
       args:
         NODE_ID: "02"
         NODE_IP: "2"
     ports:
-      - "0.0.0.0:8542:8542"
+      - "8542:8542"
     image: geth-poa-node02
     volumes: [ "node02-data:/root/node" ]
     restart: unless-stopped
     networks:
-      test:
+      cluster:
         ipv4_address: 172.30.0.102
 
   node03:
@@ -43,17 +43,17 @@ services:
     container_name: node03
     build:
       context: .
-      dockerfile: ../Dockerfile
+      dockerfile: cluster.dockerfile
       args:
         NODE_ID: "03"
         NODE_IP: "3"
     ports:
-      - "0.0.0.0:8543:8543"
+      - "8543:8543"
     image: geth-poa-node03
     volumes: [ "node03-data:/root/node" ]
     restart: unless-stopped
     networks:
-      test:
+      cluster:
         ipv4_address: 172.30.0.103
 
   node04:
@@ -61,17 +61,17 @@ services:
     container_name: node04
     build:
       context: .
-      dockerfile: ../Dockerfile
+      dockerfile: cluster.dockerfile
       args:
         NODE_ID: "04"
         NODE_IP: "4"
     ports:
-      - "0.0.0.0:8544:8544"
+      - "8544:8544"
     image: geth-poa-node04
     volumes: [ "node04-data:/root/node" ]
     restart: unless-stopped
     networks:
-      test:
+      cluster:
         ipv4_address: 172.30.0.104
 
   node05:
@@ -79,34 +79,19 @@ services:
     container_name: node05
     build:
       context: .
-      dockerfile: ../Dockerfile
+      dockerfile: cluster.dockerfile
       args:
         NODE_ID: "05"
         NODE_IP: "5"
         ENV_FILE: ".env.node05"
     ports:
-      - "0.0.0.0:8545:8545"
+      - "8545:8545"
     image: geth-poa-node05
     volumes: [ "node05-data:/root/node" ]
     restart: unless-stopped
     networks:
-      test:
+      cluster:
         ipv4_address: 172.30.0.105
-
-  # ethstats-server:
-  #   hostname: ethstats-server
-  #   container_name: ethstats-server
-  #   build:
-  #     context: .
-  #     dockerfile: ethstats.dockerfile
-  #   ports:
-  #     - "0.0.0.0:3000:3000"
-  #   image: ethstats-server
-  #   volumes: [ "ethstats-data:/ethstats-server" ]
-  #   restart: unless-stopped
-  #   networks:
-  #     test:
-  #       ipv4_address: 172.30.0.100
 
 volumes:
   node01-data:
@@ -114,14 +99,6 @@ volumes:
   node03-data:
   node04-data:
   node05-data:
-  # ethstats-data:
-
-networks:
-  test:
-    name: geth-cluster
-    ipam:
-      config:
-        - subnet: 172.30.0.0/24
 
 # docker compose logs node01 node02 node03 node04 node05 -f
 # watch -ct docker compose logs node01 node02 node03 node04 node05 --tail 5

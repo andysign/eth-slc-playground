@@ -2,5 +2,13 @@
 ## Docker Compose for a 5-node Geth cluster ######################################
 ##################################################################################
 
+networks:
+  cluster:
+    name: cluster
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+        
 include: 
     - ./cluster/nodes.yml
+    - ./cluster/stats.yml
