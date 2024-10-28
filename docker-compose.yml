@@ -11,4 +11,4 @@ networks:
         
 include: 
     - ./cluster/nodes.yml
-    - ./cluster/stats.yml
+    - ./ethstats/stats.yml
