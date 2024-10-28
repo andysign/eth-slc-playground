@@ -9,8 +9,7 @@ services:
       context: .
       dockerfile: cluster.dockerfile
       args:
-        NODE_ID: "01"
-        NODE_IP: "1"
+        NODE_NUMBER: "1"
     ports:
       - "8541:8541"
     image: geth-poa-node01
@@ -27,8 +26,7 @@ services:
       context: .
       dockerfile: cluster.dockerfile
       args:
-        NODE_ID: "02"
-        NODE_IP: "2"
+        NODE_NUMBER: "2"
     ports:
       - "8542:8542"
     image: geth-poa-node02
@@ -45,8 +43,7 @@ services:
       context: .
       dockerfile: cluster.dockerfile
       args:
-        NODE_ID: "03"
-        NODE_IP: "3"
+        NODE_NUMBER: "3"
     ports:
       - "8543:8543"
     image: geth-poa-node03
@@ -63,8 +60,7 @@ services:
       context: .
       dockerfile: cluster.dockerfile
       args:
-        NODE_ID: "04"
-        NODE_IP: "4"
+        NODE_NUMBER: "4"
     ports:
       - "8544:8544"
     image: geth-poa-node04
@@ -81,8 +77,7 @@ services:
       context: .
       dockerfile: cluster.dockerfile
       args:
-        NODE_ID: "05"
-        NODE_IP: "5"
+        NODE_NUMBER: "5"
         ENV_FILE: ".env.node05"
     ports:
       - "8545:8545"

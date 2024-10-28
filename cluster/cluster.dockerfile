@@ -22,12 +22,10 @@ RUN apk update && \
 SHELL ["/bin/bash", "-c"]
 
 # Build-time arguments for dynamic node configuration
-ARG NODE_ID
-ARG NODE_IP
+ARG NODE_NUMBER
 
 # ENV is at runtime, ARG is buildtime
-ENV NODE_ID=${NODE_ID}
-ENV NODE_IP=${NODE_IP}
+ENV NODE_NUMBER=${NODE_NUMBER}
 
 # Step 1: Create a root folder for the node
 RUN mkdir -p node
@@ -39,7 +37,7 @@ COPY .env.nodes /root/.env
 RUN <<EOF
     set -ex
     source .env
-    export TEMP=PRIVKEY$NODE_ID
+    export TEMP=PRIVKEY0$NODE_NUMBER
     ./geth --datadir node account import --password <(echo) <(echo ${!TEMP})
 EOF
 
@@ -48,7 +46,7 @@ RUN <<EOF
     set -ex
     source .env
     mkdir -p node/geth
-    export TEMP=NODEKEY$NODE_ID
+    export TEMP=NODEKEY0$NODE_NUMBER
     echo ${!TEMP} >> node/geth/nodekey
 EOF
 
@@ -60,7 +58,7 @@ RUN <<EOF
     echo "[Node.P2P]" >> config.toml
     echo "BootstrapNodes = []" >> config.toml
     echo "StaticNodes = [" >> config.toml
-    export TEMP=ARRAY$NODE_ID
+    export TEMP=ARRAY0$NODE_NUMBER
     echo ${!TEMP} >> config.toml
     echo "]" >> config.toml
     mv config.toml node
@@ -89,22 +87,22 @@ RUN ./geth init --datadir node genesis.json
 RUN <<EOF
     set -ex
     source .env
-    export TEMP="ADDRESS${NODE_ID}"
+    export TEMP="ADDRESS0$NODE_NUMBER"
     touch start.sh
     chmod +x start.sh
     echo "touch /tmp/pwd && ./geth \\" >> start.sh
     echo "  --datadir=node \\" >> start.sh
     echo "  --syncmode \"full\" \\" >> start.sh
-    echo "  --port 3031${NODE_IP} \\" >> start.sh
+    echo "  --port 3031${NODE_NUMBER} \\" >> start.sh
     echo "  --networkid 20230901 \\" >> start.sh
-    echo "  --identity ${NODE_ID} \\" >> start.sh
+    echo "  --identity 0$NODE_NUMBER \\" >> start.sh
     echo "  --miner.gasprice 0 \\" >> start.sh
     echo "  --miner.gaslimit 30000000 \\" >> start.sh
     echo "  --http \\" >> start.sh
     echo "  --http.addr 0.0.0.0 \\" >> start.sh
     echo "  --http.corsdomain \"*\" \\" >> start.sh
-    echo "  --http.port 854${NODE_IP} \\" >> start.sh
-    echo "  --authrpc.port 855${NODE_IP} \\" >> start.sh
+    echo "  --http.port 854$NODE_NUMBER \\" >> start.sh
+    echo "  --authrpc.port 855$NODE_NUMBER \\" >> start.sh
     echo "  --http.vhosts \"*\" \\" >> start.sh
     echo "  --http.api admin,clique,debug,eth,miner,net,personal,rpc,txpool,web3 \\" >> start.sh
     echo "  --mine \\" >> start.sh
@@ -115,7 +113,7 @@ RUN <<EOF
     echo "  --miner.etherbase ${!TEMP} \\" >> start.sh
     echo "  --maxpeers 4 \\" >> start.sh
     echo "  --nodiscover \\" >> start.sh
-    echo "  --ethstats node${NODE_ID}:secret@172.30.0.100:3000 \\" >> start.sh
+    echo "  --ethstats node0$NODE_NUMBER:secret@172.30.0.100:3000 \\" >> start.sh
     echo "  --config node/config.toml \\" >> start.sh
     echo "  --password /tmp/pwd \$1" >> start.sh
 EOF
@@ -124,10 +122,10 @@ EOF
 RUN rm /root/.env
 
 # Ports: Expose the node's port and protocol dynamically
-EXPOSE 3031${NODE_IP} 3031${NODE_IP}/udp
+EXPOSE 3031${NODE_NUMBER} 3031${NODE_NUMBER}/udp
 
 ENTRYPOINT ["sh", "-c", "/root/start.sh"]
 
 # docker network create --subnet=172.30.0.0/24 eth-slc-infra_test
-# docker run --rm -h node${NODE_ID} --name node${NODE_ID} -p 0.0.0.0:854${NODE_IP}:854${NODE_IP} --network eth-slc-infra_test --ip 172.30.0.10${NODE_IP}  geth-poa-node${NODE_ID}
+# docker run --rm -h node0$NODE_NUMBER --name node0$NODE_NUMBER -p 0.0.0.0:854$NODE_NUMBER:854$NODE_NUMBER --network eth-slc-infra_test --ip 172.30.0.10$NODE_NUMBER  geth-poa-node0$NODE_NUMBER
 
