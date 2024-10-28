@@ -1,0 +1,19 @@
+services:
+  
+  ethstats-server:
+    hostname: ethstats-server
+    container_name: ethstats-server
+    build:
+      context: .
+      dockerfile: ethstats.dockerfile
+    ports:
+      - "3000:3000"
+    image: ethstats-server
+    volumes: [ "ethstats-data:/ethstats-server" ]
+    restart: unless-stopped
+    networks:
+      cluster:
+        ipv4_address: 172.30.0.100
+
+volumes:
+  ethstats-data:
