@@ -2,21 +2,19 @@
 
 /**
  * Deploy contract to local Ethereum provider.
- *
- * @requires hre
- * @requires ethers
+ * usage: ./logic-integrator.js
  */
 
 const hre = require("hardhat");
 const { ethers } = require("ethers");
 
 const URL = "http://localhost:8545"; // Define constant for better readability
-const NAME = "Greeter"; // Name of the contract to deploy
+const NAME = "Logic"; // Name of the contract to deploy
 
-async function deployGreeter() {
+async function deployLogic() {
   try {
 
-    // Read artifact for Greeter contract
+    // Read artifact for Logic contract
     let artifact = null;
     try {
       artifact = hre.artifacts.readArtifactSync(NAME);
@@ -31,14 +29,14 @@ async function deployGreeter() {
     const signer = await provider.getSigner();
 
     // Create a contract instance and deploy it
-    const Greeter = new ethers.ContractFactory(abi, bytecode, signer);
-    const greeter = await Greeter.deploy();
-    console.log("Deployed at: ", greeter.target);
+    const Logic = new ethers.ContractFactory(abi, bytecode, signer);
+    const logic = await Logic.deploy();
+    console.log(logic.target);
 
   } catch (error) {
-      console.error("Error deploying Greeter:", error.message);
+      console.error("Error deploying Logic.sol:", error.message);
       process.exit(1); // Exit with a non-zero status code on error
   }
 }
 
-deployGreeter();
+deployLogic();

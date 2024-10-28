@@ -96,18 +96,22 @@ npm run compile
 Run the deployer script:
 
 ```sh
-./scripts/deployer.js
+./scripts/logic-integrator.js
+# AND
+echo HELLO > /tmp/test.txt
+./scripts/file-saver.js /tmp/test.txt
 ```
 
 This should output something like:
 
 **`Deployed at:  0x1234567890123456789012345678901234567890`**
+**`Deployed at:  0xFFF0123456789012345678901234567890012345`**
 
 ---
 
 ## Ethereum Smart Legal Contracts Playground: Running With the HH Node
 
-To run the HH built-in node, use the following:
+Alternatively, to run with the HH built-in node, use the following:
 
 ```sh
 npm run hhnode
@@ -116,7 +120,7 @@ npm run hhnode
 Then in a separate terminal run:
 
 ```sh
-npm run compile && ./scripts/deployer.js
+npm run compile && ./scripts/logic-integrator.js
 ```
 
 ---
