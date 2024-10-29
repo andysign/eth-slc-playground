@@ -4,9 +4,8 @@
   "description": "Ethereum Smart Legal Contracts Playground",
   "main": "index.js",
   "scripts": {
-    "clear": "$(npm root)/.bin/hardhat clean",
-    "compile:w-cache": "$(npm root)/.bin/hardhat compile",
-    "compile": "npm run compile:w-cache",
+    "clean": "$(npm root)/.bin/hardhat clean",
+    "compile": "$(npm root)/.bin/hardhat compile",
     "hhnode:localhost": "$(npm root)/.bin/hardhat node --hostname 127.0.0.1",
     "hhnode": "npm run hhnode:localhost",
     "wait": "$(npm root)/.bin/wait-on http://localhost:8545",
