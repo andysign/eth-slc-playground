@@ -19,7 +19,7 @@ All the details about hos the AccordProject work are presented in:
 According to the **[official AccordProject documentation](https://docs.accordproject.org/)**, the usual composition of a SLC is as follows:
 
 ```
-.
+./template.
 |
 |- text/
 |- text/grammar.tem.md ( the grammar or the contract template )
@@ -38,17 +38,18 @@ In addition this prototype should include some cryptographic guarantees as in th
 The new composition of our custom SLC is as follows:
 
 ```
-.
+./template.
 |
 |- text/
+|- text/grammar.tem.md.txt ( original grammar )
 |- text/grammar.tem.md ( the grammar or the contract template )
 |- text/sample.md ( could be derived by combining data, cto and tem.md )
 |- model/
 |- model/model.cto ( just one CTO file for now )
-|- contracts/ ~~logic~~
-|- contracts/Logic.sol ( the actual SLC logic )
+|- ~~logic~~ ( removed in favour of ../contracts )
+|- ~~logic/...~~ ( removed in favour of ../contracts/Logic.sol )
 |- data.json ( Deal Data/Points JSON - all specific entities in the contract )
-|- data-signed.json ( Deal Data/Points JSON - all specific entities plus the template address plus crypto signature(s) )
+|- data-addressed.json ( Deal Data/Points JSON - all specific entities plus the template address plus crypto signature(s) )
 ```
 
 ---
@@ -93,19 +94,87 @@ Compile the smart contract:
 npm run compile
 ```
 
-Run the deployer script:
+Run the deployer script ( save the output to clipboard / file ):
 
 ```sh
 ./scripts/logic-integrator.js
-# AND
-echo HELLO > /tmp/test.txt
-./scripts/file-saver.js /tmp/test.txt
+# OUTPUTS: 0xcada19e62725323C7E758ed6E7fC9EB58879A521
 ```
 
-This should output something like:
+Run the FileSaver to save the CTO file ( save the output to clipboard / file ):
 
-**`Deployed at:  0x1234567890123456789012345678901234567890`**
-**`Deployed at:  0xFFF0123456789012345678901234567890012345`**
+```sh
+./scripts/file-saver.js ./template/model/model.cto # [OUTPUT_PATH] - optional
+# OUTPUTS: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a
+```
+
+Get the un-altered grammar and append the hidden line containing the two addresses:
+
+```sh
+cat template/text/grammar.tem.md.txt <( echo '<!-- LOGIC: 0xcada19e62725323C7E758ed6E7fC9EB58879A521, CTO: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a -->' ) \
+> template/text/grammar.tem.md
+
+```
+
+Run the FileSaver to save the grammar.tem file ( save the output to clipboard / file ):
+
+```sh
+./scripts/file-saver.js ./template/text/grammar.tem.md # [OUTPUT_PATH] - optional
+# OUTPUTS: 0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02
+```
+
+Create the addressed _Deal Data_ JSON file based on data.json by adding required key-value pairs ( make sure you have **jq** installed with **`apt install -y jq`** ):
+
+```sh
+cat template/data.json \
+| jq '. += {templateAddress: "0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02"}' \
+> template/data-addressed.json
+```
+
+Run the FileSaver one last time to save the data-addressed file:
+
+```sh
+./scripts/file-saver.js ./template/data-addressed.json # [OUTPUT_PATH] - optional
+# OUTPUTS: 0xFFF0123456789012345678901234567890012345
+```
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Viewing Data With the Dev Node
+
+To view all the all the pieces of information about the _Smart Legal Contracts_ ( _SLCs_ ) saved on-chain, one can use the the same set of set of steps described above - _File Viewer_ ( **`file-viewer.js`** ), _Logic Caller_ ( **`logic-caller.js`** ), etc.
+
+Assuming that you know the _address_ of a Deal Data JSON object then get the data with:
+
+```sh
+./scripts/file-viewer.js $DEAL_DATA_ADDRESS ./template/data-addressed.json && \
+TEMPLATE_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
+echo $TEMPLATE_ADDRESS
+```
+
+With the template address saved in a variable get the template, as in _grammar.tem_ with:
+
+```sh
+./scripts/file-viewer.js $TEMPLATE_ADDRESS ./template/text/grammar.tem.md && \
+cat ./template/text/grammar.tem.md
+```
+
+Last, but not least, having that file in place, it would be possible to use another script to extract the address of the CTO file with and with that pull the CTO file from the blockchain:
+
+```sh
+CTO_ADDRESS=$(cat ./template/text/grammar.tem.md | tail -1 | tr -s ' ' '\n' | tail -2 | head -1) && \
+./scripts/file-viewer.js $CTO_ADDRESS ./template/model/model.cto && \
+cat ./template/model/model.cto
+```
+
+In a similar way the address of the Logic can also be extracted with:
+
+```sh
+LOGIC_ADDRESS=$(cat ./template/text/grammar.tem.md | tail -1 | tr -s ' ' '\n' | tail -4 | head -1 | tr ',' '\n' | head -1) && \
+echo $LOGIC_ADDRESS
+```
+
+This set of files could be in turn used to _draft_ ( or create ) the human-readable **MD** file, then the **HTML** file and, lastly, the **PDF** file ( for this step, a particular folder and file structure is required and a few extra libraries are also needed which will be described later ).
 
 ---
 

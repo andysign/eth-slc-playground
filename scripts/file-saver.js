@@ -51,6 +51,7 @@ async function deployFileSaver() {
     // Create an instance of FileSaver contract using artifacts and deploy it
     const FileSaver = new ethers.ContractFactory(abi, bytecode, signer);
     const fileSaver = await FileSaver.deploy(bfr);
+    await fileSaver.waitForDeployment();
     const { target } = fileSaver;
     console.log(`${target}`);
   } catch (error) {

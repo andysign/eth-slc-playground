@@ -1,0 +1,6 @@
+This agreement made on {{agreementDate as "YYYY-MM-DD"}} between {{party1}} and {{party2}}
+
+Every {{time}} minutes, say {{phrase}}
+
+Signed by: {{signature1}}
+Signed by: {{signature2}}

@@ -1,0 +1,18 @@
+namespace org.accordproject.acceptanceofdelivery
+
+import org.accordproject.contract.* from https://models.accordproject.org/accordproject/contract.cto
+import org.accordproject.runtime.* from https://models.accordproject.org/accordproject/runtime.cto
+import org.accordproject.time.* from https://models.accordproject.org/time@0.2.0.cto
+
+/**
+ * The template model
+ */
+asset AcceptanceOfDeliveryClause extends Clause {
+  o DateTime agreementDate
+  o String party1
+  o String party2
+  o Integer time
+  o String phrase
+  o String signature1
+  o String signature2
+}

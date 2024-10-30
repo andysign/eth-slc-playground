@@ -18,3 +18,6 @@ artifacts/
 
 # Node.js dependencies (node_modules/ directory)
 node_modules/
+
+# AccordProject related files and / or folders
+template/model/@models.*

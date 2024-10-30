@@ -31,6 +31,7 @@ async function deployLogic() {
     // Create a contract instance and deploy it
     const Logic = new ethers.ContractFactory(abi, bytecode, signer);
     const logic = await Logic.deploy();
+    await logic.waitForDeployment();
     console.log(logic.target);
 
   } catch (error) {

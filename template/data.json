@@ -1,0 +1,12 @@
+{
+  "$class": "org.accordproject.acceptanceofdelivery.AcceptanceOfDeliveryClause",
+  "agreementDate": "2024-09-30T00:00:00.000+01:00",
+  "party1": "Rob",
+  "party2": "Amar",
+  "time": 5,
+  "phrase": "Hello World",
+  "signature1": "Rob",
+  "signature2": "Amar",
+  "clauseId": "1f32ba0c-d22c-4ba7-a008-ba20e694c046",
+  "$identifier": "1f32ba0c-d22c-4ba7-a008-ba20e694c046"
+}
