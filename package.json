@@ -1,6 +1,6 @@
 {
   "name": "eth-slc-playground",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Ethereum Smart Legal Contracts Playground",
   "main": "index.js",
   "scripts": {
@@ -9,12 +9,13 @@
     "hhnode:localhost": "$(npm root)/.bin/hardhat node --hostname 127.0.0.1",
     "hhnode": "npm run hhnode:localhost",
     "wait": "$(npm root)/.bin/wait-on http://localhost:8545",
-    "test:solo": "$(npm root)/.bin/hardhat test test/Logic.mjs --network hardhat",
+    "test:solo": "$(npm root)/.bin/hardhat test test/*.mjs --network hardhat",
     "test": "$(npm root)/.bin/concurrently --kill-others \"npm run hhnode\" \"npm run wait && npm run test:solo\""
   },
   "devDependencies": {
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
     "@nomicfoundation/hardhat-network-helpers": "^1.0.10",
-    "chai": "^5.1.1",
+    "chai": "^4.5.0",
     "concurrently": "^7.6.0",
     "ethers": "^6.13.4",
     "hardhat": "2.18.3",
