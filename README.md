@@ -94,6 +94,10 @@ Compile the smart contract:
 npm run compile
 ```
 
+To run this code step-by-step follow the hidden details below:
+
+<details>
+
 Run the deployer script ( save the output to clipboard / file ):
 
 ```sh
@@ -111,9 +115,11 @@ Run the FileSaver to save the CTO file ( save the output to clipboard / file ):
 Get the un-altered grammar and append the hidden line containing the two addresses:
 
 ```sh
-cat template/text/grammar.tem.md.txt <( echo '<!-- LOGIC: 0xcada19e62725323C7E758ed6E7fC9EB58879A521, CTO: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a -->' ) \
-> template/text/grammar.tem.md
-
+# cat template/text/grammar.tem.md.txt <( echo '<!-- LOGIC: 0xcada19e62725323C7E758ed6E7fC9EB58879A521, CTO: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a -->' ) \
+# > template/text/grammar.tem.md
+./scripts/grammar-to-logic-n-cto-linker.js \
+  0xcada19e62725323C7E758ed6E7fC9EB58879A521 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a \
+  ./template/text/grammar.tem.md.txt ./template/text/grammar.tem.md
 ```
 
 Run the FileSaver to save the grammar.tem file ( save the output to clipboard / file ):
@@ -126,9 +132,11 @@ Run the FileSaver to save the grammar.tem file ( save the output to clipboard / 
 Create the addressed _Deal Data_ JSON file based on data.json by adding required key-value pairs ( make sure you have **jq** installed with **`apt install -y jq`** ):
 
 ```sh
-cat template/data.json \
-| jq '. += {templateAddress: "0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02"}' \
-> template/data-addressed.json
+# cat template/data.json \
+# | jq '. += {templateAddress: "0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02"}' \
+# > template/data-addressed.json
+./scripts/data-to-grammar-linker.js 0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02 \
+  ./template/data.json ./template/data-addressed.json
 ```
 
 Run the FileSaver one last time to save the data-addressed file:
@@ -136,6 +144,16 @@ Run the FileSaver one last time to save the data-addressed file:
 ```sh
 ./scripts/file-saver.js ./template/data-addressed.json # [OUTPUT_PATH] - optional
 # OUTPUTS: 0xFFF0123456789012345678901234567890012345
+```
+
+</details>
+
+The all-in-one SLC int script could also be used:
+
+```sh
+./scripts/slc-initialiser.sh
+# OR
+./scripts/slc-initialiser.sh $CTO_PATH $GRAMMAR_IN_PATH $GRAMMAR_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
 ```
 
 ---
@@ -148,14 +166,20 @@ Assuming that you know the _address_ of a Deal Data JSON object then get the dat
 
 ```sh
 ./scripts/file-viewer.js $DEAL_DATA_ADDRESS ./template/data-addressed.json && \
-TEMPLATE_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
-echo $TEMPLATE_ADDRESS
+GRAMMAR_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
+echo $GRAMMAR_ADDRESS
+```
+
+You might want to remove the last _key-pair_ and save the output into a separate **data.json** file:
+
+```sh
+cat ./template/data-addressed.json | jq '. | del(.templateAddress)' > ./template/data.json
 ```
 
 With the template address saved in a variable get the template, as in _grammar.tem_ with:
 
 ```sh
-./scripts/file-viewer.js $TEMPLATE_ADDRESS ./template/text/grammar.tem.md && \
+./scripts/file-viewer.js $GRAMMAR_ADDRESS ./template/text/grammar.tem.md && \
 cat ./template/text/grammar.tem.md
 ```
 

@@ -37,6 +37,10 @@ async function deployFileSaver() {
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
 
+  if (!fs.existsSync(getPath(FILE_NAME))) {
+    console.log("CannotReadFile", FILE_NAME);
+    process.exit(1);
+  }
   let bfr;
   try {
     const p = getPath(FILE_NAME);

@@ -16,7 +16,7 @@ const URL = "http://localhost:8545";
 const NAME = "FileSaver";
 
 const args = process.argv.slice(2);
-const ZERO = `0x${"0".repeat(40)}`
+const ZERO = `0x${"0".repeat(40)}`;
 const ADDRESS = args.length > 0 ? args[0] : ZERO
 const OUT = args.length > 1 ? args[1] : `/tmp/out.txt`;
 
