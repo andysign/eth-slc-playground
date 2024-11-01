@@ -21,3 +21,5 @@ node_modules/
 
 # AccordProject related files and / or folders
 template/model/@models.*
+template/data-addressed.json
+template/text/grammar.tem.md

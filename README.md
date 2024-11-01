@@ -162,6 +162,10 @@ The all-in-one SLC int script could also be used:
 
 To view all the all the pieces of information about the _Smart Legal Contracts_ ( _SLCs_ ) saved on-chain, one can use the the same set of set of steps described above - _File Viewer_ ( **`file-viewer.js`** ), _Logic Caller_ ( **`logic-caller.js`** ), etc.
 
+To run the _view_ code step-by-step follow the hidden details below:
+
+<details>
+
 Assuming that you know the _address_ of a Deal Data JSON object then get the data with:
 
 ```sh
@@ -196,6 +200,14 @@ In a similar way the address of the Logic can also be extracted with:
 ```sh
 LOGIC_ADDRESS=$(cat ./template/text/grammar.tem.md | tail -1 | tr -s ' ' '\n' | tail -4 | head -1 | tr ',' '\n' | head -1) && \
 echo $LOGIC_ADDRESS
+```
+
+</details>
+
+The all-in-one SLC view script could also be used:
+
+```sh
+./scripts/slc-viewer.sh [DEAL_DATA_ADDRESS] # [OPTIONAL_OUTPUT_FOLDER_PATH]
 ```
 
 This set of files could be in turn used to _draft_ ( or create ) the human-readable **MD** file, then the **HTML** file and, lastly, the **PDF** file ( for this step, a particular folder and file structure is required and a few extra libraries are also needed which will be described later ).
