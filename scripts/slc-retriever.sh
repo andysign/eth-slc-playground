@@ -12,15 +12,15 @@ mkdir -p $OUT_FOLDER_PATH/model;
 echo PATH: $OUT_FOLDER_PATH;
 
 ./scripts/file-viewer.js $DEAL_DATA_ADDRESS ${OUT_FOLDER_PATH}/data-addressed.json  > /dev/null && \
-GRAMMAR_ADDRESS=$(cat ${OUT_FOLDER_PATH}/data-addressed.json | jq -r .templateAddress);
+TEMPLATE_ADDRESS=$(cat ${OUT_FOLDER_PATH}/data-addressed.json | jq -r .templateAddress);
 
 ./scripts/data-link-remover.js ${OUT_FOLDER_PATH}/data-addressed.json ${OUT_FOLDER_PATH}/data.json;
 rm ${OUT_FOLDER_PATH}/data-addressed.json;
 echo Saved to: ${OUT_FOLDER_PATH}/data.json;
 
-./scripts/file-viewer.js $GRAMMAR_ADDRESS ${OUT_FOLDER_PATH}/text/grammar.tem.md;
+./scripts/file-viewer.js $TEMPLATE_ADDRESS ${OUT_FOLDER_PATH}/text/grammar.tem.md;
 
-ADDRESSES=$(./scripts/grammar-links-extractor.js ${OUT_FOLDER_PATH}/text/grammar.tem.md);
+ADDRESSES=$(./scripts/template-links-extractor.js ${OUT_FOLDER_PATH}/text/grammar.tem.md);
 
 CTO_ADDRESS=$(echo $ADDRESSES | tr "," "\n" | tail -1);
 ./scripts/file-viewer.js $CTO_ADDRESS ${OUT_FOLDER_PATH}/model/model.cto;

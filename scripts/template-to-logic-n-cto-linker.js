@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Grammar to logic AND CTO linker.
+ * template to logic AND CTO linker.
  *
- * usage: ./grammar-to-logic-n-cto-linker.js <LOGIC_ADDR> <CTO_ADDR> <IN> <OUT>
+ * usage: ./template-to-logic-n-cto-linker.js <LOGIC_ADDR> <CTO_ADDR> <IN> <OUT>
  */
 
 const fs = require("fs");

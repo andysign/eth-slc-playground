@@ -153,7 +153,7 @@ The all-in-one SLC int script could also be used:
 ```sh
 ./scripts/slc-initialiser.sh
 # OR
-./scripts/slc-initialiser.sh $CTO_PATH $GRAMMAR_IN_PATH $GRAMMAR_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
+./scripts/slc-initialiser.sh $CTO_PATH $TEMPLATE_IN_PATH $TEMPLATE_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
 ```
 
 ---
@@ -170,8 +170,8 @@ Assuming that you know the _address_ of a Deal Data JSON object then get the dat
 
 ```sh
 ./scripts/file-viewer.js $DEAL_DATA_ADDRESS ./template/data-addressed.json && \
-GRAMMAR_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
-echo $GRAMMAR_ADDRESS
+TEMPLATE_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
+echo $TEMPLATE_ADDRESS
 ```
 
 You might want to remove the last _key-pair_ and save the output into a separate **data.json** file:
@@ -183,7 +183,7 @@ cat ./template/data-addressed.json | jq '. | del(.templateAddress)' > ./template
 With the template address saved in a variable get the template, as in _grammar.tem_ with:
 
 ```sh
-./scripts/file-viewer.js $GRAMMAR_ADDRESS ./template/text/grammar.tem.md && \
+./scripts/file-viewer.js $TEMPLATE_ADDRESS ./template/text/grammar.tem.md && \
 cat ./template/text/grammar.tem.md
 ```
 
