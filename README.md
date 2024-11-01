@@ -207,7 +207,7 @@ echo $LOGIC_ADDRESS
 The all-in-one SLC view script could also be used:
 
 ```sh
-./scripts/slc-viewer.sh [DEAL_DATA_ADDRESS] # [OPTIONAL_OUTPUT_FOLDER_PATH]
+./scripts/slc-retriever.sh [DEAL_DATA_ADDRESS] # [OPTIONAL_OUTPUT_FOLDER_PATH]
 ```
 
 This set of files could be in turn used to _draft_ ( or create ) the human-readable **MD** file, then the **HTML** file and, lastly, the **PDF** file ( for this step, a particular folder and file structure is required and a few extra libraries are also needed which will be described later ).
