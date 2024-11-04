@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Data to grammar (aka template) linker.
+ * Data to template (aka template) linker.
  *
- * usage: ./grammar-to-logic-n-cto-linker.js <TEMPLATE_ADDRESS> <INPUT_NAME> <OUTPUT_NAME>
+ * usage: ./template-to-logic-n-cto-linker.js <TEMPLATE_ADDRESS> <INPUT_NAME> <OUTPUT_NAME>
  *
  */
 

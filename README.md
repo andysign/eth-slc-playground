@@ -22,8 +22,8 @@ According to the **[official AccordProject documentation](https://docs.accordpro
 ./template.
 |
 |- text/
-|- text/grammar.tem.md ( the grammar or the contract template )
-|- text/sample.md ( the human readable MD contract )
+|- text/grammar.tem.md ( the contract template )
+|- text/sample.md ( the human readable MD contract using the data types CTO file and data )
 |- model/
 |- model/model.cto ( AND other optional CTOs - the data model or types )
 |- logic/
@@ -41,11 +41,11 @@ The new composition of our custom SLC is as follows:
 ./template.
 |
 |- text/
-|- text/grammar.tem.md.txt ( original grammar )
-|- text/grammar.tem.md ( the grammar or the contract template )
+|- text/grammar.tem.md.txt ( original contract template )
+|- text/grammar.tem.md ( the contract template with content-based addressing of the logic and data types CTO file )
 |- text/sample.md ( could be derived by combining data, cto and tem.md )
 |- model/
-|- model/model.cto ( just one CTO file for now )
+|- model/model.cto ( just one data types CTO file for now )
 |- ~~logic~~ ( removed in favour of ../contracts )
 |- ~~logic/...~~ ( removed in favour of ../contracts/Logic.sol )
 |- data.json ( Deal Data/Points JSON - all specific entities in the contract )
@@ -112,17 +112,17 @@ Run the FileSaver to save the CTO file ( save the output to clipboard / file ):
 # OUTPUTS: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a
 ```
 
-Get the un-altered grammar and append the hidden line containing the two addresses:
+Get the un-altered template and append the hidden line containing the two addresses:
 
 ```sh
 # cat template/text/grammar.tem.md.txt <( echo '<!-- LOGIC: 0xcada19e62725323C7E758ed6E7fC9EB58879A521, CTO: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a -->' ) \
 # > template/text/grammar.tem.md
-./scripts/grammar-to-logic-n-cto-linker.js \
+./scripts/template-to-logic-n-cto-linker.js \
   0xcada19e62725323C7E758ed6E7fC9EB58879A521 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a \
   ./template/text/grammar.tem.md.txt ./template/text/grammar.tem.md
 ```
 
-Run the FileSaver to save the grammar.tem file ( save the output to clipboard / file ):
+Run the FileSaver to save the template file ( grammar.tem ). Save the output to clipboard / file:
 
 ```sh
 ./scripts/file-saver.js ./template/text/grammar.tem.md # [OUTPUT_PATH] - optional
@@ -135,7 +135,7 @@ Create the addressed _Deal Data_ JSON file based on data.json by adding required
 # cat template/data.json \
 # | jq '. += {templateAddress: "0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02"}' \
 # > template/data-addressed.json
-./scripts/data-to-grammar-linker.js 0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02 \
+./scripts/data-to-template-linker.js 0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02 \
   ./template/data.json ./template/data-addressed.json
 ```
 
@@ -153,7 +153,7 @@ The all-in-one SLC int script could also be used:
 ```sh
 ./scripts/slc-initialiser.sh
 # OR
-./scripts/slc-initialiser.sh $CTO_PATH $GRAMMAR_IN_PATH $GRAMMAR_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
+./scripts/slc-initialiser.sh $CTO_PATH $TEMPLATE_IN_PATH $TEMPLATE_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
 ```
 
 ---
@@ -170,8 +170,8 @@ Assuming that you know the _address_ of a Deal Data JSON object then get the dat
 
 ```sh
 ./scripts/file-viewer.js $DEAL_DATA_ADDRESS ./template/data-addressed.json && \
-GRAMMAR_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
-echo $GRAMMAR_ADDRESS
+TEMPLATE_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
+echo $TEMPLATE_ADDRESS
 ```
 
 You might want to remove the last _key-pair_ and save the output into a separate **data.json** file:
@@ -183,7 +183,7 @@ cat ./template/data-addressed.json | jq '. | del(.templateAddress)' > ./template
 With the template address saved in a variable get the template, as in _grammar.tem_ with:
 
 ```sh
-./scripts/file-viewer.js $GRAMMAR_ADDRESS ./template/text/grammar.tem.md && \
+./scripts/file-viewer.js $TEMPLATE_ADDRESS ./template/text/grammar.tem.md && \
 cat ./template/text/grammar.tem.md
 ```
 
