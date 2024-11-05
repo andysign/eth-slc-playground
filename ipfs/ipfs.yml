@@ -1,0 +1,19 @@
+services:
+
+  ipfs01:
+    hostname: ipfs01
+    container_name: ipfs01
+    build:
+      context: .
+      dockerfile: ipfs.dockerfile
+    ports:
+      - "8080:8080"
+    image: ipfs01
+    volumes: [ "ipfs01-data:/data/ipfs" ]
+    restart: unless-stopped
+    networks:
+      cluster:
+        ipv4_address: 172.30.0.111
+
+volumes:
+  ipfs01-data:

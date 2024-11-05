@@ -12,3 +12,4 @@ networks:
 include: 
     - ./cluster/nodes.yml
     - ./ethstats/stats.yml
+    - ./ipfs/ipfs.yml
