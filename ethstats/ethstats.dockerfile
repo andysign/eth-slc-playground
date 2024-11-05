@@ -6,7 +6,7 @@ RUN apk add --no-cache git
 RUN apk add --no-cache openssh
 RUN git clone https://github.com/goerli/ethstats-server.git
 WORKDIR /ethstats-server
-RUN npm ci --only=production && npm install -g grunt-cli
+RUN npm ci --omit=dev && npm install -g grunt-cli
 RUN grunt poa
 
 FROM node:lts-alpine
