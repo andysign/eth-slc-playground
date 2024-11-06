@@ -39,8 +39,7 @@ cat > ${OUT_FOLDER_PATH}/package.json <<EOF
     "template": "clause",
     "cicero": "^0.24.0"
   },
-  "devDependencies": {
-  },
+  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

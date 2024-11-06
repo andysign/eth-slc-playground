@@ -1,24 +1,23 @@
 {
 	"name": "wayleave",
 	"displayName": "Wayleave",
-	"version": "0.14.0",
+	"version": "0.1.0",
 	"description": "This is the structure of an example wayleave agreement with a single and currently non-funcitonal termination clause.",
 	"author": "Digital Catapult",
 	"license": "Apache-2.0",
 	"accordproject": {
 		"template": "clause",
-		"cicero": "^0.24.0",
-		"runtime": "ergo"
+		"cicero": "^0.24.0"
 	},
-	"devDependencies": {
-		"cucumber": "^5.1.0"
-	},
+	"devDependencies": {},
 	"scripts": {
-		"test": "cucumber-js test -r .cucumber.js"
+		"test": "echo \"Error: no test specified\" && exit 1"
 	},
 	"keywords": [
-		"hello",
-		"world",
-		"greet"
+		"clause",
+		"period",
+		"acceptance",
+		"notice",
+		"rejecting"
 	]
 }
