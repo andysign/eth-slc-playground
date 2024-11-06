@@ -1,12 +1,36 @@
 {
-  "$class": "org.accordproject.acceptanceofdelivery.AcceptanceOfDeliveryClause",
-  "agreementDate": "2024-09-30T00:00:00.000+01:00",
-  "party1": "Rob",
-  "party2": "Amar",
-  "time": 5,
-  "phrase": "Hello World",
-  "signature1": "Rob",
-  "signature2": "Amar",
-  "clauseId": "1f32ba0c-d22c-4ba7-a008-ba20e694c046",
-  "$identifier": "1f32ba0c-d22c-4ba7-a008-ba20e694c046"
+  "$class": "org.accordproject.wayleave.WayleaveClause",
+  "ownerOrOccupier": "OWNER",
+  "agreementDate": "2004-09-20T00:00:00.000Z",
+  "grantorName": "Fred Blogs",
+  "grantorAddress": "1 Drury Lane",
+  "companyName": "South Eastern Power Networks plc",
+  "companyAddress": "Newington House, 237 Southwark Bridge Road, London, SE1 6NP",
+  "referenceToPlan": "A reference to a plan",
+  "propertyDescription": "A property description",
+  "oneOffAmount": {
+    "$class": "org.accordproject.money.MonetaryAmount",
+    "doubleValue": 1800,
+    "currencyCode": "GBP"
+  },
+  "annualAmounts": {
+    "$class": "org.accordproject.money.MonetaryAmount",
+    "doubleValue": 120,
+    "currencyCode": "GBP"
+  },
+  "agreementPeriod": {
+    "$class": "org.accordproject.time.Duration",
+    "amount": 52,
+    "unit": "weeks"
+  },
+  "noticeTriggered": false,
+  "numOfPoles": 1,
+  "numOfStays": 1,
+  "numOfCables": 1,
+  "lengthOfCable": 1.5,
+  "voltage": "V230",
+  "grantorSignature": "Fred Blog's signature",
+  "companySignature": "South Eastern Power Networks plc's signature",
+  "clauseId": "dfd230aa-7cfd-45c4-9d79-5debfa362e21",
+  "$identifier": "dfd230aa-7cfd-45c4-9d79-5debfa362e21"
 }
