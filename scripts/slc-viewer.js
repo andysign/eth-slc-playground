@@ -3,7 +3,7 @@
 /**
  * Generates a PDF file from the template folder provided
  *
- * usage: ./slc-viewer-pdf.js <IN_PATH_OPT> <OUT_NAME_OPT>
+ * usage: ./slc-viewer.js <IN_PATH_OPT> <OUT_NAME_OPT>
  */
 
 const Transform = require("@accordproject/markdown-transform");
