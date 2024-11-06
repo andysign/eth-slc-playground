@@ -12,6 +12,8 @@ All the details about hos the AccordProject work are presented in:
 
 * The second Accord write-up - Markus: **[digicatapult.atlassian.net/wiki/spaces/DS1/pages/2725019662/Wayl-Ease+Smart+Legal+Contract+Markdown+Research](https://digicatapult.atlassian.net/wiki/spaces/DS1/pages/2725019662/Wayl-Ease+Smart+Legal+Contract+Markdown+Research)**
 
+* The third Accord write-up - DesignOptions ( possible NPM combinations ): **[digicatapult.atlassian.net/wiki/spaces/DS1/pages/2778169350/Design+Options](https://digicatapult.atlassian.net/wiki/spaces/DS1/pages/2778169350/Design+Options)**
+
 ---
 
 ## Ethereum Smart Legal Contracts Playground: Background
@@ -216,6 +218,62 @@ For more information read the below section on _converting_ SLCs.
 
 ---
 
+## Ethereum Smart Legal Contracts Playground: Converting Retrieved SLC Into PDF
+
+As said above, with the help of the provided scripts ( e.g.: the **`slc-retriever.sh`** script ), one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be layed out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
+
+Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps: 1). to **_DRAFT_** the desired SLC into a human-readable **MD** file ( w/ Accord's **Cicero** NPM ); 2). to then, with it, generate an intermediary human-readable **HTML** file ( with Accord's **Markus** NPM this time ); 3). to then generate the final human-readable **PDF** file ( with Accord's **Markus** again ).
+
+Since there are some issues with converting _HTML_ to _PDF_ with _Markus_, namely the inability to parse certain HTML tags correctly ( **[CommentTags](https://www.w3schools.com/tags/tag_comment.asp)** ), the final solution involves the same 1st and 2nd step w/ a slightly different 3rd one, namely: 1). to _DRAFT_ the **MD** with **Cicero**; 2). to _generate_ the intermediary **HTML** file with **Cicero**; 3). to _generate_ the final **PDF** with a **Third Party NPM** ( this third-party NPM can be firstly **`html-export-pdf-cli`** or secondly **`html-to-pdfmake`** but we will use the second one as it is much smaller and reliable then the other one ).
+
+To test the old three steps ( Cicero+Markus ) try following:
+
+<details>
+
+```sh
+# Install Cicero and Markus:
+npm i -g @accordproject/cicero-core@0.24.0 @accordproject/markdown-cli@0.16.25
+
+# Firstly, draft the human-readable MD file:
+cicero draft --template ${FOLDER_PATH} --data ${FOLDER_PATH}/data.json --output ${FOLDER_PATH}/text/sample.md
+
+# Secondly, generate the human-readable HTML file:
+markus transform --model ${FOLDER_PATH}/model/model.cto --input ${FOLDER_PATH}/text/sample.md --from markdown --output ${FOLDER_PATH}/text/sample.html --to html
+
+# Thirdly, generate the final human-readable PDF file:
+markus transform --model ${FOLDER_PATH}/model/model.cto --input ${FOLDER_PATH}/text/sample.html --from html --output ${FOLDER_PATH}/text/sample.pdf --to pdf
+```
+
+</details>
+
+To test the new three steps ( Cicero+Markus+3rdParty-HtmlExportPdfCli ) try following:
+
+<details>
+
+```sh
+# Install Cicero and Markus and HtmlExportPdf:
+npm i -g @accordproject/cicero-core@0.24.0 @accordproject/markdown-cli@0.16.25 html-export-pdf-cli@1.2.0
+
+# Firstly, draft the human-readable MD file:
+cicero draft --template ${FOLDER_PATH} --data ${FOLDER_PATH}/data.json --output ${FOLDER_PATH}/text/sample.md
+
+# Secondly, generate the human-readable HTML file:
+markus transform --model ${FOLDER_PATH}/model/model.cto --input ${FOLDER_PATH}/text/sample.md --from markdown --output ${FOLDER_PATH}/text/sample.html --to html
+
+# Thirdly, generate the final human-readable PDF file:
+html-export-pdf-cli -i ${FOLDER_PATH}/text/sample.html -o ${FOLDER_PATH}/text/sample.pdf
+```
+
+</details>
+
+In order to use the provided all-in-one provided script ( the one that uses the **`Cicero+Markus+HtmlToPdfMake`** pipeline ) use:
+
+```sh
+./scripts/slc-viewer.js $FOLDER_PATH
+```
+
+---
+
 ## Ethereum Smart Legal Contracts Playground: Running With the HH Node
 
 Alternatively, to run with the HH built-in node, use the following:
@@ -251,48 +309,6 @@ Since the maintainers of the well-known [Remix IDE](https://remix.ethereum.org/)
 The Legacy Remix IDE ( forked from **[github.com/ethereum/remix-live](https://github.com/ethereum/remix-live)**, branch **0.10.10** ) can be found here:
 
 **[github.com/CDECatapult/remix](https://github.com/CDECatapult/remix)**
-
----
-
-## Ethereum Smart Legal Contracts Playground: Converting Retrieved SLC Into PDF
-
-As said above, with the help of the provided scripts ( e.g.: the **`slc-retriever.sh`** script ), one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be layed out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
-
-Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps: 1). to **_DRAFT_** the desired SLC into a human-readable **MD** file ( w/ Accord's **Cicero** NPM ); 2). to then, with it, generate an intermediary human-readable **HTML** file ( with Accord's **Markus** NPM this time ); 3). to then generate the final human-readable **PDF** file ( with Accord's **Markus** again ).
-
-Since there are some issues with converting _HTML_ to _PDF_ with _Markus_, namely the inability to parse certain HTML tags correctly ( **[CommentTags](https://www.w3schools.com/tags/tag_comment.asp)** ), the final solution involves the same 1st and 2nd step w/ a slightly different 3rd one, namely: 1). to _DRAFT_ the **MD** with **Cicero**; 2). to _generate_ the intermediary **HTML** file with **Cicero**; 3). to _generate_ the final **PDF** with a **Third Party NPM**.
-
-To test the old three steps ( Cicero+Markus ) try following:
-
-```sh
-# Firstly, draft the human-readable MD file:
-./node_modules/.bin/cicero draft --template ${FOLDER_PATH} --data ${FOLDER_PATH}/data.json --output ${FOLDER_PATH}/text/sample.md
-
-# Secondly, generate the human-readable HTML file:
-./node_modules/.bin/markus transform --model ${FOLDER_PATH}/model/model.cto --input ${FOLDER_PATH}/text/sample.md --from markdown --output ${FOLDER_PATH}/text/sample.html --to html
-
-# Thirdly, generate the final human-readable PDF file:
-./node_modules/.bin/markus transform --model ${FOLDER_PATH}/model/model.cto --input ${FOLDER_PATH}/text/sample.html --from html --output ${FOLDER_PATH}/text/sample.pdf --to pdf
-```
-
-To test the new three steps ( Cicero+Markus+ThirdParty ) try following:
-
-```sh
-# Firstly, draft the human-readable MD file:
-./node_modules/.bin/cicero draft --template ${FOLDER_PATH} --data ${FOLDER_PATH}/data.json --output ${FOLDER_PATH}/text/sample.md
-
-# Secondly, generate the human-readable HTML file:
-./node_modules/.bin/markus transform --model ${FOLDER_PATH}/model/model.cto --input ${FOLDER_PATH}/text/sample.md --from markdown --output ${FOLDER_PATH}/text/sample.html --to html
-
-# Thirdly, generate the final human-readable PDF file:
-./node_modules/.bin/html-export-pdf-cli -i ${FOLDER_PATH}/text/sample.html -o ${FOLDER_PATH}/text/sample.pdf
-```
-
-OR using the all-in-one provided script:
-
-```sh
-./scripts/slc-viewer-pdf.sh $FOLDER_PATH # ./scripts/slc-viewer-html.sh ( for HTML only )
-```
 
 ---
 
