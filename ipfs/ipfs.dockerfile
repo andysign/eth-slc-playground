@@ -7,6 +7,8 @@ COPY swarm.key ${IPFS_PATH}/swarm.key
 
 COPY ipfs-startup.sh /container-init.d
 
+COPY webui.car ${IPFS_PATH}/
+
 # Expose 4001 for ipfs swarm
 EXPOSE 4001
 # expose 5001 for ipfs api
