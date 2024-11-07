@@ -29,18 +29,17 @@ LOGIC_ADDRESS=$(echo $ADDRESSES | tr "," "\n" | head -1);
 
 cat > ${OUT_FOLDER_PATH}/package.json <<EOF
 {
-  "name": "agreement",
-  "displayName": "Agreement",
-  "version": "0.15.0",
-  "description": "This is a simple contract of agreement.",
+  "name": "wayleave",
+  "displayName": "Wayleave",
+  "version": "0.1.0",
+  "description": "This is the structure of an example wayleave agreement with a single and currently non-funcitonal termination clause.",
   "author": "Digital Catapult",
   "license": "Apache-2.0",
   "accordproject": {
     "template": "clause",
     "cicero": "^0.24.0"
   },
-  "devDependencies": {
-  },
+  "devDependencies": {},
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
