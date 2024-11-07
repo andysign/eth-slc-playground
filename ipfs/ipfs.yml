@@ -8,7 +8,6 @@ services:
       dockerfile: ipfs.dockerfile
     ports:
       - "5001:5001"
-      - "8080:8080"
     image: ipfs01
     volumes: [ "ipfs01-data:/data/ipfs" ]
     restart: unless-stopped
@@ -46,39 +45,7 @@ services:
       cluster:
         ipv4_address: 172.30.0.13
 
-  ipfs04:
-    hostname: ipfs04
-    container_name: ipfs04
-    build:
-      context: .
-      dockerfile: ipfs.dockerfile
-    ports:
-      - "5004:5001"
-    image: ipfs02
-    volumes: [ "ipfs04-data:/data/ipfs" ]
-    restart: unless-stopped
-    networks:
-      cluster:
-        ipv4_address: 172.30.0.14
-
-  ipfs05:
-    hostname: ipfs05
-    container_name: ipfs05
-    build:
-      context: .
-      dockerfile: ipfs.dockerfile
-    ports:
-      - "5005:5001"
-    image: ipfs05
-    volumes: [ "ipfs05-data:/data/ipfs" ]
-    restart: unless-stopped
-    networks:
-      cluster:
-        ipv4_address: 172.30.0.15
-
 volumes:
   ipfs01-data:
   ipfs02-data:
   ipfs03-data:
-  ipfs04-data:
-  ipfs05-data:
