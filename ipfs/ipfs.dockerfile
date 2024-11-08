@@ -14,3 +14,6 @@ COPY webui.car ${IPFS_PATH}/
 
 # Copy init script which will run on startup
 COPY ipfs-startup.sh /container-init.d
+
+# docker network create --subnet=172.30.0.0/24 eth-slc-infra_test
+# docker run --rm -h ipfs-node --name ipfs01 -p 5001:5001 --network eth-slc-infra_test --ip 172.30.0.11 ipfs-node
