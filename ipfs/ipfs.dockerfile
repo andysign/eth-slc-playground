@@ -12,5 +12,5 @@ COPY swarm.key ${IPFS_PATH}/swarm.key
 # Copy WebUI to be incorporated into the local DAG
 COPY webui.car ${IPFS_PATH}/
 
-# Copy file which will run on startup
+# Copy init script which will run on startup
 COPY ipfs-startup.sh /container-init.d
