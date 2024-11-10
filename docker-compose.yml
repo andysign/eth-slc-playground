@@ -1,5 +1,5 @@
 ##################################################################################
-## Docker Compose for a 5-node Geth cluster ######################################
+## Docker Compose for a 5-node Geth cluster + IPFS ###############################
 ##################################################################################
 
 networks:
@@ -12,3 +12,4 @@ networks:
 include: 
     - ./cluster/nodes.yml
     - ./ethstats/stats.yml
+    - ./ipfs/ipfs.yml

@@ -1,4 +1,4 @@
-# docker build -t geth-poa-node -f ./Dockerfile .
+# docker build -t geth-poa-node -f ./cluster.dockerfile .
 
 # Starting From A Stable Alpine Image
 FROM alpine:3.13
