@@ -8,5 +8,5 @@ ipfs bootstrap rm --all;
 
 if [ ! -f $WEBUI ]; then echo WebUIFileNotFound; exit 1; fi;
 ipfs dag import $WEBUI;
-sleep 2s;
-rm /data/ipfs/webui.car;
+# sleep 2s;
+# rm /data/ipfs/webui.car;
