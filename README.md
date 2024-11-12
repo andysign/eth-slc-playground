@@ -6,7 +6,7 @@ This repository is meant to be a place where things like integration code relate
 
 ## Ethereum Smart Legal Contracts Playground: Context
 
-All the details about hos the AccordProject work are presented in:
+All the details about how the AccordProject works are presented in:
 
 * The first Accord write-up - Cicero: **[digicatapult.atlassian.net/wiki/spaces/DS1/pages/2722856978/Wayl-Ease+Initial+Research](https://digicatapult.atlassian.net/wiki/spaces/DS1/pages/2722856978/Wayl-Ease+Initial+Research)**
 
@@ -35,9 +35,9 @@ According to the **[official AccordProject documentation](https://docs.accordpro
 
 The idea in here is to strip out the LOGIC which is normally written in Ergo or JS ( because Ergo is not well documented while JS is not fully deterministic ) and add in its place a simple Solidity contract ( or _AssemblyScript / Rust / Ink_ ).
 
-In addition this prototype should include some cryptographic guarantees as in the **Deal Data JSON** will be cryptographically co-signed by both **Alice** and **Bob**. The Deal Data JSON should be modified to include a pointer to the place on the chain where the **template** ( **grammar.tem.md** ) is stored. The template will include two pointers to the place on the chain where the **logic** ( **`SOL`** ) is stored plus the place where the model ( **`CTO`** ) is located, respectively.
+In addition this prototype should include some cryptographic guarantees as in the **Deal Data JSON** will be cryptographically co-signed by both **Alice** and **Bob**. The Deal Data JSON should be modified to include a pointer to the place on the chain where the **template** ( **grammar.tem.md** ) is stored. The template will include two pointers to the place on the chain where the **logic** ( e.g. **`SOL`** ) is stored plus the place where the data model ( **`CTO`** ) is located, respectively.
 
-The new composition of our custom SLC is as follows:
+The composition of our SLC implementation is as follows:
 
 ```
 ./template.
@@ -105,12 +105,13 @@ Run the deployer script ( save the output to clipboard / file ):
 ```sh
 ./scripts/logic-integrator.js
 # OUTPUTS: 0xcada19e62725323C7E758ed6E7fC9EB58879A521
+# CALL_WITH: ./scripts/logic-caller.js 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9
 ```
 
 Run the FileSaver to save the CTO file ( save the output to clipboard / file ):
 
 ```sh
-./scripts/file-saver.js ./template/model/model.cto # [OUTPUT_PATH] - optional
+./scripts/file-saver.js ./template/model/model.cto
 # OUTPUTS: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a
 ```
 
@@ -127,7 +128,7 @@ Get the un-altered template and append the hidden line containing the two addres
 Run the FileSaver to save the template file ( grammar.tem ). Save the output to clipboard / file:
 
 ```sh
-./scripts/file-saver.js ./template/text/grammar.tem.md # [OUTPUT_PATH] - optional
+./scripts/file-saver.js ./template/text/grammar.tem.md
 # OUTPUTS: 0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02
 ```
 
@@ -144,7 +145,7 @@ Create the addressed _Deal Data_ JSON file based on data.json by adding required
 Run the FileSaver one last time to save the data-addressed file:
 
 ```sh
-./scripts/file-saver.js ./template/data-addressed.json # [OUTPUT_PATH] - optional
+./scripts/file-saver.js ./template/data-addressed.json
 # OUTPUTS: 0xFFF0123456789012345678901234567890012345
 ```
 
@@ -153,9 +154,9 @@ Run the FileSaver one last time to save the data-addressed file:
 The all-in-one SLC int script could also be used:
 
 ```sh
-./scripts/slc-initialiser.sh
+./scripts/slc-initialiser.js
 # OR
-./scripts/slc-initialiser.sh $CTO_PATH $TEMPLATE_IN_PATH $TEMPLATE_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
+./scripts/slc-initialiser.js $CTO_PATH $TEMPLATE_IN_PATH $TEMPLATE_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
 ```
 
 ---
@@ -186,7 +187,7 @@ With the template address saved in a variable get the template, as in _grammar.t
 
 ```sh
 ./scripts/file-viewer.js $TEMPLATE_ADDRESS ./template/text/grammar.tem.md && \
-cat ./template/text/grammar.tem.md
+cat ./template/text/grammar.tem.md && echo
 ```
 
 Last, but not least, having that file in place, it would be possible to use another script to extract the address of the CTO file with and with that pull the CTO file from the blockchain:
@@ -194,7 +195,7 @@ Last, but not least, having that file in place, it would be possible to use anot
 ```sh
 CTO_ADDRESS=$(cat ./template/text/grammar.tem.md | tail -1 | tr -s ' ' '\n' | tail -2 | head -1) && \
 ./scripts/file-viewer.js $CTO_ADDRESS ./template/model/model.cto && \
-cat ./template/model/model.cto
+cat ./template/model/model.cto && echo
 ```
 
 In a similar way the address of the Logic can also be extracted with:
@@ -209,7 +210,9 @@ echo $LOGIC_ADDRESS
 The all-in-one SLC view script could also be used:
 
 ```sh
-./scripts/slc-retriever.sh [DEAL_DATA_ADDRESS] # [OPTIONAL_OUTPUT_FOLDER_PATH]
+./scripts/slc-retriever.js $DEAL_DATA_ADDRESS
+# OR
+./scripts/slc-retriever.js $DEAL_DATA_ADDRESS $OUTPUT_FOLDER_PATH
 ```
 
 This set of files could be in turn used to _draft_ ( or create ) the human-readable **MD** file, then the **HTML** file and, lastly, the **PDF** file ( for this step, a particular folder and file structure is required and a few extra libraries are also needed which will be described later ).
@@ -220,7 +223,7 @@ For more information read the below section on _converting_ SLCs.
 
 ## Ethereum Smart Legal Contracts Playground: Converting Retrieved SLC Into PDF
 
-As said above, with the help of the provided scripts ( e.g.: the **`slc-retriever.sh`** script ), one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be layed out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
+As said above, with the help of the provided scripts ( e.g.: the **`slc-retriever.js`** script ), one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be layed out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
 
 Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps: 1). to **_DRAFT_** the desired SLC into a human-readable **MD** file ( w/ Accord's **Cicero** NPM ); 2). to then, with it, generate an intermediary human-readable **HTML** file ( with Accord's **Markus** NPM this time ); 3). to then generate the final human-readable **PDF** file ( with Accord's **Markus** again ).
 

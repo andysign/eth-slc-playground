@@ -4,20 +4,19 @@
  * Deal data templateAddress link remover.
  *
  * usage: ./data-link-remover.js [IN_PATH] [OUT_PATH]
+ * usageJS: const { linkRemover } = require('./data-link-remover'); // ...
  */
 
-const fs = require("fs")
-const path = require("path")
+async function linkRemover(INPUT_NAME, OUTPUT_NAME) {
+  const fs = require("fs");
+  const path = require("path");
 
-const args = process.argv.slice(2);
-const INPUT_NAME = args.length > 0 ? args[0] : "data-addressed.json"
-const OUTPUT_NAME = args.length > 1 ? args[1] : "data.json"
+  const getPath = (n) => {
+    return n.indexOf("/") > -1 ? n : path.join(process.cwd(), "template/", n);
+  }
 
-const getPath = (n) => {
-  return n.indexOf("/") > -1 ? n : path.join(process.cwd(), "template/", n)
-}
+  if (!INPUT_NAME || !OUTPUT_NAME) throw new Error(`InvalidArgs`);
 
-async function linkRemover() {
   if (!fs.existsSync(getPath(INPUT_NAME))) {
     console.log(getPath(INPUT_NAME));
     console.log("ERROR:InputFileDoesNotExist");
@@ -31,9 +30,19 @@ async function linkRemover() {
 
   delete data.templateAddress;
 
-  const dataStr = JSON.stringify(data, null, " ");
+  const dataStr = JSON.stringify(data, null, "  ");
 
   fs.writeFileSync(getPath(OUTPUT_NAME), dataStr + "\n");
+
+  return OUTPUT_NAME;
 }
 
-linkRemover();
+module.exports = { linkRemover }
+
+if (!module.parent) {
+  const args = process.argv.slice(2);
+  const INPUT_NAME = args.length > 0 ? args[0] : "data-addressed.json";
+  const OUTPUT_NAME = args.length > 1 ? args[1] : "data.json";
+
+  linkRemover(INPUT_NAME, OUTPUT_NAME).then(console.log);
+}

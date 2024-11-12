@@ -3,20 +3,19 @@
 /**
  * Call logic.
  *
- * usage: ./logic-caller.js <LOGIC_CT_ADDRESS>
+ * usage: ./logic-caller.js <LOGIC_CT_ADDRESS> <[OPTIONAL_PORT]>
+ * usageJs: const { getGreet } = require('./logic-caller'); // ...
  */
 
-const hre = require("hardhat");
-const { ethers } = require("ethers");
+async function getGreet(ADDRESS, PORT) {
+  const hre = require("hardhat");
+  const { ethers } = require("ethers");
 
-const URL = "http://localhost:8545";
-const NAME = "Logic";
+  const URL = `http://localhost:${PORT}`;
+  const NAME = "Logic";
 
-const args = process.argv.slice(2);
-const ZERO = `0x${"0".repeat(40)}`;
-const ADDRESS = args.length > 0 ? args[0] : ZERO;
+  if (!ADDRESS || !PORT) throw new Error(`InvalidArgs`);
 
-async function view() {
   let artifact = null;
   try {
     artifact = await hre.artifacts.readArtifact(NAME);
@@ -31,6 +30,16 @@ async function view() {
   const logic = Logic.attach(ADDRESS);
   const greet = await logic.greet();
   console.log(`Greeting: ${greet}`);
+
+  return greet;
 }
 
-view();
+module.exports = { getGreet }
+
+if (!module.parent) {
+  const args = process.argv.slice(2);
+  const ADDRESS = args.length > 0 ? args[0] : ZERO;
+  const PORT = args.length > 1 ? args[1] : 8545;
+
+  getGreet(ADDRESS, PORT);
+}

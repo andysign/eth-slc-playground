@@ -2,17 +2,20 @@
 
 /**
  * Deploy contract to local Ethereum provider.
- * usage: ./logic-integrator.js
+ *
+ * usage: ./logic-integrator.js <[OPTIONAL_PORT]>
+ * usageJS: const { deployLogic } = require('./logic-integrator'); // ...
  */
 
-const hre = require("hardhat");
-const { ethers } = require("ethers");
-
-const URL = "http://localhost:8545"; // Define constant for better readability
-const NAME = "Logic"; // Name of the contract to deploy
-
-async function deployLogic() {
+async function deployLogic(PORT) {
   try {
+    const hre = require("hardhat")
+    const { ethers } = require("ethers")
+
+    const URL = `http://localhost:${PORT}`; // Define constant for better readability
+    const NAME = "Logic"; // Name of the contract to deploy
+
+    if (!PORT) throw new Error(`InvalidArgs`);
 
     // Read artifact for Logic contract
     let artifact = null;
@@ -32,12 +35,19 @@ async function deployLogic() {
     const Logic = new ethers.ContractFactory(abi, bytecode, signer);
     const logic = await Logic.deploy();
     await logic.waitForDeployment();
-    console.log(logic.target);
 
+    return logic.target;
   } catch (error) {
       console.error("Error deploying Logic.sol:", error.message);
       process.exit(1); // Exit with a non-zero status code on error
   }
 }
 
-deployLogic();
+module.exports = { deployLogic }
+
+if (!module.parent) {
+  const args = process.argv.slice(2);
+  const PORT = args.length > 0 ? args[0] : 8545;
+
+  deployLogic(PORT).then(console.log);
+}

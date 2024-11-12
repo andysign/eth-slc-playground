@@ -4,27 +4,19 @@
  * Data to template (aka template) linker.
  *
  * usage: ./template-to-logic-n-cto-linker.js <TEMPLATE_ADDRESS> <INPUT_NAME> <OUTPUT_NAME>
- *
+ * usageJS: const { linkerData } = require('./data-to-template-linker'); // ...
  */
 
-const fs = require('fs');
-const path = require('path');
+async function linkerData(TEMPLATE_ADDRESS, INPUT_NAME, OUTPUT_NAME) {
+  const fs = require('fs');
+  const path = require('path');
 
-const ZERO = `0x${"0".repeat(40)}`;
+  const getPath = (n) => {
+    return n.indexOf("/") > -1 ? n : path.join(process.cwd(), "template/", n);
+  }
 
-const args = process.argv.slice(2);
-const TEMPLATE_ADDRESS = args.length > 0 ? args[0] : ZERO;
-const INPUT_NAME = args.length > 1 ? args[1] : "data.json";
-const OUTPUT_NAME = args.length > 2 ? args[2] : "data-addressed.json";
+  if (!TEMPLATE_ADDRESS || !INPUT_NAME || !OUTPUT_NAME) throw new Error(`InvalidArgs`);
 
-console.log("TEMPLATE_ADDRESS: ", TEMPLATE_ADDRESS);
-console.log("---");
-
-const getPath = (n) => {
-  return n.indexOf("/") > -1 ? n : path.join(process.cwd(), "template/", n);
-}
-
-async function linker() {
   if (!fs.existsSync(getPath(INPUT_NAME))) {
     console.log("ERROR:InputFileDoesNotExist");
     process.exit(1);
@@ -42,11 +34,26 @@ async function linker() {
 	data["templateAddress"] = TEMPLATE_ADDRESS;
   try {
     fs.writeFileSync(getPath(OUTPUT_NAME), JSON.stringify(data));
-    console.log(JSON.stringify(data, null, "  "));
+
+    return data;
   } catch (error) {
     console.log("Error writing file:", error.message);
     process.exit(1);
   }
 }
 
-linker();
+module.exports = { linkerData }
+
+if (!module.parent) {
+  const ZERO = `0x${"0".repeat(40)}`;
+
+  const args = process.argv.slice(2);
+  const TEMPLATE_ADDRESS = args.length > 0 ? args[0] : ZERO;
+  const INPUT_NAME = args.length > 1 ? args[1] : "data.json";
+  const OUTPUT_NAME = args.length > 2 ? args[2] : "data-addressed.json";
+
+  console.log("TEMPLATE_ADDRESS: ", TEMPLATE_ADDRESS);
+  console.log("---");
+
+  linkerData(TEMPLATE_ADDRESS, INPUT_NAME, OUTPUT_NAME).then(console.log);
+}

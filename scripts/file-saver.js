@@ -3,28 +3,26 @@
 /**
  * Deploy contract with file embedded in it.
  *
- * usage: ./file-saver.js <FILE_NAME>
+ * usage: ./file-saver.js <FILE_NAME> <[OPTIONAL_PORT]>
+ * usageJS: const { deployFile } = require('./file-saver.js'); // ...
  */
 
-const hre = require("hardhat");
-const { ethers } = require("ethers");
+async function deployFile(FILE_NAME, PORT) {
+  const hre = require("hardhat");
+  const { ethers } = require("ethers");
 
-const path = require("path");
-const fs = require("fs");
+  const path = require("path");
+  const fs = require("fs");
 
-const URL = "http://localhost:8545";
-const NAME = "FileSaver";
+  const URL = `http://localhost:${PORT}`;
+  const NAME = "FileSaver";
 
-const args = process.argv.slice(2);
-const FILE_NAME = args.length > 0 ? args[0] : "test.txt";
+  const getPath = (n) => {
+    return n.indexOf("/") > -1 ? n : path.join(process.cwd(), n);
+  }
 
-if (args.length === 0) fs.writeFileSync("test.txt", "Hello");
+  if (!FILE_NAME || !PORT) throw new Error(`InvalidArgs`);
 
-const getPath = (n) => {
-  return n.indexOf("/") > -1 ? n : path.join(process.cwd(), n);
-}
-
-async function deployFileSaver() {
   let artifact;
   try {
     artifact = hre.artifacts.readArtifactSync(NAME);
@@ -57,7 +55,8 @@ async function deployFileSaver() {
     const fileSaver = await FileSaver.deploy(bfr);
     await fileSaver.waitForDeployment();
     const { target } = fileSaver;
-    console.log(`${target}`);
+
+    return target;
   } catch (error) {
     // If error during deployment, log and exit with non-zero status code
     console.error("Error deploying Greeter:", error.message);
@@ -66,4 +65,14 @@ async function deployFileSaver() {
 
 }
 
-deployFileSaver();
+module.exports = { deployFile }
+
+if (!module.parent) {
+  const args = process.argv.slice(2);
+  const FILE_NAME = args.length > 0 ? args[0] : "test.txt";
+  const PORT = args.length > 1 ? args[1] : 8545;
+
+  if (args.length === 0) require("fs").writeFileSync("test.txt", "Hello");
+
+  deployFile(FILE_NAME, PORT).then(console.log);
+}

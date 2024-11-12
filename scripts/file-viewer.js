@@ -3,27 +3,24 @@
 /**
  * Deploy contract with file embedded in it.
  *
- * usage: ./file-viewer.js <ADDRESS> <[OUTPUT_PATH - optional]>
+ * usage: ./file-viewer.js <ADDRESS> <[OUTPUT_PATH]> <[OPTIONAL_PATH]>
+ * usageJS: const { view } = require('./file-viewer'); // ...
  */
 
-const hre = require("hardhat");
-const { ethers } = require("ethers");
+async function view(ADDRESS, OUT, PORT) {
+  const hre = require("hardhat");
+  const { ethers } = require("ethers");
 
-const path = require("path");
-const fs = require('fs');
+  const path = require("path");
+  const fs = require('fs');
 
-const URL = "http://localhost:8545";
-const NAME = "FileSaver";
+  const URL = `http://localhost:${PORT}`;
+  const NAME = "FileSaver";
 
-const args = process.argv.slice(2);
-const ZERO = `0x${"0".repeat(40)}`;
-const ADDRESS = args.length > 0 ? args[0] : ZERO
-const OUT = args.length > 1 ? args[1] : `/tmp/out.txt`;
+  const getPath = (n) => n.indexOf("/") > -1 ? n : path.join(process.cwd(), n);
 
-const getPath = (n) =>
-  n.indexOf("/") > -1 ? n : path.join(process.cwd(), n);
+  if (!ADDRESS || !OUT || !PORT) throw new Error(`InvalidArgs`);
 
-async function view() {
   let artifact = null;
   try {
     artifact = await hre.artifacts.readArtifact(NAME);
@@ -40,11 +37,22 @@ async function view() {
   const bfr = Buffer.from(data.replace("0x", ""), "hex");
   try {
     fs.writeFileSync(getPath(OUT), bfr);
-    console.log(`Saved to: ${getPath(OUT)}`);
+
+    return getPath(OUT);
   } catch (error) {
     console.log("Error writing file:", error.message);
     process.exit(1);
   }
 }
 
-view();
+module.exports = { view }
+
+if (!module.parent) {
+  const args = process.argv.slice(2);
+  const ZERO = `0x${"0".repeat(40)}`;
+  const ADDRESS = args.length > 0 ? args[0] : ZERO;
+  const OUT = args.length > 1 ? args[1] : `/tmp/out.txt`;
+  const PORT = args.length > 2 ? args[2] : 8545;
+
+  view(ADDRESS, OUT, PORT).then(console.log);
+}
