@@ -315,4 +315,61 @@ The Legacy Remix IDE ( forked from **[github.com/ethereum/remix-live](https://gi
 
 ---
 
+## Ethereum Smart Legal Contracts Playground: Designing the NFT Contract
+
+In order to properly manage the every the various elements that are related to our SLCs ( the CTO or data types file or the template or the grammar file ) it is important to use an **[ERC721](https://erc721.org/)** plus **[IPFS](https://docs.ipfs.tech/how-to/best-practices-for-nft-data/)** system.
+
+In order make manage the information efficiently, the chain logic needs to be split into two parts: the **1st part** needs to contain an NFT factory contract that will create only one NFT, to keep things simple, this NFT will contain the _CTO_ blob of data ( aka _Concerto Modeling Language_ ) and the _template_ blob of data ( aka the _grammar_ ); the **2nd part** needs to contain an NFT factory that will create the multiple NFTs where every single NFT will contain the  _data_ blob ( aka the _deal data_ ).
+
+See the diagram below:
+
+```
+┌────────┐
+│        │
+│ mint   │
+│        │
+└────────┘
+
+   │
+   └──────────────────────────────────────┐
+                                          │
+                                          │
+                                          ▼
+
+ ┌──────────────────────────────────────────────────────┐
+ │                                                      │
+ │ NftNonTransferable           ┌────────────────────┐  │
+ │                              │                    │  │
+ │ name: "NftNonTransferable",  │ safeMint onlyOwner │  │
+ │ symbol: "NNT",               │                    │  │
+ │ baseUri: "ipfs://",          └────────────────────┘  │
+ │ enumerable: true,                                    │
+ │ mintable: true,              ┌────────────────────┐  │
+ │ uriStorage: true,            │                    │  │
+ │ incremental: true            │ tokenURI( ID )     │  │
+ │                              │                    │  │
+ │                              └────────────────────┘  │
+ │                                                      │
+ └──────────────────────────────────────────────────────┘
+
+                                            │
+    ┌───────────────────────────────────────┘
+    │
+    ▼
+
+ ┌─────────────┐
+ │             │
+ │ viewNftById │
+ │             │
+ └─────────────┘
+```
+
+To craft the first contract, one can simply program the Solidity code from scratch in _Remix_ ( either the **[Latest Remix](https://remix.ethereum.org/)** or the **[Legacy Remix](https://github.com/CDECatapult/remix)** ) or, to keep the code as standardized as possible, use the **[ContractsWizard by OpenZeppelin](https://github.com/OpenZeppelin/contracts-wizard)**, more exactly the older version **[wizard@v0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)**. The pragma could be changed to **`0.8.19`**. And last, but not least, one can convert the _normal_ Solidity NFT contract into a _non-transferable_ NFT ct just by adding the **`require(from == address(0))`** restriction into the **`_beforeTokenTransfer`** function.
+
+Note that when debugging editing the NFT code in Remix, the import needs section at the top needs to be updated to include the version ( e.g.: **`@openzeppelin/contracts@4.9.5`** ).
+
+One can then use _IPFS_ programmatically using _fetch_ ( aka _node-fetch_ ) or other NPMs to collect the data blob and _add_ it to the IPFS network obtaining the _CID_ and using the it to then mint the NFT with _EtherJs_ or any other similar NPM.
+
+---
+
 ---
