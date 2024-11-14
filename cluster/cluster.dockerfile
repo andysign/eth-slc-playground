@@ -3,10 +3,10 @@
 # Use the official Ethereum GoLang Client
 FROM ethereum/client-go:v1.13.4
 
+WORKDIR /root/.ethereum/
+
 # Updating and Installing Bash
 RUN apk add --no-cache bash
-
-WORKDIR /root/.ethereum/
 
 # Changing the Shell
 SHELL ["/bin/bash", "-c"]
