@@ -1,22 +1,12 @@
 # docker build -t geth-poa-node -f ./cluster.dockerfile .
 
-# Starting From A Stable Alpine Image
-FROM alpine:3.13
-## Optionally specify a specific platform image
-## FROM --platform=linux/arm64 alpine:3.13@sha256:448028a5480dcea5eae6ed1442fb85a44921c41972a405987883aee3abdaf410
-
-WORKDIR /root
-
-# Adding the Ethereum GoLang Client
-COPY --from=ethereum/client-go:v1.13.4 /usr/local/bin/geth .
-## Optionally specify a specific platform image
-## COPY --from=ethereum/client-go:v1.10.14@sha256:4aa354e5d2b8e0551de5d5f3cc45794a301e3b419369818c6bbb79ab8555d17a /usr/local/bin/geth .
-RUN mv geth /usr/local/bin/
-RUN ln -s /usr/local/bin/geth .
+# Use the official Ethereum GoLang Client
+FROM ethereum/client-go:v1.13.4
 
 # Updating and Installing Bash
-RUN apk update && \
-    apk add bash
+RUN apk add --no-cache bash
+
+ENV GETHDIR = /.ethereum/geth
 
 # Changing the Shell
 SHELL ["/bin/bash", "-c"]
