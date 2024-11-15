@@ -1,22 +1,12 @@
 # docker build -t geth-poa-node -f ./cluster.dockerfile .
 
-# Starting From A Stable Alpine Image
-FROM alpine:3.13
-## Optionally specify a specific platform image
-## FROM --platform=linux/arm64 alpine:3.13@sha256:448028a5480dcea5eae6ed1442fb85a44921c41972a405987883aee3abdaf410
+# Use the official Ethereum GoLang Client
+FROM ethereum/client-go:v1.13.4
 
-WORKDIR /root
-
-# Adding the Ethereum GoLang Client
-COPY --from=ethereum/client-go:v1.13.4 /usr/local/bin/geth .
-## Optionally specify a specific platform image
-## COPY --from=ethereum/client-go:v1.10.14@sha256:4aa354e5d2b8e0551de5d5f3cc45794a301e3b419369818c6bbb79ab8555d17a /usr/local/bin/geth .
-RUN mv geth /usr/local/bin/
-RUN ln -s /usr/local/bin/geth .
+WORKDIR /root/.ethereum/
 
 # Updating and Installing Bash
-RUN apk update && \
-    apk add bash
+RUN apk add --no-cache bash
 
 # Changing the Shell
 SHELL ["/bin/bash", "-c"]
@@ -31,14 +21,14 @@ ENV NODE_NUMBER=${NODE_NUMBER}
 RUN mkdir -p node
 
 # Step 2: Copy the node environment file
-COPY .env.nodes /root/.env
+COPY .env.nodes .env
 
 # Step 3: Import the account of the node with a password
 RUN <<EOF
     set -ex
     source .env
     export TEMP=PRIVKEY0$NODE_NUMBER
-    ./geth --datadir node account import --password <(echo) <(echo ${!TEMP})
+    geth --datadir node account import --password <(echo) <(echo ${!TEMP})
 EOF
 
 # Step 4: Set up the node's key
@@ -65,7 +55,7 @@ RUN <<EOF
 EOF
 
 # Step 6: Copy the genesis template
-COPY genesis-template.json /root/genesis-template.json
+COPY genesis-template.json .
 
 # Step 7: Create the actual genesis file from the template
 RUN <<EOF
@@ -81,7 +71,7 @@ RUN <<EOF
 EOF
 
 # Step 8: Initialize the node
-RUN ./geth init --datadir node genesis.json
+RUN geth init --datadir node genesis.json
 
 # Step 9: Create a node-specific start script
 RUN <<EOF
@@ -90,7 +80,7 @@ RUN <<EOF
     export TEMP="ADDRESS0$NODE_NUMBER"
     touch start.sh
     chmod +x start.sh
-    echo "touch /tmp/pwd && ./geth \\" >> start.sh
+    echo "touch /tmp/pwd && geth \\" >> start.sh
     echo "  --datadir=node \\" >> start.sh
     echo "  --syncmode \"full\" \\" >> start.sh
     echo "  --port 3031${NODE_NUMBER} \\" >> start.sh
@@ -119,12 +109,12 @@ RUN <<EOF
 EOF
 
 # Step 10: Clean up the unnecessary .env file
-RUN rm /root/.env
+RUN rm .env
 
 # Ports: Expose the node's port and protocol dynamically
 EXPOSE 3031${NODE_NUMBER} 3031${NODE_NUMBER}/udp
 
-ENTRYPOINT ["sh", "-c", "/root/start.sh"]
+ENTRYPOINT ["sh", "-c", "/root/.ethereum/start.sh"]
 
 # docker network create --subnet=172.30.0.0/24 eth-slc-infra_test
 # docker run --rm -h node0$NODE_NUMBER --name node0$NODE_NUMBER -p 0.0.0.0:854$NODE_NUMBER:854$NODE_NUMBER --network eth-slc-infra_test --ip 172.30.0.10$NODE_NUMBER  geth-poa-node0$NODE_NUMBER
