@@ -223,7 +223,7 @@ For more information read the below section on _converting_ SLCs.
 
 ## Ethereum Smart Legal Contracts Playground: Converting Retrieved SLC Into PDF
 
-As said above, with the help of the provided scripts ( e.g.: the **`slc-retriever.js`** script ), one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be layed out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
+As said above, with the help of the provided scripts ( e.g.: the **`slc-retriever.js`** script ), one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be laid out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
 
 Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps: 1). to **_DRAFT_** the desired SLC into a human-readable **MD** file ( w/ Accord's **Cicero** NPM ); 2). to then, with it, generate an intermediary human-readable **HTML** file ( with Accord's **Markus** NPM this time ); 3). to then generate the final human-readable **PDF** file ( with Accord's **Markus** again ).
 
@@ -321,7 +321,7 @@ In order to properly manage the every the various elements that are related to o
 
 In order make manage the information efficiently, the chain logic needs to be split into two parts: the **1st part** needs to contain an NFT factory contract that will create only one NFT, to keep things simple, this NFT will contain the _CTO_ blob of data ( aka _Concerto Modeling Language_ ) and the _template_ blob of data ( aka the _grammar_ ); the **2nd part** needs to contain an NFT factory that will create the multiple NFTs where every single NFT will contain the  _data_ blob ( aka the _deal data_ ).
 
-See the diagram below:
+See the diagram below the 1st part:
 
 ```
 ┌────────┐
@@ -332,7 +332,6 @@ See the diagram below:
 
    │
    └──────────────────────────────────────┐
-                                          │
                                           │
                                           ▼
 
@@ -348,7 +347,49 @@ See the diagram below:
  │ uriStorage: true,            │                    │  │
  │ incremental: true            │ tokenURI( ID )     │  │
  │                              │                    │  │
- │                              └────────────────────┘  │
+ │ noTransferOrBurn: true       └────────────────────┘  │
+ │                                                      │
+ └──────────────────────────────────────────────────────┘
+
+                                            │
+    ┌───────────────────────────────────────┘
+    │
+    ▼
+
+ ┌─────────────┐
+ │             │
+ │ viewNftById │
+ │             │
+ └─────────────┘
+```
+
+See the diagram below the 2st part:
+
+```
+┌────────┐
+│        │
+│ mint   │
+│        │
+└────────┘
+
+   │
+   └──────────────────────────────────────┐
+                                          │
+                                          ▼
+
+ ┌──────────────────────────────────────────────────────┐
+ │                                                      │
+ │ Nft                          ┌────────────────────┐  │
+ │                              │                    │  │
+ │ name: "Nft",                 │ safeMint onlyOwner │  │
+ │ symbol: "NFT",               │                    │  │
+ │ baseUri: "ipfs://",          └────────────────────┘  │
+ │ enumerable: true,                                    │
+ │ mintable: true,              ┌────────────────────┐  │
+ │ uriStorage: true,            │                    │  │
+ │ incremental: true            │ tokenURI( ID )     │  │
+ │                              │                    │  │
+ │ noBurn: true                 └────────────────────┘  │
  │                                                      │
  └──────────────────────────────────────────────────────┘
 
@@ -366,9 +407,11 @@ See the diagram below:
 
 To craft the first contract, one can simply program the Solidity code from scratch in _Remix_ ( either the **[Latest Remix](https://remix.ethereum.org/)** or the **[Legacy Remix](https://github.com/CDECatapult/remix)** ) or, to keep the code as standardized as possible, use the **[ContractsWizard by OpenZeppelin](https://github.com/OpenZeppelin/contracts-wizard)**, more exactly the older version **[wizard@v0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)**. The pragma could be changed to **`0.8.19`**. And last, but not least, one can convert the _normal_ Solidity NFT contract into a _non-transferable_ NFT ct just by adding the **`require(from == address(0))`** restriction into the **`_beforeTokenTransfer`** function.
 
+To craft the second contract, in a similar way with what has been described above, one can simply craft the everything in _Remix_ or, to keep is standardised, one can use **[ContractsWizard](https://github.com/OpenZeppelin/contracts-wizard)** ( ver **[0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)** ). This requires the pragma to be changed to **`0.8.19`**. Note that the contract made using the standard Wizard should already be non-burnable.
+
 Note that when debugging editing the NFT code in Remix, the import needs section at the top needs to be updated to include the version ( e.g.: **`@openzeppelin/contracts@4.9.5`** ).
 
-One can then use _IPFS_ programmatically using _fetch_ ( aka _node-fetch_ ) or other NPMs to collect the data blob and _add_ it to the IPFS network obtaining the _CID_ and using the it to then mint the NFT with _EtherJs_ or any other similar NPM.
+One can then use _IPFS_ programmatically using _fetch_ ( aka _node-fetch_ ) or other NPMs to collect the data blob and _add_ it to the IPFS network obtaining the _CID_ ( either the IPFS Content ID hash **`v0`** or **`v1`** ) and using the it to then mint the NFT with _EtherJs_ or any other similar NPMs.
 
 ---
 

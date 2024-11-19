@@ -1,6 +1,6 @@
 {
   "name": "eth-slc-playground",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Ethereum Smart Legal Contracts Playground",
   "main": "index.js",
   "scripts": {
@@ -9,9 +9,9 @@
     "hhnode:localhost": "$(npm root)/.bin/hardhat node --hostname 127.0.0.1",
     "hhnode": "npm run hhnode:localhost",
     "wait": "$(npm root)/.bin/wait-on http://localhost:8545",
-    "test:hardhat": "$(npm root)/.bin/hardhat test test/NftNonTransferable.mjs --network hardhat",
-    "test:dev": "$(npm root)/.bin/hardhat test test/NftNonTransferable.mjs --network dev",
-    "test:geth": "$(npm root)/.bin/hardhat test test/NftNonTransferable.mjs --network geth",
+    "test:hardhat": "$(npm root)/.bin/hardhat test test/*.mjs --network hardhat",
+    "test:dev": "$(npm root)/.bin/hardhat test test/*.mjs --network dev",
+    "test:cluster": "$(npm root)/.bin/hardhat test test/*.mjs --network cluster",
     "test": "$(npm root)/.bin/concurrently --kill-others \"npm run hhnode\" \"npm run wait && npm run test:hardhat\""
   },
   "devDependencies": {

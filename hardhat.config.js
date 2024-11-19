@@ -15,6 +15,10 @@ module.exports = {
     geth: {
       url: "http://127.0.0.1:8541/", // Multiple Nodes (Geth)
       chainId: 20230901,
+    },
+    cluster: {
+      url: "http://127.0.0.1:8541/", // Nodes Alias (Geth)
+      chainId: 20230901,
     }
   },
   solidity: {
