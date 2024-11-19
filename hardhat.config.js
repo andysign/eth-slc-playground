@@ -8,9 +8,13 @@ module.exports = {
       // url: "http://127.0.0.1:8545/", // URL cannot be set for HH node
       chainId: 31337,
     },
-    localhost: {
+    dev: {
       url: "http://127.0.0.1:8545/", // Localhost (Geth)
       chainId: 1337,
+    },
+    geth: {
+      url: "http://127.0.0.1:8541/", // Multiple Nodes (Geth)
+      chainId: 20230901,
     }
   },
   solidity: {
