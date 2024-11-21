@@ -70,16 +70,10 @@ npm install
 
 To run Geth in DEV solo mode, use the following:
 
-Just to make sure clean the data folder:
+Just to make sure clean the data folder ( or skip this one especially if you want to continue using en existing chain ):
 
 ```sh
 ./scripts/geth-cleanup.sh
-```
-
-Prepare the dev node:
-
-```sh
-./scripts/geth-prepare.sh
 ```
 
 Run the dev node:
