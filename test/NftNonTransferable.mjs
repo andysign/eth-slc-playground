@@ -73,7 +73,7 @@ describe("NftNonTransferable", function () {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
-      expect(() => nft.transferFrom(signer.address, ZERO, 0)).to.be.reverted
+      await expect(nft.transferFrom(signer.address, ZERO, 0)).to.be.reverted
     })
     it("Should not be able to mint a new NFT as a non-owner", async () => {
       const attacker = second
@@ -82,7 +82,7 @@ describe("NftNonTransferable", function () {
       !isHH && (await tx.wait())
       const { nft } = await deployNFT()
       const meta = "example-metadata"
-      expect(() => nft.connect(attacker).safeMint(to, meta)).to.be.reverted
+      await expect(nft.connect(attacker).safeMint(to, meta)).to.be.reverted
     })
   })
 
@@ -91,7 +91,7 @@ describe("NftNonTransferable", function () {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
-      expect(() => nft.transferFrom(signer.address, second.address, 0)).to.be.reverted
+      await expect(nft.transferFrom(signer.address, second.address, 0)).to.be.reverted
     })
     it("Should throw error when trying to transfer", async () => {
       const { nft } = await deployNFT()
