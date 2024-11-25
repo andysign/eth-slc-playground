@@ -409,4 +409,56 @@ One can then use _IPFS_ programmatically using _fetch_ ( aka _node-fetch_ ) or o
 
 ---
 
+## Ethereum Smart Legal Contracts Playground: Interacting With IPFS Manually
+
+In order to interact with IPFS, one can interact with the FOUR stand-alone / module-based scripts provided: **`scripts/ipfs-add.js`**, **`scripts/ipfs-cp.js`**, **`scripts/ipfs-get.js`** and **`scripts/ipfs-pin.js`**. These scripts are designed to be used in conjunction with the two existing token contracts, namely, the _non-transferable_ NFT factory and the regular _transferable_ NFT factory.
+
+**Note**: It is important to first run IPFs, in a separate terminal, either as a solo or using the provided **`docker-compose.yaml`** file.
+
+To manage **IPFS** _assets_ manually one can use the following:
+
+Create a test file:
+
+```sh
+echo 'Hello World!' > hello-world.txt # MD5 8ddd8be4b179a529afa5f2ffae4b9858
+```
+
+Add the file to IPFS and grab the CID and make sure to copy the CID into your clipboard ( if no arg an empty file will added ):
+
+```sh
+./scripts/ipfs-add.js hello-world.txt
+# QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG
+# ./scripts/ipfs-add.js <[FILE_NAME]> [<CID_VER>] [<PORT>] [<HOST>]
+```
+
+Check if the CID hash is in IPFS:
+
+```sh
+./scripts/ipfs-get.js QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG ./output.txt
+# ./output.txt
+# ./scripts/ipfs-get.js [<CID>] [<OUT>] [<PORT>] [<HOST>]
+```
+
+Make sure you use copy to make the IPFS cid visible in your IPFS GUI ( **[http://localhost:5001/webui](http://localhost:5001/webui)** ) which is similar to creating a shortcut for the cid that is basically the CID itself with a slash in front of it.
+
+```sh
+./scripts/ipfs-cp.js QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG /QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG
+# /QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG
+# ./scripts/ipfs-cp.js [<CID>] [<PATH_WITH_SLASH_PREFIX>] [<PORT>] [<HOST>]
+```
+
+Finally, pin the newly uploaded IPFS object:
+
+```sh
+./scripts/ipfs-pin.js QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG
+# QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG
+# ./scripts/ipfs-cp.js [<CID>] [<ALIAS>] [<PORT>] [<HOST>]
+```
+
+**Note**: If everything goes well, this should appear in the ipfs GUI itself ( **[http://localhost:5001/webui](http://localhost:5001/webui)** ) under **FILES**, already pinned and with exactly **13B** as in the **Size** column ( aka file-size ).
+
+**NoteTwo**: A way for pinning automatically detecting what has been uploaded inside the IPFS network and telling all the nodes to pin those new pieces of data for increase availability, should be crafted later.
+
+---
+
 ---
