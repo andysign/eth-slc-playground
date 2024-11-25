@@ -1,5 +1,5 @@
 # docker build -t ipfs-node -f ./ipfs.dockerfile .
-FROM ipfs/kubo:release
+FROM ipfs/kubo:v0.31.0
 
 ENV IPFS_PATH=/data/ipfs
 
@@ -10,7 +10,7 @@ ENV LIBP2P_FORCE_PNET=1
 COPY swarm.key ${IPFS_PATH}/swarm.key
 
 # Copy WebUI to be incorporated into the local DAG
-COPY webui.car ${IPFS_PATH}/
+COPY ipfs-webui@v4.3.2.car ${IPFS_PATH}/webui.car
 
 # Copy init script which will run on startup
 COPY ipfs-startup.sh /container-init.d
