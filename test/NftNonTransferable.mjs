@@ -10,7 +10,7 @@ const PK = "7b98417687d193e2176e967d4f49e3ca1da48d5c75d72602626e6447fed29899"
 const ONE_ETH = ethers.parseEther("1")
 const ZERO = "0x0000000000000000000000000000000000000000"
 
-describe("NftNonTransferable", function () {
+describe("DocumentStorage", function () {
   let provider, signer, artifact, abi, bytecode, second, isHH
 
   async function getIsNetworkHardHat() {
@@ -20,7 +20,7 @@ describe("NftNonTransferable", function () {
   }
 
   beforeEach(async () => {
-    artifact = await hre.artifacts.readArtifact("NftNonTransferable")
+    artifact = await hre.artifacts.readArtifact("DocumentStorage")
     abi = artifact.abi
     bytecode = artifact.bytecode
     provider = new ethers.JsonRpcProvider(RPC_URL)
@@ -37,13 +37,13 @@ describe("NftNonTransferable", function () {
   }
 
   describe("Contract Deployment", async function () {
-    it("Should deploy a new NftNonTransferable contract", async () => {
+    it("Should deploy a new DocumentStorage contract", async () => {
       const { nft } = isHH ? await loadFixture(deployNFT) : await deployNFT()
       expect(nft.address).to.not.be.null
     })
     it("Should have the correct name and symbol", async () => {
       const { nft } = isHH ? await loadFixture(deployNFT) : await deployNFT()
-      expect(await nft.name()).to.equal("NftNonTransferable")
+      expect(await nft.name()).to.equal("DocumentStorage")
       expect(await nft.symbol()).to.equal("NNT")
     })
   })

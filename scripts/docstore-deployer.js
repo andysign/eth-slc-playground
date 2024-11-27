@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Deploy NFT contract to a local blockchain net
+ * Deploy the document store as a non-transferable NFT contract to a local blockchain network
  *
- * usage: ./nft-deployer.js <[OPTIONAL_PORT]>
- * usageJS: const { deployNft } = require('./nft-deployer.js'); // ...
+ * usage: ./docstore-deployer.js <[OPTIONAL_PORT]>
+ * usageJS: const { deployDocStore } = require('./docstore-deployer.js'); // ...
  */
 
-async function deployNft(PORT) {
+async function deployDocStore(PORT) {
   const hre = require("hardhat");
   const { ethers } = require("ethers");
 
@@ -15,7 +15,7 @@ async function deployNft(PORT) {
   const URL = `http://localhost:${PORT}`;
 
   // Name of the contract
-  const NAME = "Nft";
+  const NAME = "DocumentStore";
 
   if (!PORT) throw new Error(`InvalidArgs`);
 
@@ -34,24 +34,24 @@ async function deployNft(PORT) {
   const signer = await provider.getSigner();
 
   // Create a contract factory to then deploy the contract and wait
-  const Nft = new ethers.ContractFactory(abi, bytecode, signer);
-  let nft;
+  const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
+  let docStore;
   try {
-    nft = await Nft.deploy();
+    docStore = await DocumentStore.deploy();
   } catch (error) {
-    console.error("Error deploying contract.", error.message);
+    console.error("Error deploying Document Storage NFT factory contract.", error.message);
     process.exit(1); // Exit with a non-zero status code on error
   }
-  await nft.waitForDeployment();
+  await docStore.waitForDeployment();
 
-  return nft.target;
+  return docStore.target;
 }
 
-module.exports = { deployNft }
+module.exports = { deployDocStore }
 
 if (!module.parent) {
   const args = process.argv.slice(2);
   const PORT = args.length > 0 ? args[0] : 8545;
 
-  deployNft(PORT).then(a=>console.log(`NFT deployed at ${a}`));
+  deployDocStore(PORT).then(a=>console.log(`Document Storage NFT factory contract deployed at ${a}`));
 }
