@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * Copy any IPFS files or dirs into the IPFS MFS so that it becomes visible in the UI.
+ * Pins an existing IPFS obj to making sure such obj doesn't get cleaned by the garbage collector
  *
- * usage: ./ipfs-cp.js [<CID>] [<ALIAS>] [<PORT>] [<HOST>]
- * usageJS: const { ipfsCp } = require('./ipfs-cp.js'); // ...
+ * usage: ./ipfs-pin.js [<CID>] [<ALIAS>] [<PORT>] [<HOST>]
+ * usageJS: const { ipfsPin } = require('./ipfs-pin.js'); // ...
  */
 
 async function ipfsPin(CID, ALIAS, PORT, HOST) {
@@ -44,5 +44,5 @@ if (!module.parent) {
   const PORT = args.length > 2 ? args[2] : PORT_DEFAULT;
   const HOST = args.length > 3 ? args[3] : HOST_DEFAULT;
 
-  ipfsPin(CID, ALIAS, PORT, HOST).then(console.log);
+  ipfsPin(CID, ALIAS, PORT, HOST).then(cid=>console.log(`Pinned ${cid}`));
 }

@@ -56,6 +56,20 @@ The composition of our SLC implementation is as follows:
 
 ---
 
+## Ethereum Smart Legal Contracts Playground: The Versions of All the Underlying Dependencies
+
+In terms of dependencies, this project has been tested, on a MacBook with **Sonoma Os 14.7**, using:
+
+* Node **`v20.15.0`**
+* NPM **`10.7.0`**
+
+As for virtualisation, this has been tested using:
+
+* Docker **`version 25.0.2`**
+* Docker Compose version **`v2.24.3-desktop.1`**
+
+---
+
 ## Ethereum Smart Legal Contracts Playground: Install Dependencies
 
 To install the required NPMs just run the usual:
@@ -90,134 +104,21 @@ Compile the smart contract:
 npm run compile
 ```
 
-To run this code step-by-step follow the hidden details below:
-
-<details>
-
-Run the deployer script ( save the output to clipboard / file ):
-
-```sh
-./scripts/logic-integrator.js
-# OUTPUTS: 0xcada19e62725323C7E758ed6E7fC9EB58879A521
-# CALL_WITH: ./scripts/logic-caller.js 0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9
-```
-
-Run the FileSaver to save the CTO file ( save the output to clipboard / file ):
-
-```sh
-./scripts/file-saver.js ./template/model/model.cto
-# OUTPUTS: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a
-```
-
-Get the un-altered template and append the hidden line containing the two addresses:
-
-```sh
-# cat template/text/grammar.tem.md.txt <( echo '<!-- LOGIC: 0xcada19e62725323C7E758ed6E7fC9EB58879A521, CTO: 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a -->' ) \
-# > template/text/grammar.tem.md
-./scripts/template-to-logic-n-cto-linker.js \
-  0xcada19e62725323C7E758ed6E7fC9EB58879A521 0x123ADF4B24091b75D032AF0BAB40a0f179942b8a \
-  ./template/text/grammar.tem.md.txt ./template/text/grammar.tem.md
-```
-
-Run the FileSaver to save the template file ( grammar.tem ). Save the output to clipboard / file:
-
-```sh
-./scripts/file-saver.js ./template/text/grammar.tem.md
-# OUTPUTS: 0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02
-```
-
-Create the addressed _Deal Data_ JSON file based on data.json by adding required key-value pairs ( make sure you have **jq** installed with **`apt install -y jq`** ):
-
-```sh
-# cat template/data.json \
-# | jq '. += {templateAddress: "0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02"}' \
-# > template/data-addressed.json
-./scripts/data-to-template-linker.js 0x458C2A06ba8dC3dEF078513ad98e9da8ceD39E02 \
-  ./template/data.json ./template/data-addressed.json
-```
-
-Run the FileSaver one last time to save the data-addressed file:
-
-```sh
-./scripts/file-saver.js ./template/data-addressed.json
-# OUTPUTS: 0xFFF0123456789012345678901234567890012345
-```
-
-</details>
-
-The all-in-one SLC int script could also be used:
-
-```sh
-./scripts/slc-initialiser.js
-# OR
-./scripts/slc-initialiser.js $CTO_PATH $TEMPLATE_IN_PATH $TEMPLATE_OUT_PATH $DATA_IN_PATH $DATA_OUT_PATH;
-```
+To run this code step-by-step follow the hidden details below the instructions found in below.
 
 ---
 
 ## Ethereum Smart Legal Contracts Playground: Viewing Data With the Dev Node
 
-To view all the all the pieces of information about the _Smart Legal Contracts_ ( _SLCs_ ) saved on-chain, one can use the the same set of set of steps described above - _File Viewer_ ( **`file-viewer.js`** ), _Logic Caller_ ( **`logic-caller.js`** ), etc.
+To view all the all the pieces of information about the _Smart Legal Contracts_ ( _SLCs_ ) saved on-chain, one can use a combination of IPFS, Geth getter function calling and File conversion.
 
-To run the _view_ code step-by-step follow the hidden details below:
-
-<details>
-
-Assuming that you know the _address_ of a Deal Data JSON object then get the data with:
-
-```sh
-./scripts/file-viewer.js $DEAL_DATA_ADDRESS ./template/data-addressed.json && \
-TEMPLATE_ADDRESS=$(cat ./template/data-addressed.json | jq -r .templateAddress) && \
-echo $TEMPLATE_ADDRESS
-```
-
-You might want to remove the last _key-pair_ and save the output into a separate **data.json** file:
-
-```sh
-cat ./template/data-addressed.json | jq '. | del(.templateAddress)' > ./template/data.json
-```
-
-With the template address saved in a variable get the template, as in _grammar.tem_ with:
-
-```sh
-./scripts/file-viewer.js $TEMPLATE_ADDRESS ./template/text/grammar.tem.md && \
-cat ./template/text/grammar.tem.md && echo
-```
-
-Last, but not least, having that file in place, it would be possible to use another script to extract the address of the CTO file with and with that pull the CTO file from the blockchain:
-
-```sh
-CTO_ADDRESS=$(cat ./template/text/grammar.tem.md | tail -1 | tr -s ' ' '\n' | tail -2 | head -1) && \
-./scripts/file-viewer.js $CTO_ADDRESS ./template/model/model.cto && \
-cat ./template/model/model.cto && echo
-```
-
-In a similar way the address of the Logic can also be extracted with:
-
-```sh
-LOGIC_ADDRESS=$(cat ./template/text/grammar.tem.md | tail -1 | tr -s ' ' '\n' | tail -4 | head -1 | tr ',' '\n' | head -1) && \
-echo $LOGIC_ADDRESS
-```
-
-</details>
-
-The all-in-one SLC view script could also be used:
-
-```sh
-./scripts/slc-retriever.js $DEAL_DATA_ADDRESS
-# OR
-./scripts/slc-retriever.js $DEAL_DATA_ADDRESS $OUTPUT_FOLDER_PATH
-```
-
-This set of files could be in turn used to _draft_ ( or create ) the human-readable **MD** file, then the **HTML** file and, lastly, the **PDF** file ( for this step, a particular folder and file structure is required and a few extra libraries are also needed which will be described later ).
-
-For more information read the below section on _converting_ SLCs.
+For more information read the below sections.
 
 ---
 
 ## Ethereum Smart Legal Contracts Playground: Converting Retrieved SLC Into PDF
 
-As said above, with the help of the provided scripts ( e.g.: the **`slc-retriever.js`** script ), one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be laid out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
+As said before, one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be laid out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
 
 Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps: 1). to **_DRAFT_** the desired SLC into a human-readable **MD** file ( w/ Accord's **Cicero** NPM ); 2). to then, with it, generate an intermediary human-readable **HTML** file ( with Accord's **Markus** NPM this time ); 3). to then generate the final human-readable **PDF** file ( with Accord's **Markus** again ).
 
@@ -315,7 +216,7 @@ In order to properly manage the every the various elements that are related to o
 
 In order make manage the information efficiently, the chain logic needs to be split into two parts: the **1st part** needs to contain an NFT factory contract that will create only one NFT, to keep things simple, this NFT will contain the _CTO_ blob of data ( aka _Concerto Modeling Language_ ) and the _template_ blob of data ( aka the _grammar_ ); the **2nd part** needs to contain an NFT factory that will create the multiple NFTs where every single NFT will contain the  _data_ blob ( aka the _deal data_ ).
 
-See the diagram below the 1st part:
+See the diagram below ( the 1st part ):
 
 ```
 ┌────────┐
@@ -357,7 +258,17 @@ See the diagram below the 1st part:
  └─────────────┘
 ```
 
-See the diagram below the 2st part:
+For the first iteration, we will use the following, which is crafter according the the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for GrammarAndCTO non-transferable NFT **METADATA** ( the 1st part ):
+
+```json
+{ "custom_fields": { "grammar_tem_md": "Q456...", "model_cto": "Q123..." },
+  "name": "GrammarAndCto",
+  "description": "NFT containing links two SLC files, grammar.tem.md and model.cto",
+  "file_url": "javascript:undefined"
+}
+```
+
+See the diagram below ( the 2st part ):
 
 ```
 ┌────────┐
@@ -399,6 +310,13 @@ See the diagram below the 2st part:
  └─────────────┘
 ```
 
+Similarly, for the first iteration, we will use the following, which is, again, crafter according the the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for Data NFT **METADATA** ( the 2st part ):
+
+```json
+{ "name": "Data","description": "SLC Deal Data data.json file","file_url": "Q0123abcd" }
+```
+
+
 To craft the first contract, one can simply program the Solidity code from scratch in _Remix_ ( either the **[Latest Remix](https://remix.ethereum.org/)** or the **[Legacy Remix](https://github.com/CDECatapult/remix)** ) or, to keep the code as standardized as possible, use the **[ContractsWizard by OpenZeppelin](https://github.com/OpenZeppelin/contracts-wizard)**, more exactly the older version **[wizard@v0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)**. The pragma could be changed to **`0.8.19`**. And last, but not least, one can convert the _normal_ Solidity NFT contract into a _non-transferable_ NFT ct just by adding the **`require(from == address(0))`** restriction into the **`_beforeTokenTransfer`** function.
 
 To craft the second contract, in a similar way with what has been described above, one can simply craft the everything in _Remix_ or, to keep is standardised, one can use **[ContractsWizard](https://github.com/OpenZeppelin/contracts-wizard)** ( ver **[0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)** ). This requires the pragma to be changed to **`0.8.19`**. Note that the contract made using the standard Wizard should already be non-burnable.
@@ -427,7 +345,7 @@ Add the file to IPFS and grab the CID and make sure to copy the CID into your cl
 
 ```sh
 ./scripts/ipfs-add.js hello-world.txt
-# QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG
+# Added QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG
 # ./scripts/ipfs-add.js <[FILE_NAME]> [<CID_VER>] [<PORT>] [<HOST>]
 ```
 
@@ -435,7 +353,7 @@ Check if the CID hash is in IPFS:
 
 ```sh
 ./scripts/ipfs-get.js QmfM2r8seH2GiRaC4esTjeraXEachRt8ZsSeGaWTPLyMoG ./output.txt
-# ./output.txt
+# Output ./output.txt
 # ./scripts/ipfs-get.js [<CID>] [<OUT>] [<PORT>] [<HOST>]
 ```
 
@@ -458,6 +376,51 @@ Finally, pin the newly uploaded IPFS object:
 **Note**: If everything goes well, this should appear in the ipfs GUI itself ( **[http://localhost:5001/webui](http://localhost:5001/webui)** ) under **FILES**, already pinned and with exactly **13B** as in the **Size** column ( aka file-size ).
 
 **NoteTwo**: A way for pinning automatically detecting what has been uploaded inside the IPFS network and telling all the nodes to pin those new pieces of data for increase availability, should be crafted later.
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Interacting With the Two NFT Factories Manually
+
+As mentioned before, there are two NFT Factory contracts, namely **`NftNonTransferable`** aka _NNT_ and **`Nft`**. aka _NFT_ To manage NFTs trough this two-factory systems, one can go trough the following steps.
+
+**Note**: Make sure you have, in two separate terminals, either **`HardHat`** + **`IpfsSolo`** open, the **`GethDev`** + **`IpfsSolo`** or just the **`Cluster`**.
+
+Start by deploying the first NFT Factory, as in, **`NftNonTransferable`** ( copy the address because you'll need this later ):
+
+```sh
+./scripts/nnt-deployer.js
+# NNT deployed at 0x5FbDB2315678afecb367f032d93F642f64180aa3
+A=0x5FbDB2315678afecb367f032d93F642f64180aa3
+```
+
+Then the second NFT Factory, as in, **`Nft`** ( copy the address because you'll need this later ):
+
+```sh
+./scripts/nft-deployer.js
+# NFT deployed at 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+B=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+```
+
+Mint the first NNT ( **`NftNonTransferable`** ) and make sure you remember the tokenId which should be zero in the minting is done right after deployment.
+
+```sh
+./scripts/mint-nnt.js $A
+# NNT tokenId 0
+```
+
+Link the grammar and cto into the data json, also known as **`data-addressed.json`**.
+
+```sh
+./scripts/data-to-grammar-n-cto-linker.js ${A}/0
+# Outputted to template/data-addressed.json
+```
+
+Mint the first NFT ( **`Nft`** ) and, again, like before, remember the tokenId for this new _data_ NFT which should be zero if done right after deployment.
+
+```sh
+./scripts/mint-nft.js $B
+# NFT tokenId 0
+```
 
 ---
 

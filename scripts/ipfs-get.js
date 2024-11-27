@@ -47,7 +47,7 @@ if (!module.parent) {
   const EMPTY = "QmbFMke1KXqnYyBBWxB74N4c5SBnJMVAiMNRcGu6x1AwQH";
 
   const CID_DEFAULT = EMPTY;
-  const OUT_DEFAULT = `/tmp/out-${crypto.randomUUID().substring(0, 13)}`;
+  const OUT_DEFAULT = `/tmp/out-${require("crypto").randomUUID().substring(0, 13)}`;
   const PORT_DEFAULT = 5001;
   const HOST_DEFAULT = "localhost";
 
@@ -59,11 +59,11 @@ if (!module.parent) {
   const HOST = args.length > 3 ? args[3] : HOST_DEFAULT;
 
   if (CID === EMPTY && args.length === 0) {
-    console.log(`CidNotFound: Using default CID ${EMPTY}`);
+    console.log(`CidNotFound: Pulling known empty file CID ${EMPTY}`);
   }
   if (OUT === OUT_DEFAULT) {
     console.log(`OutPathNotFound: Using default OUT ${OUT}`);
   }
 
-  ipfsGet(CID, OUT, PORT, HOST).then(console.log);
+  ipfsGet(CID, OUT, PORT, HOST).then(o=>console.log(`Output ${o}`));
 }

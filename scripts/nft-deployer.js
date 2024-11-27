@@ -53,5 +53,5 @@ if (!module.parent) {
   const args = process.argv.slice(2);
   const PORT = args.length > 0 ? args[0] : 8545;
 
-  deployNft(PORT).then(console.log);
+  deployNft(PORT).then(a=>console.log(`NFT deployed at ${a}`));
 }

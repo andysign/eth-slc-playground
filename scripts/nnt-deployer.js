@@ -3,8 +3,8 @@
 /**
  * Deploy NFT non-transferable contract to a local blockchain net
  *
- * usage: ./nft-non-tr-deployer.js <[OPTIONAL_PORT]>
- * usageJS: const { deployNftNonTr } = require('./nft-non-tr-deployer.js'); // ...
+ * usage: ./nnt-deployer.js <[OPTIONAL_PORT]>
+ * usageJS: const { deployNftNonTr } = require('./nnt-deployer.js'); // ...
  */
 
 async function deployNftNonTr(PORT) {
@@ -53,5 +53,5 @@ if (!module.parent) {
   const args = process.argv.slice(2);
   const PORT = args.length > 0 ? args[0] : 8545;
 
-  deployNftNonTr(PORT).then(console.log);
+  deployNftNonTr(PORT).then(a=>console.log(`NNT deployed at ${a}`));
 }

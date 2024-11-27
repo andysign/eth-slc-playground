@@ -28,7 +28,7 @@ async function linkRemover(INPUT_NAME, OUTPUT_NAME) {
     data = JSON.parse(fs.readFileSync(getPath(INPUT_NAME), "utf8"));
   } catch (e) { process.exit(1); }
 
-  delete data.templateAddress;
+  delete data.grammarAndCtoAddress;
 
   const dataStr = JSON.stringify(data, null, "  ");
 

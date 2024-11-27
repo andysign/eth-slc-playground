@@ -52,5 +52,5 @@ if (!module.parent) {
     require("fs").writeFileSync(NAME, "");
   }
 
-  ipfsAdd(NAME, CID_VER, PORT, HOST).then(console.log);
+  ipfsAdd(NAME, CID_VER, PORT, HOST).then(cid=>console.log(`Added ${cid}`));
 }

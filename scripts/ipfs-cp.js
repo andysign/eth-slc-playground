@@ -47,5 +47,5 @@ if (!module.parent) {
   const PORT = args.length > 2 ? args[2] : PORT_DEFAULT;
   const HOST = args.length > 3 ? args[3] : HOST_DEFAULT;
 
-  ipfsCp(CID, PATH, PORT, HOST).then(console.log);
+  ipfsCp(CID, PATH, PORT, HOST).then(cid=>console.log(`Path ${cid}`));
 }
