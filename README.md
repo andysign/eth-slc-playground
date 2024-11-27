@@ -381,7 +381,7 @@ Finally, pin the newly uploaded IPFS object:
 
 ## Ethereum Smart Legal Contracts Playground: Interacting With the Two NFT Factories Manually
 
-As mentioned before, there are two NFT Factory contracts, namely **`DocumentStorage`** aka _NNT_ and **`Nft`**. aka _NFT_ To manage NFTs trough this two-factory systems, one can go trough the following steps.
+As mentioned before, there are two NFT Factory contracts, namely **`DocumentStorage`** aka _Docs_ and **`DealData`**. aka _Data_ To manage NFTs trough this two-factory systems, one can go trough the following steps.
 
 **Note**: Make sure you have, in two separate terminals, either **`HardHat`** + **`IpfsSolo`** open, the **`GethDev`** + **`IpfsSolo`** or just the **`Cluster`**.
 
