@@ -422,13 +422,13 @@ Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember th
 # Data NFT tokenId 0
 ```
 
-**Note**: To view a particular **NNT**, meaning to get the two files and view them, you can use: **`./scripts/get-nnt-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto`** ( make sure you have the folder structure in place with **`mkdir -p ./template-test/model/ ; mkdir -p ./template-test/text/`** )
+**Note**: To view the contents of a particular **DocumentStore**, meaning to get the two files and view them, you can use: **`./scripts/get-docs-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto`** ( make sure you have the folder structure in place with **`mkdir -p ./template-test/model/ ; mkdir -p ./template-test/text/`** )
 
-**NoteTwo**: To view a particular **NFT**, meaning to get the file stored withing that NFT and view it, you can use: **`./scripts/get-nft-by-id.js $B 0 ./template-test/data-addressed.json`**
+**NoteTwo**: To view specific **DealData**, meaning to get the deal data file stored withing that NFT and view it, you can use: **`./scripts/get-data-by-id.js $B 0 ./template-test/data-addressed.json`**
 
 **NoteThree**: To get the package.json which is required when trying to use the SLC NPMs use the following: **`./scripts/get-package-json.js ./template-test/package.json`**
 
-**NoteFour**: To get the data.json, which is basically _data-addressed.json_ without the last key-value pair, use the following: **`./scripts/data-link-remover.js ./template-test/data-addressed.json ./template-test/data.json`**
+**NoteFour**: To get the final data.json, which is basically _data-addressed.json_ without the embedded key-value pair pointing at the relevant **DocumentStore**, use the following: **`./scripts/data-link-remover.js ./template-test/data-addressed.json ./template-test/data.json`**
 
 **FINAL NOTE**: Last, but not least, to put everything together use the usual **`./scripts/slc-viewer.js ./template-test`**.
 
