@@ -210,7 +210,7 @@ The Legacy Remix IDE ( forked from **[github.com/ethereum/remix-live](https://gi
 
 ---
 
-## Ethereum Smart Legal Contracts Playground: Designing the Storage Contracts as NFTs
+## Ethereum Smart Legal Contracts Playground: Designing the Document Storage and Deal Data Storage Contracts as NFTs
 
 In order to properly manage the various static elements that are related to our SLCs ( the .CTO/data types file and the template/grammar file ) it is important to use an **[ERC721](https://erc721.org/)** plus **[IPFS](https://docs.ipfs.tech/how-to/best-practices-for-nft-data/)** system.
 
