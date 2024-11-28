@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+
+/**
+ * Get token URI and based on that get grammar and cto.
+ *
+ * usage: ./get-nnt-by-id.js <ADDRESS> <[ID]> <[OUT_GRAMMAR]> <[OUT_CTO]> <[PORT]>
+ * usageJS: const { getNnt } = require('./get-nnt-by-id.js'); // ...
+ */
+
+async function getNnt(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
+  const hre = require("hardhat");
+  const { ethers } = require("ethers");
+
+  const path = require("path");
+  const fs = require("fs");
+
+  const { ipfsGet } = require("./ipfs-get.js");
+
+  const URL = `http://localhost:${PORT}`;
+  const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
+  const IPFS_PORT = 5001;
+  const IPFS_HOST = "localhost";
+
+  if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO || !PORT) throw new Error(`InvalidArgs`);
+
+  let artifact = null;
+  try {
+    artifact = await hre.artifacts.readArtifact("NftNonTransferable");
+  } catch (error) {
+    console.error("Error reading contract artifact:", error.message);
+    process.exit(1);
+  }
+  const { abi, bytecode } = artifact;
+  const provider = new ethers.JsonRpcProvider(URL);
+  const signer = await provider.getSigner();
+  const NftNonTransferable = new ethers.ContractFactory(abi, bytecode, signer);
+
+  let nftNonTransferable, tokenURI, cid;
+  try {
+    nftNonTransferable = NftNonTransferable.attach(ADDRESS);
+    tokenURI = await nftNonTransferable.tokenURI(ID);
+    cid = tokenURI.replace("ipfs://", "");
+  } catch (error) {
+    console.log("Error:", error);
+    process.exit(1);
+  }
+
+  let pathMeta = null;
+  try {
+    pathMeta = await ipfsGet(cid, PATH_TMP, IPFS_PORT, IPFS_HOST);
+  } catch (error) {
+    console.log("Error:", JSON.stringify(error));
+    process.exit(1);
+  }
+
+  let metaRaw = null, meta = null;
+  try {
+    metaRaw = fs.readFileSync(path.resolve(pathMeta), "utf8");
+    meta = JSON.parse(metaRaw);
+    fs.unlinkSync(path.resolve(pathMeta));
+  } catch (error) {
+    console.log("Error:", JSON.stringify(error));
+    process.exit(1);
+  }
+
+  const grammar_tem_md = meta?.custom_fields?.grammar_tem_md;
+  const model_cto = meta?.custom_fields?.model_cto;
+
+  if (!grammar_tem_md || !model_cto) process.exit(1);
+
+  let pathGrammar, pathCto;
+  try {
+    cid = grammar_tem_md;
+    fs.mkdirSync(path.dirname(OUT_GRAMMAR), { recursive: true });
+    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR, IPFS_PORT, IPFS_HOST);
+    cid  = model_cto;
+    fs.mkdirSync(path.dirname(OUT_CTO), { recursive: true });
+    pathCto  = await ipfsGet(cid, OUT_CTO, IPFS_PORT, IPFS_HOST);
+  } catch (error) {
+    console.log("Error:", JSON.stringify(error));
+    process.exit(1);
+  }
+
+  return [pathGrammar, pathCto];
+}
+
+module.exports = { getNnt }
+
+if (!module.parent) {
+  const ZERO = `0x${"0".repeat(40)}`;
+
+  const ADDRESS_DEFAULT = ZERO;
+  const ID_DEFAULT = 0;
+  const OUT_GRAMMAR_DEFAULT = `/tmp/grammar-${require("crypto").randomUUID().substring(0, 13)}`;
+  const OUT_CTO_DEFAULT = `/tmp/cto-${require("crypto").randomUUID().substring(0, 13)}`;
+  const PORT_DEFAULT = 8545;
+
+  const args = process.argv.slice(2);
+
+  const ADDRESS = args.length > 0 ? args[0] : ADDRESS_DEFAULT;
+  const ID = args.length > 1 ? parseInt(args[1]) : ID_DEFAULT;
+  const OUT_GRAMMAR = args.length > 2 ? args[2] : OUT_GRAMMAR_DEFAULT;
+  const OUT_CTO = args.length > 3 ? args[3] : OUT_CTO_DEFAULT;
+  const PORT = args.length > 4 ? args[4] : PORT_DEFAULT;
+
+  getNnt(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT).then(p=>console.log(`NNT Saved to path ${p}`));
+}

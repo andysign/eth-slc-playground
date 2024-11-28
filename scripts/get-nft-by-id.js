@@ -1,0 +1,91 @@
+#!/usr/bin/env node
+
+/**
+ * Get token URI and based on it get the data.json.
+ *
+ * usage: ./get-nft-by-id.js <ADDRESS> <[ID]> <[OUT]> <[PORT]>
+ * usageJS: const { getNft } = require('./get-nft-by-id.js'); // ...
+ */
+
+async function getNft(ADDRESS, ID, OUT, PORT) {
+  const hre = require("hardhat");
+  const { ethers } = require("ethers");
+
+  const path = require("path");
+  const fs = require("fs");
+
+  const { ipfsGet } = require("./ipfs-get.js");
+
+  const URL = `http://localhost:${PORT}`;
+  const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
+
+  if (!ADDRESS || ID == undefined || !OUT || !PORT) throw new Error(`InvalidArgs`);
+
+  let artifact = null;
+  try {
+    artifact = await hre.artifacts.readArtifact("Nft");
+  } catch (error) {
+    console.error("Error reading contract artifact:", error.message);
+    process.exit(1);
+  }
+  const { abi, bytecode } = artifact;
+  const provider = new ethers.JsonRpcProvider(URL);
+  const signer = await provider.getSigner();
+  const Nft = new ethers.ContractFactory(abi, bytecode, signer);
+
+  let nft, tokenURI, cid;
+  try {
+    nft = Nft.attach(ADDRESS);
+    tokenURI = await nft.tokenURI(ID);
+    cid = tokenURI.replace("ipfs://", "");
+  } catch (error) {
+    console.log("Error:", error);
+    process.exit(1);
+  }
+
+  let metaRaw = null, meta = null, file_url = null;
+  try {
+    await ipfsGet(cid, PATH_TMP, 5001, "localhost")
+    metaRaw = fs.readFileSync(path.resolve(PATH_TMP), "utf8");
+    meta = JSON.parse(metaRaw);
+    file_url = meta?.file_url;
+    if (!file_url) process.exit(1);
+    cid = file_url;
+    fs.unlinkSync(PATH_TMP);
+  } catch (error) {
+    console.log("Error:", JSON.stringify(error));
+    process.exit(1);
+  }
+
+  try {
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    await ipfsGet(cid, OUT, 5001, "localhost");
+    metaRaw = fs.readFileSync(path.resolve(OUT), "utf8");
+    // console.log(JSON.parse(metaRaw));
+  } catch (error) {
+    console.log("Error:", JSON.stringify(error));
+    process.exit(1);
+  }
+
+  return OUT;
+}
+
+module.exports = { getNft };
+
+if (!module.parent) {
+  const ZERO = `0x${"0".repeat(40)}`;
+
+  const ADDRESS_DEFAULT = ZERO;
+  const ID_DEFAULT = 0;
+  const OUT_DEFAULT = `/tmp/data-${require("crypto").randomUUID().substring(0, 13)}.json`;
+  const PORT_DEFAULT = 8545;
+
+  const args = process.argv.slice(2);
+
+  const ADDRESS = args.length > 0 ? args[0] : ADDRESS_DEFAULT;
+  const ID = args.length > 1 ? parseInt(args[1]) : ID_DEFAULT;
+  const OUT = args.length > 2 ? args[2] : OUT_DEFAULT;
+  const PORT = args.length > 3 ? args[3] : PORT_DEFAULT;
+
+  getNft(ADDRESS, ID, OUT, PORT).then(p=>console.log(`NFT Saved to path ${p}`));
+}

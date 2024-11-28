@@ -23,3 +23,5 @@ node_modules/
 template/model/@models.*
 template/data-addressed.json
 template/text/grammar.tem.md
+
+template-test/*
