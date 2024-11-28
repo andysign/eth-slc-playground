@@ -6,8 +6,7 @@
   "scripts": {
     "clean": "$(npm root)/.bin/hardhat clean",
     "compile": "$(npm root)/.bin/hardhat compile",
-    "hhnode:localhost": "$(npm root)/.bin/hardhat node --hostname 127.0.0.1",
-    "hhnode": "npm run hhnode:localhost",
+    "hhnode": "$(npm root)/.bin/hardhat node --hostname 127.0.0.1",
     "wait": "$(npm root)/.bin/wait-on http://localhost:8545",
     "test:hardhat": "$(npm root)/.bin/hardhat test test/*.mjs --network hardhat",
     "test:dev": "$(npm root)/.bin/hardhat test test/*.mjs --network dev",
