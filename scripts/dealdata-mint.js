@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Mints a brand new NFT representing deal data.
+ * Mints a brand new NFT representing the deal data.
  *
  * usage: ./dealdata-mint.js <OPTIONAL_ADDRESS> <[PATH_DATA]> <[PORT]>
  * usageJS: const { mintDealData } = require("./dealdata-mint.js"); // ...

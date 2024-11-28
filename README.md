@@ -310,7 +310,7 @@ See the diagram below ( the 2st part ):
  └─────────────┘
 ```
 
-Similarly, for the first iteration, we will use the following, which is, again, crafter according the the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for the contract data NFT **METADATA** ( the 2st part ):
+Similarly, for the first iteration, we will use the following, which is, again, crafter according the the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for the deal data NFT **METADATA** ( the 2st part ):
 
 ```json
 { "name": "Data","description": "SLC Deal Data data.json file","file_url": "Q0123abcd" }
