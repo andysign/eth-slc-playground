@@ -37,7 +37,7 @@ describe("DocumentStore", function () {
   }
 
   describe("Contract Deployment", async function () {
-    it("Should deploy a new Document Store factory", async () => {
+    it("Should deploy a new document store factory", async () => {
       const { nft } = isHH ? await loadFixture(deployNFT) : await deployNFT()
       expect(nft.address).to.not.be.null
     })
