@@ -3,11 +3,11 @@
 /**
  * Get token URI and based on it get the data.json.
  *
- * usage: ./get-nft-by-id.js <ADDRESS> <[ID]> <[OUT]> <[PORT]>
- * usageJS: const { getNft } = require('./get-nft-by-id.js'); // ...
+ * usage: ./get-data-by-id.js <ADDRESS> <[ID]> <[OUT]> <[PORT]>
+ * usageJS: const { getData } = require('./get-data-by-id.js'); // ...
  */
 
-async function getNft(ADDRESS, ID, OUT, PORT) {
+async function getData(ADDRESS, ID, OUT, PORT) {
   const hre = require("hardhat");
   const { ethers } = require("ethers");
 
@@ -23,7 +23,7 @@ async function getNft(ADDRESS, ID, OUT, PORT) {
 
   let artifact = null;
   try {
-    artifact = await hre.artifacts.readArtifact("Nft");
+    artifact = await hre.artifacts.readArtifact("DealData");
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
@@ -31,12 +31,12 @@ async function getNft(ADDRESS, ID, OUT, PORT) {
   const { abi, bytecode } = artifact;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
-  const Nft = new ethers.ContractFactory(abi, bytecode, signer);
+  const Data = new ethers.ContractFactory(abi, bytecode, signer);
 
-  let nft, tokenURI, cid;
+  let data, tokenURI, cid;
   try {
-    nft = Nft.attach(ADDRESS);
-    tokenURI = await nft.tokenURI(ID);
+    data = Data.attach(ADDRESS);
+    tokenURI = await data.tokenURI(ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("Error:", error);
@@ -70,7 +70,7 @@ async function getNft(ADDRESS, ID, OUT, PORT) {
   return OUT;
 }
 
-module.exports = { getNft };
+module.exports = { getData };
 
 if (!module.parent) {
   const ZERO = `0x${"0".repeat(40)}`;
@@ -87,5 +87,5 @@ if (!module.parent) {
   const OUT = args.length > 2 ? args[2] : OUT_DEFAULT;
   const PORT = args.length > 3 ? args[3] : PORT_DEFAULT;
 
-  getNft(ADDRESS, ID, OUT, PORT).then(p=>console.log(`NFT Saved to path ${p}`));
+  getData(ADDRESS, ID, OUT, PORT).then(p=>console.log(`Deal data saved to path ${p}`));
 }

@@ -210,11 +210,11 @@ The Legacy Remix IDE ( forked from **[github.com/ethereum/remix-live](https://gi
 
 ---
 
-## Ethereum Smart Legal Contracts Playground: Designing the NFT Contract
+## Ethereum Smart Legal Contracts Playground: Designing the Document Storage and Deal Data Storage Contracts as NFTs
 
-In order to properly manage the every the various elements that are related to our SLCs ( the CTO or data types file or the template or the grammar file ) it is important to use an **[ERC721](https://erc721.org/)** plus **[IPFS](https://docs.ipfs.tech/how-to/best-practices-for-nft-data/)** system.
+In order to properly manage the various static elements that are related to our SLCs ( the .CTO/data types file and the template/grammar file ) it is important to use an **[ERC721](https://erc721.org/)** plus **[IPFS](https://docs.ipfs.tech/how-to/best-practices-for-nft-data/)** system.
 
-In order make manage the information efficiently, the chain logic needs to be split into two parts: the **1st part** needs to contain an NFT factory contract that will create only one NFT, to keep things simple, this NFT will contain the _CTO_ blob of data ( aka _Concerto Modeling Language_ ) and the _template_ blob of data ( aka the _grammar_ ); the **2nd part** needs to contain an NFT factory that will create the multiple NFTs where every single NFT will contain the  _data_ blob ( aka the _deal data_ ).
+In order make manage the information efficiently, the chain logic needs to be split into two parts: the **1st part** needs to contain the deploying logic as an NFT factory contract that will create only one NFT representing the static document store. To keep things simple, this NFT will contain the _CTO_ blob of data ( aka _Concerto Modeling Language_ ) and the _template_ blob of data ( aka the _grammar_ ); the **2nd part** needs to contain a deal data NFT factory that will create the multiple contract-specific data NFTs where every single NFT will contain the _deal data_ blob.
 
 See the diagram below ( the 1st part ):
 
@@ -232,10 +232,10 @@ See the diagram below ( the 1st part ):
 
  ┌──────────────────────────────────────────────────────┐
  │                                                      │
- │ NftNonTransferable           ┌────────────────────┐  │
+ │ DocumentStore                ┌────────────────────┐  │
  │                              │                    │  │
- │ name: "NftNonTransferable",  │ safeMint onlyOwner │  │
- │ symbol: "NNT",               │                    │  │
+ │ name: "DocumentStore",       │ safeMint onlyOwner │  │
+ │ symbol: "Docs",              │                    │  │
  │ baseUri: "ipfs://",          └────────────────────┘  │
  │ enumerable: true,                                    │
  │ mintable: true,              ┌────────────────────┐  │
@@ -286,8 +286,8 @@ See the diagram below ( the 2st part ):
  │                                                      │
  │ Nft                          ┌────────────────────┐  │
  │                              │                    │  │
- │ name: "Nft",                 │ safeMint onlyOwner │  │
- │ symbol: "NFT",               │                    │  │
+ │ name: "DealData",            │ safeMint onlyOwner │  │
+ │ symbol: "Data",              │                    │  │
  │ baseUri: "ipfs://",          └────────────────────┘  │
  │ enumerable: true,                                    │
  │ mintable: true,              ┌────────────────────┐  │
@@ -310,7 +310,7 @@ See the diagram below ( the 2st part ):
  └─────────────┘
 ```
 
-Similarly, for the first iteration, we will use the following, which is, again, crafter according the the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for Data NFT **METADATA** ( the 2st part ):
+Similarly, for the first iteration, we will use the following, which is, again, crafter according the the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for the deal data NFT **METADATA** ( the 2st part ):
 
 ```json
 { "name": "Data","description": "SLC Deal Data data.json file","file_url": "Q0123abcd" }
@@ -329,7 +329,7 @@ One can then use _IPFS_ programmatically using _fetch_ ( aka _node-fetch_ ) or o
 
 ## Ethereum Smart Legal Contracts Playground: Interacting With IPFS Manually
 
-In order to interact with IPFS, one can interact with the FOUR stand-alone / module-based scripts provided: **`scripts/ipfs-add.js`**, **`scripts/ipfs-cp.js`**, **`scripts/ipfs-get.js`** and **`scripts/ipfs-pin.js`**. These scripts are designed to be used in conjunction with the two existing token contracts, namely, the _non-transferable_ NFT factory and the regular _transferable_ NFT factory.
+In order to interact with IPFS, one can interact with the FOUR stand-alone / module-based scripts provided: **`scripts/ipfs-add.js`**, **`scripts/ipfs-cp.js`**, **`scripts/ipfs-get.js`** and **`scripts/ipfs-pin.js`**. These scripts are designed to be used in conjunction with the two existing token contracts, namely, the _non-transferable_ document storage NFT factory and the regular _transferable_ deal data NFT factory.
 
 **Note**: It is important to first run IPFs, in a separate terminal, either as a solo or using the provided **`docker-compose.yaml`** file.
 
@@ -381,31 +381,31 @@ Finally, pin the newly uploaded IPFS object:
 
 ## Ethereum Smart Legal Contracts Playground: Interacting With the Two NFT Factories Manually
 
-As mentioned before, there are two NFT Factory contracts, namely **`NftNonTransferable`** aka _NNT_ and **`Nft`**. aka _NFT_ To manage NFTs trough this two-factory systems, one can go trough the following steps.
+As mentioned before, there are two NFT Factory contracts, namely **`DocumentStorage`** aka _Docs_ and **`DealData`**. aka _Data_ To manage NFTs trough this two-factory systems, one can go trough the following steps.
 
 **Note**: Make sure you have, in two separate terminals, either **`HardHat`** + **`IpfsSolo`** open, the **`GethDev`** + **`IpfsSolo`** or just the **`Cluster`**.
 
-Start by deploying the first NFT Factory, as in, **`NftNonTransferable`** ( copy the address because you'll need this later ):
+Start by deploying the first NFT Factory, as in, **`DocumentStorage`** ( copy the address because you'll need this later ):
 
 ```sh
-./scripts/nnt-deployer.js
-# NNT deployed at 0x5FbDB2315678afecb367f032d93F642f64180aa3
+./scripts/docstore-deployer.js
+# Document Storage NFT factory contract deployed at 0x5FbDB2315678afecb367f032d93F642f64180aa3
 A=0x5FbDB2315678afecb367f032d93F642f64180aa3
 ```
 
-Then the second NFT Factory, as in, **`Nft`** ( copy the address because you'll need this later ):
+Then the second NFT Factory, as in, **`DealData`** ( copy the address because you'll need this later ):
 
 ```sh
-./scripts/nft-deployer.js
-# NFT deployed at 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+./scripts/dealdata-deployer.js
+# Deal data NFT factory deployed at 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
 B=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
 ```
 
-Mint the first NNT ( **`NftNonTransferable`** ) and make sure you remember the tokenId which should be zero in the minting is done right after deployment.
+Mint the first (and only) _non-transferrable_ NFT ( **`Docs`** ) and make sure you remember the tokenId which should be zero in the minting is done right after deployment.
 
 ```sh
-./scripts/mint-nnt.js $A
-# NNT tokenId 0
+./scripts/docstore-mint.js $A
+# Docs NFT tokenId 0
 ```
 
 Link the grammar and cto into the data json, also known as **`data-addressed.json`**.
@@ -415,20 +415,20 @@ Link the grammar and cto into the data json, also known as **`data-addressed.jso
 # Outputted to template/data-addressed.json
 ```
 
-Mint the first NFT ( **`Nft`** ) and, again, like before, remember the tokenId for this new _data_ NFT which should be zero if done right after deployment.
+Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember the tokenId for this new _deal data_ NFT which should be zero if done right after deployment.
 
 ```sh
-./scripts/mint-nft.js $B
-# NFT tokenId 0
+./scripts/dealdata-mint.js $B
+# Data NFT tokenId 0
 ```
 
-**Note**: To view a particular **NNT**, meaning to get the two files and view them, you can use: **`./scripts/get-nnt-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto`** ( make sure you have the folder structure in place with **`mkdir -p ./template-test/model/ ; mkdir -p ./template-test/text/`** )
+**Note**: To view the contents of a particular **DocumentStore**, meaning to get the two files and view them, you can use: **`./scripts/get-docs-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto`** ( make sure you have the folder structure in place with **`mkdir -p ./template-test/model/ ; mkdir -p ./template-test/text/`** )
 
-**NoteTwo**: To view a particular **NFT**, meaning to get the file stored withing that NFT and view it, you can use: **`./scripts/get-nft-by-id.js $B 0 ./template-test/data-addressed.json`**
+**NoteTwo**: To view specific **DealData**, meaning to get the deal data file stored withing that NFT and view it, you can use: **`./scripts/get-data-by-id.js $B 0 ./template-test/data-addressed.json`**
 
 **NoteThree**: To get the package.json which is required when trying to use the SLC NPMs use the following: **`./scripts/get-package-json.js ./template-test/package.json`**
 
-**NoteFour**: To get the data.json, which is basically _data-addressed.json_ without the last key-value pair, use the following: **`./scripts/data-link-remover.js ./template-test/data-addressed.json ./template-test/data.json`**
+**NoteFour**: To get the final data.json, which is basically _data-addressed.json_ without the embedded key-value pair pointing at the relevant **DocumentStore**, use the following: **`./scripts/data-link-remover.js ./template-test/data-addressed.json ./template-test/data.json`**
 
 **FINAL NOTE**: Last, but not least, to put everything together use the usual **`./scripts/slc-viewer.js ./template-test`**.
 

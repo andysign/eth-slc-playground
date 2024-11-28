@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Mints a brand new non-transferable NFT.
+ * Mints a brand new non-transferable NFT to represent the document store.
  *
- * usage: ./mint-nnt.js <OPTIONAL_ADDRESS> <[PATH_GRAMMAR]> <[PATH_CTO]> <[PORT]>
- * usageJS: const { mintNNT } = require("./mint-nnt.js"); // ...
+ * usage: ./docstore-mint.js <OPTIONAL_ADDRESS> <[PATH_GRAMMAR]> <[PATH_CTO]> <[PORT]>
+ * usageJS: const { mintDocStore } = require("./docstore-mint.js"); // ...
  */
 
-async function mintNNT(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT) {
+async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT) {
   const hre = require("hardhat");
   const { ethers } = require("ethers");
   const fs = require("fs");
@@ -17,7 +17,7 @@ async function mintNNT(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT) {
   const { ipfsPin } = require("./ipfs-pin.js");
 
   const URL = `http://localhost:${PORT}`;
-  const NAME = "NftNonTransferable";
+  const NAME = "DocumentStore";
 
   const IPFS_CID_V = 0;
   const IPFS_PORT = 5001;
@@ -43,8 +43,8 @@ async function mintNNT(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT) {
 
   const metadata = {
     custom_fields: { grammar_tem_md: null, model_cto: null },
-    name: "GrammarAndCto",
-    description: "NFT containing links two SLC files, grammar.tem.md and model.cto",
+    name: "Docs",
+    description: "NFT containing links to two SLC files, grammar.tem.md and model.cto",
     file_url: "javascript:undefined",
   }
 
@@ -73,20 +73,20 @@ async function mintNNT(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT) {
   const signer = await provider.getSigner();
 
   try {
-    const NFT = new ethers.ContractFactory(abi, bytecode, signer);
-    const nft = NFT.attach(ADDRESS);
+    const DOCS = new ethers.ContractFactory(abi, bytecode, signer);
+    const contractDocs = DOCS.attach(ADDRESS);
 
-    const tx = await nft.safeMint(signer.address, cid);
+    const tx = await contractDocs.safeMint(signer.address, cid);
     const receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
     return tokenId.toString();
   } catch (error) {
-    console.error("Error minting NNT:", error.message);
+    console.error("Error minting DocumentStore NFT:", error.message);
     process.exit(1); // Exit with a non-zero status code on error
   }
 }
 
-module.exports = { mintNNT }
+module.exports = { mintDocStore }
 
 if (!module.parent) {
   const ZERO = `0x${"0".repeat(40)}`;
@@ -103,5 +103,5 @@ if (!module.parent) {
   const PATH_CTO = args.length > 2 ? args[2] : PATH_CTO_DEFAULT;
   const PORT = args.length > 3 ? args[3] : PORT_DEFAULT;
 
-  mintNNT(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT).then(id=>console.log(`NNT tokenId ${id}`));
+  mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT).then(id=>console.log(`Docs NFT tokenId ${id}`));
 }

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Mints a brand new NFT.
+ * Mints a brand new NFT representing the deal data.
  *
- * usage: ./mint-nft.js <OPTIONAL_ADDRESS> <[PATH_DATA]> <[PORT]>
- * usageJS: const { mintNFT } = require("./mint-nft.js"); // ...
+ * usage: ./dealdata-mint.js <OPTIONAL_ADDRESS> <[PATH_DATA]> <[PORT]>
+ * usageJS: const { mintDealData } = require("./dealdata-mint.js"); // ...
  */
 
-async function mintNFT(ADDRESS, PATH_DATA, PORT) {
+async function mintDealData(ADDRESS, PATH_DATA, PORT) {
     const hre = require("hardhat");
     const { ethers } = require("ethers");
     const fs = require("fs");
@@ -17,7 +17,7 @@ async function mintNFT(ADDRESS, PATH_DATA, PORT) {
     const { ipfsPin } = require("./ipfs-pin.js");
 
     const URL = `http://localhost:${PORT}`;
-    const NAME = "Nft";
+    const NAME = "DealData";
 
     const IPFS_CID_V = 0;
     const IPFS_PORT = 5001;
@@ -66,20 +66,20 @@ async function mintNFT(ADDRESS, PATH_DATA, PORT) {
     const provider = new ethers.JsonRpcProvider(URL);
     const signer = await provider.getSigner();
     try {
-      const NFT = new ethers.ContractFactory(abi, bytecode, signer);
-      const nft = NFT.attach(ADDRESS);
+      const DealData = new ethers.ContractFactory(abi, bytecode, signer);
+      const dealData = DealData.attach(ADDRESS);
 
-      const tx = await nft.safeMint(signer.address, cid);
+      const tx = await dealData.safeMint(signer.address, cid);
       const receipt = await tx.wait();
       const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
       return tokenId.toString();
     } catch (error) {
-      console.error("Error minting NFT:", error.message);
+      console.error("Error minting Data NFT:", error.message);
       process.exit(1); // Exit with a non-zero status code on error
     }
 }
 
-module.exports = { mintNFT }
+module.exports = { mintDealData }
 
 if (!module.parent) {
   const ZERO = `0x${"0".repeat(40)}`;
@@ -94,5 +94,5 @@ if (!module.parent) {
   const PATH_DATA = args.length > 1 ? args[1] : PATH_DATA_DEFAULT;
   const PORT = args.length > 2 ? args[2] : PORT_DEFAULT;
 
-  mintNFT(ADDRESS, PATH_DATA, PORT).then(id=>console.log(`NFT tokenId ${id}`));
+  mintDealData(ADDRESS, PATH_DATA, PORT).then(id=>console.log(`Data NFT tokenId ${id}`));
 }

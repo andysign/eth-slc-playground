@@ -3,11 +3,11 @@
 /**
  * Get token URI and based on that get grammar and cto.
  *
- * usage: ./get-nnt-by-id.js <ADDRESS> <[ID]> <[OUT_GRAMMAR]> <[OUT_CTO]> <[PORT]>
- * usageJS: const { getNnt } = require('./get-nnt-by-id.js'); // ...
+ * usage: ./get-documents-by-id.js <ADDRESS> <[ID]> <[OUT_GRAMMAR]> <[OUT_CTO]> <[PORT]>
+ * usageJS: const { getDocuments } = require('./get-documents-by-id.js'); // ...
  */
 
-async function getNnt(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
+async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
   const hre = require("hardhat");
   const { ethers } = require("ethers");
 
@@ -25,7 +25,7 @@ async function getNnt(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
 
   let artifact = null;
   try {
-    artifact = await hre.artifacts.readArtifact("NftNonTransferable");
+    artifact = await hre.artifacts.readArtifact("DocumentStore");
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
@@ -33,12 +33,12 @@ async function getNnt(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
   const { abi, bytecode } = artifact;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
-  const NftNonTransferable = new ethers.ContractFactory(abi, bytecode, signer);
+  const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
 
-  let nftNonTransferable, tokenURI, cid;
+  let documentStore, tokenURI, cid;
   try {
-    nftNonTransferable = NftNonTransferable.attach(ADDRESS);
-    tokenURI = await nftNonTransferable.tokenURI(ID);
+    documentStore = DocumentStore.attach(ADDRESS);
+    tokenURI = await documentStore.tokenURI(ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("Error:", error);
@@ -84,7 +84,7 @@ async function getNnt(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
   return [pathGrammar, pathCto];
 }
 
-module.exports = { getNnt }
+module.exports = { getDocuments }
 
 if (!module.parent) {
   const ZERO = `0x${"0".repeat(40)}`;
@@ -103,5 +103,5 @@ if (!module.parent) {
   const OUT_CTO = args.length > 3 ? args[3] : OUT_CTO_DEFAULT;
   const PORT = args.length > 4 ? args[4] : PORT_DEFAULT;
 
-  getNnt(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT).then(p=>console.log(`NNT Saved to path ${p}`));
+  getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT).then(p=>console.log(`Documents saved to path ${p}`));
 }

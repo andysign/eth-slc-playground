@@ -7,12 +7,12 @@ import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/utils/Counters.sol";
 
-contract Nft is ERC721, ERC721Enumerable, ERC721URIStorage, Ownable {
+contract DocumentStore is ERC721, ERC721Enumerable, ERC721URIStorage, Ownable {
     using Counters for Counters.Counter;
 
     Counters.Counter private _tokenIdCounter;
 
-    constructor() ERC721("Nft", "NFT") {}
+    constructor() ERC721("DocumentStore", "Docs") {}
 
     function _baseURI() internal pure override returns (string memory) {
         return "ipfs://";
@@ -31,6 +31,7 @@ contract Nft is ERC721, ERC721Enumerable, ERC721URIStorage, Ownable {
         internal
         override(ERC721, ERC721Enumerable)
     {
+        require(from == address(0), "The NFTs in this contract are non-transferable");
         super._beforeTokenTransfer(from, to, tokenId, batchSize);
     }
 

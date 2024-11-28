@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Deploy NFT non-transferable contract to a local blockchain net
+ * Deploy deal data NFT factory contract to a local blockchain network
  *
- * usage: ./nnt-deployer.js <[OPTIONAL_PORT]>
- * usageJS: const { deployNftNonTr } = require('./nnt-deployer.js'); // ...
+ * usage: ./dealdata-deployer.js <[OPTIONAL_PORT]>
+ * usageJS: const { deployDealData } = require('./dealdata-deployer.js'); // ...
  */
 
-async function deployNftNonTr(PORT) {
+async function deployDealData(PORT) {
   const hre = require("hardhat");
   const { ethers } = require("ethers");
 
@@ -15,7 +15,7 @@ async function deployNftNonTr(PORT) {
   const URL = `http://localhost:${PORT}`;
 
   // Name of the contract
-  const NAME = "NftNonTransferable";
+  const NAME = "DealData";
 
   if (!PORT) throw new Error(`InvalidArgs`);
 
@@ -34,24 +34,24 @@ async function deployNftNonTr(PORT) {
   const signer = await provider.getSigner();
 
   // Create a contract factory to then deploy the contract and wait
-  const NftNonTransferable = new ethers.ContractFactory(abi, bytecode, signer);
-  let nftNonTransferable;
+  const DealData = new ethers.ContractFactory(abi, bytecode, signer);
+  let dealData;
   try {
-    nftNonTransferable = await NftNonTransferable.deploy();
+    dealData = await DealData.deploy();
   } catch (error) {
-    console.error("Error deploying contract.", error.message);
+    console.error("Error deploying deal data NFT factory contract.", error.message);
     process.exit(1); // Exit with a non-zero status code on error
   }
-  await nftNonTransferable.waitForDeployment();
+  await dealData.waitForDeployment();
 
-  return nftNonTransferable.target;
+  return dealData.target;
 }
 
-module.exports = { deployNftNonTr }
+module.exports = { deployDealData }
 
 if (!module.parent) {
   const args = process.argv.slice(2);
   const PORT = args.length > 0 ? args[0] : 8545;
 
-  deployNftNonTr(PORT).then(a=>console.log(`NNT deployed at ${a}`));
+  deployDealData(PORT).then(a=>console.log(`Deal data NFT factory deployed at ${a}`));
 }
