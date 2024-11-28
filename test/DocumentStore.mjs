@@ -10,7 +10,7 @@ const PK = "7b98417687d193e2176e967d4f49e3ca1da48d5c75d72602626e6447fed29899"
 const ONE_ETH = ethers.parseEther("1")
 const ZERO = "0x0000000000000000000000000000000000000000"
 
-describe("DocumentStorage", function () {
+describe("DocumentStore", function () {
   let provider, signer, artifact, abi, bytecode, second, isHH
 
   async function getIsNetworkHardHat() {
@@ -20,7 +20,7 @@ describe("DocumentStorage", function () {
   }
 
   beforeEach(async () => {
-    artifact = await hre.artifacts.readArtifact("DocumentStorage")
+    artifact = await hre.artifacts.readArtifact("DocumentStore")
     abi = artifact.abi
     bytecode = artifact.bytecode
     provider = new ethers.JsonRpcProvider(RPC_URL)
@@ -37,19 +37,19 @@ describe("DocumentStorage", function () {
   }
 
   describe("Contract Deployment", async function () {
-    it("Should deploy a new DocumentStorage contract", async () => {
+    it("Should deploy a new Document Store factory", async () => {
       const { nft } = isHH ? await loadFixture(deployNFT) : await deployNFT()
       expect(nft.address).to.not.be.null
     })
     it("Should have the correct name and symbol", async () => {
       const { nft } = isHH ? await loadFixture(deployNFT) : await deployNFT()
-      expect(await nft.name()).to.equal("DocumentStorage")
-      expect(await nft.symbol()).to.equal("NNT")
+      expect(await nft.name()).to.equal("DocumentStore")
+      expect(await nft.symbol()).to.equal("Docs")
     })
   })
 
   describe("Minting", async function () {
-    it("Should be able to mint a new NFT as the owner", async () => {
+    it("Should be able to mint a new document store NFT as the owner", async () => {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
@@ -69,13 +69,13 @@ describe("DocumentStorage", function () {
       !isHH && (await tx.wait())
       expect(await nft.tokenByIndex(0)).to.equal(0)
     })
-    it("Should not be able to burn NFTs", async () => {
+    it("Should not be able to burn document store NFTs", async () => {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
       await expect(nft.transferFrom(signer.address, ZERO, 0)).to.be.reverted
     })
-    it("Should not be able to mint a new NFT as a non-owner", async () => {
+    it("Should not be able to mint a new document store NFT as a non-owner", async () => {
       const attacker = second
       const to = attacker.address
       const tx = await signer.sendTransaction({ to: to, value: ONE_ETH })
@@ -87,7 +87,7 @@ describe("DocumentStorage", function () {
   })
 
   describe("Transfer", async function () {
-    it("Should not be able to transfer an NFT", async () => {
+    it("Should not be able to transfer a document store NFT", async () => {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
@@ -103,7 +103,7 @@ describe("DocumentStorage", function () {
   })
 
   describe("URI", async function () {
-    it("Should be able to get the URI of an NFT", async () => {
+    it("Should be able to get the URI of a document store NFT", async () => {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())

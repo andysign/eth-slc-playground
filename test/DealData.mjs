@@ -10,7 +10,7 @@ const PK = "7b98417687d193e2176e967d4f49e3ca1da48d5c75d72602626e6447fed29899"
 const ONE_ETH = ethers.parseEther("1")
 const ZERO = "0x0000000000000000000000000000000000000000"
 
-describe("Nft", function () {
+describe("DealData", function () {
   let provider, signer, artifact, abi, bytecode, second, isHH
 
   async function getIsNetworkHardHat() {
@@ -20,7 +20,7 @@ describe("Nft", function () {
   }
 
   beforeEach(async () => {
-      artifact = await hre.artifacts.readArtifact("Nft")
+      artifact = await hre.artifacts.readArtifact("DealData")
       abi = artifact.abi
       bytecode = artifact.bytecode
       provider = new ethers.JsonRpcProvider(RPC_URL)
@@ -37,19 +37,19 @@ describe("Nft", function () {
   }
 
   describe("Contract Deployment", function () {
-    it("Should deploy a new Nft contract successfully", async function () {
+    it("Should deploy a new deal data factory successfully", async function () {
       const { nft } = isHH ? await loadFixture(deployNFT) : await deployNFT()
       expect(nft.target).to.be.not.null
     })
     it("Should have the correct name and symbol", async () => {
       const { nft } = isHH ? await loadFixture(deployNFT) : await deployNFT()
-      expect(await nft.name()).to.equal("Nft")
-      expect(await nft.symbol()).to.equal("NFT")
+      expect(await nft.name()).to.equal("DealData")
+      expect(await nft.symbol()).to.equal("Data")
     })
   })
 
   describe("Minting", function () {
-    it("Should mint an NFT successfully", async function () {
+    it("Should mint a deal data NFT successfully", async function () {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
@@ -63,7 +63,7 @@ describe("Nft", function () {
       const newSupply = oldSupply + 1n
       expect(await nft.totalSupply()).to.equal(newSupply)
     })
-    it("Should not be able to mint a new NFT as a non-owner", async () => {
+    it("Should not be able to mint a new deal data NFT as a non-owner", async () => {
       const attacker = second
       const to = attacker.address
       const tx = await signer.sendTransaction({ to: to, value: ONE_ETH })
@@ -81,7 +81,7 @@ describe("Nft", function () {
   })
 
   describe("Transfer", function () {
-    it("Should transfer an NFT successfully", async function () {
+    it("Should transfer a deal data NFT successfully", async function () {
       let tx
       const { nft } = await deployNFT()
       tx = await nft.safeMint(signer.address, "example-metadata")
@@ -91,7 +91,7 @@ describe("Nft", function () {
       !isHH && (await tx.wait())
       expect(await nft.balanceOf(to)).to.be.equal(1n)
     })
-    it("Should transfer an NFT even as non-minter", async function () {
+    it("Should transfer a deal data NFT even as non-minter", async function () {
       const { nft } = await deployNFT()
       let tx = await nft.safeMint(signer.address, "example-metadata") // Mint,FillAcc&Transfer
       !isHH && (await tx.wait())
@@ -104,7 +104,7 @@ describe("Nft", function () {
       !isHH && (await tx.wait())
       expect(await nft.balanceOf(second.address)).to.be.equal(0n)
     })
-    it("Should not transfer an NFT owner by someone else", async function () {
+    it("Should not transfer a deal data NFT owner by someone else", async function () {
       const { nft } = await deployNFT()
       let tx = await nft.safeMint(signer.address, "example-metadata") // Mint&Transfer
       !isHH && (await tx.wait())
@@ -117,13 +117,13 @@ describe("Nft", function () {
   })
 
   describe("Burning", function () {
-    it("Should prevent burning an NFT", async function () {
+    it("Should prevent burning a deal data NFT", async function () {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
       expect(() => nft.transferFrom(signer.address, ZERO, 0)).to.be.reverted
     })
-    it("Should throw error when trying to burn NFT", async function () {
+    it("Should throw error when trying to burn a deal data NFT", async function () {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())
@@ -133,7 +133,7 @@ describe("Nft", function () {
   })
 
   describe("TransferFrom", function () {
-    it("Should let approved address to transfer on behalf of user", async function () {
+    it("Should let approved address to transfer a deal data NFT on behalf of user", async function () {
       const { nft } = await deployNFT()
       let tx = await nft.safeMint(signer.address, "example-metadata") // Mint,FillAcc
       !isHH && (await tx.wait())
@@ -157,7 +157,7 @@ describe("Nft", function () {
   })
 
   describe("URI", async function () {
-    it("Should be able to get the URI of an NFT successfully", async () => {
+    it("Should be able to get the URI of a deal data NFT successfully", async () => {
       const { nft } = await deployNFT()
       const tx = await nft.safeMint(signer.address, "example-metadata")
       !isHH && (await tx.wait())

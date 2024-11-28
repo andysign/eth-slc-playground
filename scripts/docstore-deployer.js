@@ -39,7 +39,7 @@ async function deployDocStore(PORT) {
   try {
     docStore = await DocumentStore.deploy();
   } catch (error) {
-    console.error("Error deploying Document Storage NFT factory contract.", error.message);
+    console.error("Error deploying Document Store NFT factory contract", error.message);
     process.exit(1); // Exit with a non-zero status code on error
   }
   await docStore.waitForDeployment();
@@ -53,5 +53,5 @@ if (!module.parent) {
   const args = process.argv.slice(2);
   const PORT = args.length > 0 ? args[0] : 8545;
 
-  deployDocStore(PORT).then(a=>console.log(`Document Storage NFT factory contract deployed at ${a}`));
+  deployDocStore(PORT).then(a=>console.log(`Document Store NFT factory contract deployed at ${a}`));
 }
