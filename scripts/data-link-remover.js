@@ -44,5 +44,5 @@ if (!module.parent) {
   const INPUT_NAME = args.length ? args[0] : "data-addressed.json";
   const OUTPUT_NAME = args.length > 1 ? args[1] : "data.json";
 
-  linkRemover(INPUT_NAME, OUTPUT_NAME).then(p=>console.log(`Data addressed saved to path ${p}`));
+  linkRemover(INPUT_NAME, OUTPUT_NAME).then(p=>console.log(`Deal data saved to path ${p}`));
 }

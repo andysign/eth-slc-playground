@@ -23,7 +23,7 @@ async function getData(ADDRESS, ID, OUT, PORT) {
 
   let artifact = null;
   try {
-    artifact = await hre.artifacts.readArtifact("DataStore");
+    artifact = await hre.artifacts.readArtifact("DealData");
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
