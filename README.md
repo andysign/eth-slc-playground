@@ -2,63 +2,9 @@
 
 This repository is meant to be a place where things like integration code related to **Smart Legal Contracts** ( **SLCs** ) can be placed. To start with, this will include a simple solo **[Go Ethereum](https://geth.ethereum.org/downloads)** ( **`geth`** ) node, with a couple of **[HardHat](https://hardhat.org/)** deployment scripts and some **[AccordProject](https://accordproject.org/)** scripts as well.
 
-
-## Preparation
-
-### Dependencies
-This project has been tested on a MacBook with **Sonoma OS 14.7**, using:
-
-* Node **`v20.15.0`**
-* NPM **`10.7.0`**
-
-For virtualisation, this has been tested using:
-
-* Docker **`version 25.0.2`**
-* Docker Compose version **`v2.24.3-desktop.1`**
-
-### Development Tooling
-
-Since the maintainers of the well-known [Remix IDE](https://remix.ethereum.org/) are focused on providing Remix features that are build for the _Public Ethereum_ network ( _Ethereum 2.0_ ), using the on-line version of _Remix_ in conjunction with the _Legacy Geth_ ( in this case v1.10.14 ) seems to work in a sub-optimal way. This is why it is recommended to use the Legacy Remix.
-
-The Legacy Remix IDE ( forked from **[github.com/ethereum/remix-live](https://github.com/ethereum/remix-live)**, branch **0.10.10** ) can be found here: **[github.com/CDECatapult/remix](https://github.com/CDECatapult/remix)**
-
-### Install Packages
-
-After cloning the repo, install the required NPMs just run the usual:
-
-```sh
-npm install
-```
-
-### Compile the on-chain smart contracts
-
-Then compile the smart contracts with:
-
-```sh
-npm run compile
-```
-
-### Starting the local Cluster
-
-This project repository contains a **Docker Compose** file that will create and start a private network composed of:
-
-- 5 Geth nodes (v1.13.4)
-- 5 IPFS nodes (v0.31.0)
-- Ethstats (for network monitoring at `localhost:3000`)
-
-The Geth nodes expose ports `8541-8545` and the IPFS nodes expose ports `5001-5005`.
-
-The contents of the IPFS network are visible through their dWeb browser at **[http://localhost:5001/webui](http://localhost:5001/webui)**. You can change the port to refer to the node you want to use (they should be identical).
-
-The cluster can be started with:
-
-```sh
-docker compose up -d --build
-```
-
 ---
 
-## The Underlying AccordProject Component
+## Ethereum Smart Legal Contracts Playground: Context
 
 All the details about how the AccordProject works are presented in:
 
@@ -68,7 +14,9 @@ All the details about how the AccordProject works are presented in:
 
 * The third Accord write-up - DesignOptions ( possible NPM combinations ): **[digicatapult.atlassian.net/wiki/spaces/DS1/pages/2778169350/Design+Options](https://digicatapult.atlassian.net/wiki/spaces/DS1/pages/2778169350/Design+Options)**
 
-### Directory Structure
+---
+
+## Ethereum Smart Legal Contracts Playground: Background
 
 According to the **[official AccordProject documentation](https://docs.accordproject.org/)**, the usual composition of a SLC is as follows:
 
@@ -106,23 +54,77 @@ The composition of our SLC implementation is as follows:
 |- data-addressed.json ( Deal Data/Points JSON - all specific entities plus the template address plus crypto signature(s) )
 ```
 
-### Converting SLC files into PDFs
+---
 
-How can AccordProject files be laid out in a manner that closely mimics the traditional presentation of legal contracts ( in a lawyer and also user friendly way )? The generally agreed solution is to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
+## Ethereum Smart Legal Contracts Playground: The Versions of All the Underlying Dependencies
 
-Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps:
+In terms of dependencies, this project has been tested, on a MacBook with **Sonoma Os 14.7**, using:
 
-1. **_DRAFT_** the desired SLC into a human-readable **MarkDown** file ( w/ Accord's **Cicero** NPM ) 
-2. Generate an intermediate human-readable **HTML** file ( with Accord's **Markus** NPM this time ) 
-3. Generate the final human-readable **PDF** file ( with Accord's **Markus** again )
+* Node **`v20.15.0`**
+* NPM **`10.7.0`**
 
-Since there are some issues with converting _HTML_ to _PDF_ with _Markus_, namely the inability to parse certain HTML tags correctly ( **[CommentTags](https://www.w3schools.com/tags/tag_comment.asp)** ), a preferred solution involves the same 1st and 2nd step w/ a slightly different 3rd one, namely:
+As for virtualisation, this has been tested using:
 
-1. **_DRAFT_** the **MarkDown** file with **Cicero**
-2. Generate the intermediate **HTML** file with **Cicero** 
-3. Generate the final **PDF** with a **Third Party NPM** ( we will use **`html-to-pdfmake`** which is much smaller and reliable than **`html-export-pdf-cli`** ).
+* Docker **`version 25.0.2`**
+* Docker Compose version **`v2.24.3-desktop.1`**
 
-To test the original three steps with only AccordProject tooling ( Cicero + Markus ) try the following:
+---
+
+## Ethereum Smart Legal Contracts Playground: Install Dependencies
+
+To install the required NPMs just run the usual:
+
+```sh
+npm install
+```
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Running With the Dev Node
+
+To run Geth in DEV solo mode, use the following:
+
+Just to make sure clean the data folder ( or skip this one especially if you want to continue using en existing chain ):
+
+```sh
+./scripts/geth-cleanup.sh
+```
+
+Run the dev node:
+
+```sh
+./scripts/geth-start.sh
+```
+
+**Note**: Alternatively you can run **`./scripts/geth-console.sh`**.
+
+Compile the smart contract:
+
+```sh
+npm run compile
+```
+
+To run this code step-by-step follow the hidden details below the instructions found in below.
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Viewing Data With the Dev Node
+
+To view all the all the pieces of information about the _Smart Legal Contracts_ ( _SLCs_ ) saved on-chain, one can use a combination of IPFS, Geth getter function calling and File conversion.
+
+For more information read the below sections.
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Converting Retrieved SLC Into PDF
+
+As said before, one can retrieve all the files related to a particular SLC from the chain and put them in an arbitrary folder. With that out of the way, the question becomes how can contracts aka SLCs be laid out in a manner that closely mimics their traditional presentation ( in a lawyer and also user friendly way ) ? The universal agreed solution is, of course, to present them as **PDFs** and the _AccordProject_ comes with a few solutions for this.
+
+Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps: 1). to **_DRAFT_** the desired SLC into a human-readable **MD** file ( w/ Accord's **Cicero** NPM ); 2). to then, with it, generate an intermediary human-readable **HTML** file ( with Accord's **Markus** NPM this time ); 3). to then generate the final human-readable **PDF** file ( with Accord's **Markus** again ).
+
+Since there are some issues with converting _HTML_ to _PDF_ with _Markus_, namely the inability to parse certain HTML tags correctly ( **[CommentTags](https://www.w3schools.com/tags/tag_comment.asp)** ), the final solution involves the same 1st and 2nd step w/ a slightly different 3rd one, namely: 1). to _DRAFT_ the **MD** with **Cicero**; 2). to _generate_ the intermediary **HTML** file with **Cicero**; 3). to _generate_ the final **PDF** with a **Third Party NPM** ( this third-party NPM can be firstly **`html-export-pdf-cli`** or secondly **`html-to-pdfmake`** but we will use the second one as it is much smaller and reliable then the other one ).
+
+To test the old three steps ( Cicero+Markus ) try following:
 
 <details>
 
@@ -141,9 +143,8 @@ markus transform --model ${FOLDER_PATH}/model/model.cto --input ${FOLDER_PATH}/t
 ```
 
 </details>
-<br>
 
-To test the alternative three steps ( Cicero + Markus + html-export-pdf-cli ) use the following:
+To test the new three steps ( Cicero+Markus+3rdParty-HtmlExportPdfCli ) try following:
 
 <details>
 
@@ -162,9 +163,8 @@ html-export-pdf-cli -i ${FOLDER_PATH}/text/sample.html -o ${FOLDER_PATH}/text/sa
 ```
 
 </details>
-<br>
 
-In order to use the provided all-in-one script ( the one that uses the **`Cicero + Markus + html-to-pdf-make`** pipeline ) use:
+In order to use the provided all-in-one provided script ( the one that uses the **`Cicero+Markus+HtmlToPdfMake`** pipeline ) use:
 
 ```sh
 ./scripts/slc-viewer.js $FOLDER_PATH
@@ -172,7 +172,45 @@ In order to use the provided all-in-one script ( the one that uses the **`Cicero
 
 ---
 
-## Designing the Document Storage and Deal Data Storage Contracts as NFTs
+## Ethereum Smart Legal Contracts Playground: Running With the HH Node
+
+Alternatively, to run with the HH built-in node, use the following:
+
+```sh
+npm run hhnode
+```
+
+Then in a separate terminal run:
+
+```sh
+npm run compile && ./scripts/logic-integrator.js
+```
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Running The Tests
+
+To run the tests, use the following:
+
+```sh
+npm run test
+```
+
+Alternatively you can run the test in using two terminals: in terminal ONE run **`npm run hhnode`** and in terminal TWO run **`npm run test:solo`**.
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Dev Tooling
+
+Since the maintainers of the well-known [Remix IDE](https://remix.ethereum.org/) are focused on providing Remix features that are build for the _Public Ethereum_ network ( _Ethereum 2.0_ ), using the on-line version of _Remix_ in conjunction with the _Legacy Geth_ ( in this case v1.10.14 ) seems to work in a sub-optimal way. This is why it is recommended to use the Legacy Remix.
+
+The Legacy Remix IDE ( forked from **[github.com/ethereum/remix-live](https://github.com/ethereum/remix-live)**, branch **0.10.10** ) can be found here:
+
+**[github.com/CDECatapult/remix](https://github.com/CDECatapult/remix)**
+
+---
+
+## Ethereum Smart Legal Contracts Playground: Designing the Document Storage and Deal Data Storage Contracts as NFTs
 
 In order to properly manage the various static elements that are related to our SLCs ( the .CTO/data types file and the template/grammar file ) it is important to use an **[ERC721](https://erc721.org/)** plus **[IPFS](https://docs.ipfs.tech/how-to/best-practices-for-nft-data/)** system.
 
@@ -278,6 +316,7 @@ Similarly, for the first iteration, we will use the following, which is, again, 
 { "name": "Data","description": "SLC Deal Data data.json file","file_url": "Q0123abcd" }
 ```
 
+
 To craft the first contract, one can simply program the Solidity code from scratch in _Remix_ ( either the **[Latest Remix](https://remix.ethereum.org/)** or the **[Legacy Remix](https://github.com/CDECatapult/remix)** ) or, to keep the code as standardized as possible, use the **[ContractsWizard by OpenZeppelin](https://github.com/OpenZeppelin/contracts-wizard)**, more exactly the older version **[wizard@v0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)**. The pragma could be changed to **`0.8.19`**. And last, but not least, one can convert the _normal_ Solidity NFT contract into a _non-transferable_ NFT ct just by adding the **`require(from == address(0))`** restriction into the **`_beforeTokenTransfer`** function.
 
 To craft the second contract, in a similar way with what has been described above, one can simply craft the everything in _Remix_ or, to keep is standardised, one can use **[ContractsWizard](https://github.com/OpenZeppelin/contracts-wizard)** ( ver **[0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)** ). This requires the pragma to be changed to **`0.8.19`**. Note that the contract made using the standard Wizard should already be non-burnable.
@@ -288,13 +327,11 @@ One can then use _IPFS_ programmatically using _fetch_ ( aka _node-fetch_ ) or o
 
 ---
 
-## Interacting With IPFS Manually
+## Ethereum Smart Legal Contracts Playground: Interacting With IPFS Manually
 
-In order to interact with IPFS, one can interact with the four stand-alone / module-based scripts provided: **`scripts/ipfs-add.js`**, **`scripts/ipfs-cp.js`**, **`scripts/ipfs-get.js`** and **`scripts/ipfs-pin.js`**. These scripts are designed to be used in conjunction with the two existing token contracts, namely, the _non-transferable_ document storage NFT factory and the regular _transferable_ deal data NFT factory.
+In order to interact with IPFS, one can interact with the FOUR stand-alone / module-based scripts provided: **`scripts/ipfs-add.js`**, **`scripts/ipfs-cp.js`**, **`scripts/ipfs-get.js`** and **`scripts/ipfs-pin.js`**. These scripts are designed to be used in conjunction with the two existing token contracts, namely, the _non-transferable_ document storage NFT factory and the regular _transferable_ deal data NFT factory.
 
-<details>
-
-You must first run IPFS, either in a separate terminal as a solo node, or using the provided **Docker Cluster**.
+**Note**: It is important to first run IPFs, in a separate terminal, either as a solo or using the provided **`docker-compose.yaml`** file.
 
 To manage **IPFS** _assets_ manually one can use the following:
 
@@ -336,27 +373,23 @@ Finally, pin the newly uploaded IPFS object:
 # ./scripts/ipfs-cp.js [<CID>] [<ALIAS>] [<PORT>] [<HOST>]
 ```
 
-</details>
-<br>
+**Note**: If everything goes well, this should appear in the ipfs GUI itself ( **[http://localhost:5001/webui](http://localhost:5001/webui)** ) under **FILES**, already pinned and with exactly **13B** as in the **Size** column ( aka file-size ).
 
-**Note 1**: If everything goes well, this should appear in the IPFS GUI itself ( **[http://localhost:5001/webui](http://localhost:5001/webui)** ) under **FILES**, already pinned and with exactly **13B** as in the **Size** column ( aka file-size ).
+**NoteTwo**: A way for pinning automatically detecting what has been uploaded inside the IPFS network and telling all the nodes to pin those new pieces of data for increase availability, should be crafted later.
 
-**Note 2**: A way for pinning automatically detecting what has been uploaded inside the IPFS network and telling all the nodes to pin those new pieces of data for increase availability, should be crafted later.
+---
 
-## Interacting With the Two NFT Factories Manually
+## Ethereum Smart Legal Contracts Playground: Interacting With the Two NFT Factories Manually
 
-As mentioned before, there are two NFT Factory contracts, namely **`DocumentStorage`** aka _Docs_ and **`DealData`** aka _Data_.
+As mentioned before, there are two NFT Factory contracts, namely **`DocumentStorage`** aka _Docs_ and **`DealData`**. aka _Data_ To manage NFTs trough this two-factory systems, one can go trough the following steps.
 
-To manage NFTs trough this two-factory systems, one can go trough the following steps.
-
-**Note**: Make sure you have, in two separate terminals, either **`HardHat`** + **`IPFS`** open, **`Geth (dev)`** + **`IPFS`** or just the **`Docker Cluster`**.
+**Note**: Make sure you have, in two separate terminals, either **`HardHat`** + **`IpfsSolo`** open, the **`GethDev`** + **`IpfsSolo`** or just the **`Cluster`**.
 
 Start by deploying the first NFT Factory, as in, **`DocumentStorage`** ( copy the address because you'll need this later ):
 
 ```sh
 ./scripts/docstore-deployer.js
 # Document Storage NFT factory contract deployed at 0x5FbDB2315678afecb367f032d93F642f64180aa3
-
 A=0x5FbDB2315678afecb367f032d93F642f64180aa3
 ```
 
@@ -365,7 +398,6 @@ Then the second NFT Factory, as in, **`DealData`** ( copy the address because yo
 ```sh
 ./scripts/dealdata-deployer.js
 # Deal data NFT factory deployed at 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
-
 B=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
 ```
 
@@ -379,7 +411,7 @@ Mint the first (and only) _non-transferrable_ NFT ( **`Docs`** ) and make sure y
 Link the grammar and cto into the data json, also known as **`data-addressed.json`**.
 
 ```sh
-./scripts/data-to-docs-linker.js ${A}/0
+./scripts/data-to-grammar-n-cto-linker.js ${A}/0
 # Outputted to template/data-addressed.json
 ```
 
@@ -402,47 +434,4 @@ Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember th
 
 ---
 
-# Running Tests
-
-## Running Tests with a local Geth Node
-
-First clean the data folder ( or skip this if you want to continue using an existing chain ):
-
-```sh
-./scripts/geth-cleanup.sh
-```
-
-Then start the dev node:
-
-```sh
-./scripts/geth-start.sh
-```
-
-**Note**: Alternatively you can run **`./scripts/geth-console.sh`** for live console output.
-
-To run the tests, use the following in a second terminal:
-```sh
-npm run test:dev
-```
-
-## Running Tests with the HardHat Node
-
-Alternatively, to run with the HH built-in node, use the following:
-
-```sh
-npm run hhnode
-```
-
-To run the tests, use the following in a separate terminal:
-
-```sh
-npm run compile && npm run test
-```
-
-## Running Tests with the Dockerised Cluster
-
-After starting the cluster you can run the tests with:
-
-```sh
-npm run test:cluster
-```
+---
