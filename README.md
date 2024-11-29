@@ -56,7 +56,9 @@ The cluster can be started with:
 docker compose up -d --build
 ```
 
-## Background: AccordProject
+---
+
+## The Underlying AccordProject Component
 
 All the details about how the AccordProject works are presented in:
 
@@ -168,7 +170,9 @@ In order to use the provided all-in-one script ( the one that uses the **`Cicero
 ./scripts/slc-viewer.js $FOLDER_PATH
 ```
 
-## Background: Designing the Document Storage and Deal Data Storage Contracts as NFTs
+---
+
+## Designing the Document Storage and Deal Data Storage Contracts as NFTs
 
 In order to properly manage the various static elements that are related to our SLCs ( the .CTO/data types file and the template/grammar file ) it is important to use an **[ERC721](https://erc721.org/)** plus **[IPFS](https://docs.ipfs.tech/how-to/best-practices-for-nft-data/)** system.
 
@@ -282,6 +286,8 @@ Note that when debugging editing the NFT code in Remix, the import needs section
 
 One can then use _IPFS_ programmatically using _fetch_ ( aka _node-fetch_ ) or other NPMs to collect the data blob and _add_ it to the IPFS network obtaining the _CID_ ( either the IPFS Content ID hash **`v0`** or **`v1`** ) and using the it to then mint the NFT with _EtherJs_ or any other similar NPMs.
 
+---
+
 ## Interacting With IPFS Manually
 
 In order to interact with IPFS, one can interact with the four stand-alone / module-based scripts provided: **`scripts/ipfs-add.js`**, **`scripts/ipfs-cp.js`**, **`scripts/ipfs-get.js`** and **`scripts/ipfs-pin.js`**. These scripts are designed to be used in conjunction with the two existing token contracts, namely, the _non-transferable_ document storage NFT factory and the regular _transferable_ deal data NFT factory.
@@ -394,6 +400,7 @@ Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember th
 
 **FINAL NOTE**: Last, but not least, to put everything together use the usual **`./scripts/slc-viewer.js ./template-test`**.
 
+---
 
 # Running Tests
 
