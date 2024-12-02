@@ -3,11 +3,11 @@
 /**
  * Get token URI and based on that get grammar and cto.
  *
- * usage: ./get-documents-by-id.js <ADDRESS> <[ID]> <[OUT_GRAMMAR]> <[OUT_CTO]> <[PORT]>
+ * usage: ./get-documents-by-id.js <ADDRESS> <[ID]> <[OUT_GRAMMAR]> <[OUT_CTO]> <[PORT]> <[IPFS_PORT]>
  * usageJS: const { getDocuments } = require('./get-documents-by-id.js'); // ...
  */
 
-async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
+async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS_PORT) {
   const hre = require("hardhat");
   const { ethers } = require("ethers");
 
@@ -18,10 +18,8 @@ async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
 
   const URL = `http://localhost:${PORT}`;
   const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
-  const IPFS_PORT = 5001;
-  const IPFS_HOST = "localhost";
 
-  if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO || !PORT) throw new Error(`InvalidArgs`);
+  if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
@@ -47,7 +45,7 @@ async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
 
   let pathMeta = null;
   try {
-    pathMeta = await ipfsGet(cid, PATH_TMP, IPFS_PORT, IPFS_HOST);
+    pathMeta = await ipfsGet(cid, PATH_TMP, IPFS_PORT);
   } catch (error) {
     console.log("Error:", JSON.stringify(error));
     process.exit(1);
@@ -72,10 +70,10 @@ async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
   try {
     cid = grammar_tem_md;
     fs.mkdirSync(path.dirname(OUT_GRAMMAR), { recursive: true });
-    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR, IPFS_PORT, IPFS_HOST);
+    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR, IPFS_PORT);
     cid  = model_cto;
     fs.mkdirSync(path.dirname(OUT_CTO), { recursive: true });
-    pathCto  = await ipfsGet(cid, OUT_CTO, IPFS_PORT, IPFS_HOST);
+    pathCto  = await ipfsGet(cid, OUT_CTO, IPFS_PORT);
   } catch (error) {
     console.log("Error:", JSON.stringify(error));
     process.exit(1);
@@ -94,6 +92,7 @@ if (!module.parent) {
   const OUT_GRAMMAR_DEFAULT = `/tmp/grammar-${require("crypto").randomUUID().substring(0, 13)}`;
   const OUT_CTO_DEFAULT = `/tmp/cto-${require("crypto").randomUUID().substring(0, 13)}`;
   const PORT_DEFAULT = 8545;
+  const IPFS_PORT_DEFAULT = 5001;
 
   const args = process.argv.slice(2);
 
@@ -102,6 +101,7 @@ if (!module.parent) {
   const OUT_GRAMMAR = args.length > 2 ? args[2] : OUT_GRAMMAR_DEFAULT;
   const OUT_CTO = args.length > 3 ? args[3] : OUT_CTO_DEFAULT;
   const PORT = args.length > 4 ? args[4] : PORT_DEFAULT;
+  const IPFS_PORT = args.length > 4 ? args[4] : IPFS_PORT_DEFAULT;
 
-  getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT).then(p=>console.log(`Documents saved to path ${p}`));
+  getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS_PORT).then(p=>console.log(`Documents saved to path ${p}`));
 }

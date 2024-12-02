@@ -3,11 +3,11 @@
 /**
  * Get token URI and based on it get the data.json.
  *
- * usage: ./get-data-by-id.js <ADDRESS> <[ID]> <[OUT]> <[PORT]>
+ * usage: ./get-data-by-id.js <ADDRESS> <[ID]> <[OUT]> <[PORT]> <[IPFS_PORT]>
  * usageJS: const { getData } = require('./get-data-by-id.js'); // ...
  */
 
-async function getData(ADDRESS, ID, OUT, PORT) {
+async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
   const hre = require("hardhat");
   const { ethers } = require("ethers");
 
@@ -19,7 +19,7 @@ async function getData(ADDRESS, ID, OUT, PORT) {
   const URL = `http://localhost:${PORT}`;
   const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
 
-  if (!ADDRESS || ID == undefined || !OUT || !PORT) throw new Error(`InvalidArgs`);
+  if (!ADDRESS || ID == undefined || !OUT || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
@@ -45,7 +45,7 @@ async function getData(ADDRESS, ID, OUT, PORT) {
 
   let metaRaw = null, meta = null, file_url = null;
   try {
-    await ipfsGet(cid, PATH_TMP, 5001, "localhost")
+    await ipfsGet(cid, PATH_TMP, IPFS_PORT)
     metaRaw = fs.readFileSync(path.resolve(PATH_TMP), "utf8");
     meta = JSON.parse(metaRaw);
     file_url = meta?.file_url;
@@ -59,9 +59,8 @@ async function getData(ADDRESS, ID, OUT, PORT) {
 
   try {
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
-    await ipfsGet(cid, OUT, 5001, "localhost");
+    await ipfsGet(cid, OUT, IPFS_PORT);
     metaRaw = fs.readFileSync(path.resolve(OUT), "utf8");
-    // console.log(JSON.parse(metaRaw));
   } catch (error) {
     console.log("Error:", JSON.stringify(error));
     process.exit(1);
@@ -79,6 +78,7 @@ if (!module.parent) {
   const ID_DEFAULT = 0;
   const OUT_DEFAULT = `/tmp/data-${require("crypto").randomUUID().substring(0, 13)}.json`;
   const PORT_DEFAULT = 8545;
+  const IPFS_PORT_DEFAULT = 5001;
 
   const args = process.argv.slice(2);
 
@@ -86,6 +86,7 @@ if (!module.parent) {
   const ID = args.length > 1 ? parseInt(args[1]) : ID_DEFAULT;
   const OUT = args.length > 2 ? args[2] : OUT_DEFAULT;
   const PORT = args.length > 3 ? args[3] : PORT_DEFAULT;
+  const IPFS_PORT = args.length > 4 ? args[4] : IPFS_PORT_DEFAULT;
 
-  getData(ADDRESS, ID, OUT, PORT).then(p=>console.log(`Deal data saved to path ${p}`));
+  getData(ADDRESS, ID, OUT, PORT, IPFS_PORT).then(p=>console.log(`Deal data saved to path ${p}`));
 }

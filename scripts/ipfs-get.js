@@ -3,19 +3,19 @@
 /**
  * Get IPFS data contained by an obj at given CID path, and saved it
  *
- * usage: ./ipfs-get.js [<CID>] [<OUT>] [<PORT>] [<HOST>]
+ * usage: ./ipfs-get.js [<CID>] [<OUT>] [<PORT>]
  * usageJS: const { ipfsGet } = require('./ipfs-get.js'); // ...
  */
 
-async function ipfsGet(CID, OUT, PORT, HOST) {
+async function ipfsGet(CID, OUT, PORT) {
   const fetch = require("node-fetch");
   const fs = require("fs");
 
   const tar = require("tar");
 
-  if (!CID || !OUT || !PORT || !HOST) throw new Error(`InvalidArgs`);
+  if (!CID || !OUT || !PORT) throw new Error(`InvalidArgs`);
 
-  const url = `http://${HOST}:${PORT}/api/v0/get?arg=${CID}`;
+  const url = `http://localhost:${PORT}/api/v0/get?arg=${CID}`;
 
   let response, bfr;
   try {
@@ -49,14 +49,12 @@ if (!module.parent) {
   const CID_DEFAULT = EMPTY;
   const OUT_DEFAULT = `/tmp/out-${require("crypto").randomUUID().substring(0, 13)}`;
   const PORT_DEFAULT = 5001;
-  const HOST_DEFAULT = "localhost";
 
   const args = process.argv.slice(2);
 
   const CID = args.length ? args[0] : CID_DEFAULT;
   const OUT = args.length > 1 ? args[1] : OUT_DEFAULT;
   const PORT = args.length > 2 ? args[2] : PORT_DEFAULT;
-  const HOST = args.length > 3 ? args[3] : HOST_DEFAULT;
 
   if (CID === EMPTY && args.length === 0) {
     console.log(`CidNotFound: Pulling known empty file CID ${EMPTY}`);
@@ -65,5 +63,5 @@ if (!module.parent) {
     console.log(`OutPathNotFound: Using default OUT ${OUT}`);
   }
 
-  ipfsGet(CID, OUT, PORT, HOST).then(o=>console.log(`Output ${o}`));
+  ipfsGet(CID, OUT, PORT).then(o=>console.log(`Output ${o}`));
 }

@@ -3,16 +3,16 @@
 /**
  * Pins an existing IPFS obj to making sure such obj doesn't get cleaned by the garbage collector
  *
- * usage: ./ipfs-pin.js [<CID>] [<ALIAS>] [<PORT>] [<HOST>]
+ * usage: ./ipfs-pin.js [<CID>] [<ALIAS>] [<PORT>]
  * usageJS: const { ipfsPin } = require('./ipfs-pin.js'); // ...
  */
 
-async function ipfsPin(CID, ALIAS, PORT, HOST) {
+async function ipfsPin(CID, ALIAS, PORT) {
   const fetch = require("node-fetch");
 
-  const url = `http://${HOST}:${PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
+  const url = `http://localhost:${PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
 
-  if (!CID || !ALIAS || !PORT || !HOST) throw new Error(`InvalidArgs`);
+  if (!CID || !ALIAS || !PORT) throw new Error(`InvalidArgs`);
 
   let res;
   try {
@@ -35,14 +35,12 @@ if (!module.parent) {
   const CID_DEFAULT = EMPTY;
   const ALIAS_DEFAULT = EMPTY;
   const PORT_DEFAULT = 5001;
-  const HOST_DEFAULT = "localhost";
 
   const args = process.argv.slice(2);
 
   const CID = args.length ? args[0] : CID_DEFAULT;
   const ALIAS = args.length > 1 ? args[1] : ALIAS_DEFAULT;
   const PORT = args.length > 2 ? args[2] : PORT_DEFAULT;
-  const HOST = args.length > 3 ? args[3] : HOST_DEFAULT;
 
-  ipfsPin(CID, ALIAS, PORT, HOST).then(cid=>console.log(`Pinned ${cid}`));
+  ipfsPin(CID, ALIAS, PORT).then(cid=>console.log(`Pinned ${cid}`));
 }

@@ -4,7 +4,6 @@ This repository is meant to be a place where things like integration code relate
 
 There is also an option to run a containerised infrastructure in Docker which has 5 Geth nodes and 5 IPFS nodes, with an Ethereum network browser.
 
-
 ## Preparation
 
 ### Dependencies
@@ -89,7 +88,7 @@ According to the **[official AccordProject documentation](https://docs.accordpro
 
 The idea in here is to strip out the LOGIC which is normally written in Ergo or JS ( because Ergo is not well documented while JS is not fully deterministic ) and add in its place a simple Solidity contract ( or _AssemblyScript / Rust / Ink_ ).
 
-In addition this prototype should include some cryptographic guarantees as in the **Deal Data JSON** will be cryptographically co-signed by both **Alice** and **Bob**. The Deal Data JSON should be modified to include a pointer to the place on the chain where the **template** ( **grammar.tem.md** ) is stored. The template will include two pointers to the place on the chain where the **logic** ( e.g. **`SOL`** ) is stored plus the place where the data model ( **`CTO`** ) is located, respectively.
+In addition this prototype should include some cryptographic guarantees as in the **Deal Data JSON** will be cryptographically co-signed by both **Alice** and **Bob**. The Deal Data JSON should be modified to include a pointer to the place on the chain where the **template** ( **grammar.tem.md** ) is stored, and that's not enough, the the place where the data model ( **`CTO`** ) is located needs to be stored, as well.
 
 The composition of our SLC implementation is as follows:
 
@@ -97,7 +96,6 @@ The composition of our SLC implementation is as follows:
 ./template.
 |
 |- text/
-|- text/grammar.tem.md.txt ( original contract template )
 |- text/grammar.tem.md ( the contract template with content-based addressing of the logic and data types CTO file )
 |- text/sample.md ( could be derived by combining data, cto and tem.md )
 |- model/
@@ -105,7 +103,7 @@ The composition of our SLC implementation is as follows:
 |- ~~logic~~ ( removed in favour of ../contracts )
 |- ~~logic/...~~ ( removed in favour of ../contracts/Logic.sol )
 |- data.json ( Deal Data/Points JSON - all specific entities in the contract )
-|- data-addressed.json ( Deal Data/Points JSON - all specific entities plus the template address plus crypto signature(s) )
+|- data-addressed.json ( Deal Data/Points JSON - all data plus the address and ID where the grammar and CTO is located )
 ```
 
 ### Converting SLC files into PDFs
@@ -274,13 +272,13 @@ See the diagram below ( the 2st part ):
  └─────────────┘
 ```
 
-Similarly, for the first iteration, we will use the following, which is, again, crafter according the the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for the deal data NFT **METADATA** ( the 2st part ):
+Similarly, for the first iteration, we will use the following, which is, again, crafter according the **[docs.nftport.xyz](https://docs.nftport.xyz/reference/upload-metadata-to-ipfs)** for the deal data NFT **METADATA** ( the 2st part ):
 
 ```json
 { "name": "Data","description": "SLC Deal Data data.json file","file_url": "Q0123abcd" }
 ```
 
-To craft the first contract, one can simply program the Solidity code from scratch in _Remix_ ( either the **[Latest Remix](https://remix.ethereum.org/)** or the **[Legacy Remix](https://github.com/CDECatapult/remix)** ) or, to keep the code as standardized as possible, use the **[ContractsWizard by OpenZeppelin](https://github.com/OpenZeppelin/contracts-wizard)**, more exactly the older version **[wizard@v0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)**. The pragma could be changed to **`0.8.19`**. And last, but not least, one can convert the _normal_ Solidity NFT contract into a _non-transferable_ NFT ct just by adding the **`require(from == address(0))`** restriction into the **`_beforeTokenTransfer`** function.
+To craft the first contract, one can simply program the Solidity code from scratch in _Remix_ ( either the **[Latest Remix](https://remix.ethereum.org/)** or the **[Legacy Remix](https://github.com/CDECatapult/remix)** ) or, to keep the code as standardised as possible, we will use the **[ContractsWizard by OpenZeppelin](https://github.com/OpenZeppelin/contracts-wizard)**, more exactly the older version **[wizard@v0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)**. The pragma could be changed to **`0.8.19`**. And last, but not least, one can convert the _normal_ Solidity NFT contract into a _non-transferable_ NFT contract just by adding the **`require(from == address(0))`** restriction into the **`_beforeTokenTransfer`** function.
 
 To craft the second contract, in a similar way with what has been described above, one can simply craft the everything in _Remix_ or, to keep is standardised, one can use **[ContractsWizard](https://github.com/OpenZeppelin/contracts-wizard)** ( ver **[0.3.0](https://www.npmjs.com/package/@openzeppelin/wizard/v/0.3.0)** ). This requires the pragma to be changed to **`0.8.19`**. Note that the contract made using the standard Wizard should already be non-burnable.
 
@@ -345,6 +343,8 @@ Finally, pin the newly uploaded IPFS object:
 
 **Note 2**: A way for pinning automatically detecting what has been uploaded inside the IPFS network and telling all the nodes to pin those new pieces of data for increase availability, should be crafted later.
 
+---
+
 ## Interacting With the Two NFT Factories Manually
 
 As mentioned before, there are two NFT Factory contracts, namely **`DocumentStorage`** aka _Docs_ and **`DealData`** aka _Data_.
@@ -392,7 +392,7 @@ Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember th
 # Data NFT tokenId 0
 ```
 
-**Note**: To view the contents of a particular **DocumentStore**, meaning to get the two files and view them, you can use: **`./scripts/get-docs-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto`** ( make sure you have the folder structure in place with **`mkdir -p ./template-test/model/ ; mkdir -p ./template-test/text/`** )
+**Note**: To view the contents of a particular **DocumentStore**, meaning to get the two files and view them, you can use: **`./scripts/get-docs-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto`**.
 
 **NoteTwo**: To view specific **DealData**, meaning to get the deal data file stored withing that NFT and view it, you can use: **`./scripts/get-data-by-id.js $B 0 ./template-test/data-addressed.json`**
 
@@ -404,9 +404,9 @@ Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember th
 
 ---
 
-# Running Tests
+## Running Tests
 
-## Running Tests with a local Geth Node
+### Running Tests with a local Geth Node
 
 First clean the data folder ( or skip this if you want to continue using an existing chain ):
 
@@ -427,7 +427,7 @@ To run the tests, use the following in a second terminal:
 npm run test:dev
 ```
 
-## Running Tests with the HardHat Node
+### Running Tests with the HardHat Node
 
 Alternatively, to run with the HH built-in node, use the following:
 
@@ -438,13 +438,21 @@ npm run hhnode
 To run the tests, use the following in a separate terminal:
 
 ```sh
-npm run compile && npm run test
+npm run compile && npm run test:hardhat
 ```
 
-## Running Tests with the Dockerised Cluster
+Alternatively, there is an all-in-one run for doing all of the above:
+
+```sh
+npm run test
+```
+
+### Running Tests with the Dockerised Cluster
 
 After starting the cluster you can run the tests with:
 
 ```sh
 npm run test:cluster
 ```
+
+---
