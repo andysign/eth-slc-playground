@@ -1,3 +1,27 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Ethereum Smart Legal Contracts Playground](#ethereum-smart-legal-contracts-playground)
+  - [Preparation](#preparation)
+    - [Dependencies](#dependencies)
+    - [Development Tooling](#development-tooling)
+    - [Install Packages](#install-packages)
+    - [Compile the on-chain smart contracts](#compile-the-on-chain-smart-contracts)
+    - [Starting the local Cluster](#starting-the-local-cluster)
+  - [Running Tests](#running-tests)
+    - [Running Tests with a local Geth Node](#running-tests-with-a-local-geth-node)
+    - [Running Tests with the HardHat Node](#running-tests-with-the-hardhat-node)
+    - [Running Tests with the Dockerised Cluster](#running-tests-with-the-dockerised-cluster)
+  - [The Underlying AccordProject Component](#the-underlying-accordproject-component)
+    - [Directory Structure](#directory-structure)
+    - [Converting SLC files into PDFs](#converting-slc-files-into-pdfs)
+  - [Designing the Document Storage and Deal Data Storage Contracts as NFTs](#designing-the-document-storage-and-deal-data-storage-contracts-as-nfts)
+  - [Interacting With IPFS Manually](#interacting-with-ipfs-manually)
+  - [Interacting With the Two NFT Factories Manually](#interacting-with-the-two-nft-factories-manually)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Ethereum Smart Legal Contracts Playground
 
 This repository is meant to be a place where things like integration code related to **Smart Legal Contracts** ( **SLCs** ) can be placed. To start with, this will include a simple solo node based on **[Go Ethereum](https://geth.ethereum.org/downloads)** ( **`geth`** ), with a couple of **[HardHat](https://hardhat.org/)** deployment scripts and some **[AccordProject](https://accordproject.org/)** scripts as well.
