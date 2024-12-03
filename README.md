@@ -59,6 +59,59 @@ docker compose up -d --build
 
 ---
 
+## Running Tests
+
+### Running Tests with a local Geth Node
+
+First clean the data folder ( or skip this if you want to continue using an existing chain ):
+
+```sh
+./scripts/geth-cleanup.sh
+```
+
+Then start the dev node:
+
+```sh
+./scripts/geth-start.sh
+```
+
+**Note**: Alternatively you can run **`./scripts/geth-console.sh`** for live console output.
+
+To run the tests, use the following in a second terminal:
+```sh
+npm run test:dev
+```
+
+### Running Tests with the HardHat Node
+
+Alternatively, to run with the HH built-in node, use the following:
+
+```sh
+npm run hhnode
+```
+
+To run the tests, use the following in a separate terminal:
+
+```sh
+npm run compile && npm run test:hardhat
+```
+
+Alternatively, there is an all-in-one run command for doing all of the above:
+
+```sh
+npm run test
+```
+
+### Running Tests with the Dockerised Cluster
+
+After starting the cluster you can run the tests with:
+
+```sh
+npm run test:cluster
+```
+
+---
+
 ## The Underlying AccordProject Component
 
 All the details about how the AccordProject works are presented in:
@@ -112,14 +165,14 @@ How can AccordProject files be laid out in a manner that closely mimics the trad
 
 Looking at what the _AccordProject_ has to offer, the most evident solution ( as described in our _Atlassian Write-up_ under **DS > Projects > Wayl-ease** ) involves three steps:
 
-1. **_DRAFT_** the desired SLC into a human-readable **MarkDown** file ( w/ Accord's **Cicero** NPM ) 
-2. Generate an intermediate human-readable **HTML** file ( with Accord's **Markus** NPM this time ) 
+1. **_DRAFT_** the desired SLC into a human-readable **MarkDown** file ( w/ Accord's **Cicero** NPM )
+2. Generate an intermediate human-readable **HTML** file ( with Accord's **Markus** NPM this time )
 3. Generate the final human-readable **PDF** file ( with Accord's **Markus** again )
 
 Since there are some issues with converting _HTML_ to _PDF_ with _Markus_, namely the inability to parse certain HTML tags correctly ( **[CommentTags](https://www.w3schools.com/tags/tag_comment.asp)** ), a preferred solution involves the same 1st and 2nd step w/ a slightly different 3rd one, namely:
 
 1. **_DRAFT_** the **MarkDown** file with **Cicero**
-2. Generate the intermediate **HTML** file with **Cicero** 
+2. Generate the intermediate **HTML** file with **Cicero**
 3. Generate the final **PDF** with a **Third Party NPM** ( we will use **`html-to-pdfmake`** which is much smaller and reliable than **`html-export-pdf-cli`** ).
 
 To test the original three steps with only AccordProject tooling ( Cicero + Markus ) try the following:
@@ -392,67 +445,31 @@ Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember th
 # Data NFT tokenId 0
 ```
 
-**Note**: To view the contents of a particular **DocumentStore**, meaning to get the two files and view them, you can use: **`./scripts/get-docs-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto`**.
+To view all the information saved on the chain manually one can use the following steps:
 
-**NoteTwo**: To view specific **DealData**, meaning to get the deal data file stored withing that NFT and view it, you can use: **`./scripts/get-data-by-id.js $B 0 ./template-test/data-addressed.json`**
-
-**NoteThree**: To get the package.json which is required when trying to use the SLC NPMs use the following: **`./scripts/get-package-json.js ./template-test/package.json`**
-
-**NoteFour**: To get the final data.json, which is basically _data-addressed.json_ without the embedded key-value pair pointing at the relevant **DocumentStore**, use the following: **`./scripts/data-link-remover.js ./template-test/data-addressed.json ./template-test/data.json`**
-
-**FINAL NOTE**: Last, but not least, to put everything together use the usual **`./scripts/slc-viewer.js ./template-test`**.
-
----
-
-## Running Tests
-
-### Running Tests with a local Geth Node
-
-First clean the data folder ( or skip this if you want to continue using an existing chain ):
+<details>
 
 ```sh
-./scripts/geth-cleanup.sh
+./scripts/get-docs-by-id.js $A 0 ./template-test/text/grammar.tem.md ./template-test/model/model.cto
+# ( views the contents of a particular DocumentStore - the two files, grammar and CTO )
+./scripts/get-data-by-id.js $B 0 ./template-test/data-addressed.json
+# ( views DealData, meaning, deal data file stored withing the given NFT )
+./scripts/get-package-json.js ./template-test/package.json
+# ( gets the package.json that's required when trying to build the PDF )
+./scripts/data-link-remover.js ./template-test/data-addressed.json ./template-test/data.json
+# ( gets the final data.json, as in data-addressed w/o the key-value pair that points to its DocumentStore )
 ```
 
-Then start the dev node:
+</details>
+<br />
+
+To view all the information stored on the chain which is relevant for a particular deal data object in a simple way, use the _all-in-one_ built in script:
 
 ```sh
-./scripts/geth-start.sh
+./scripts/get-all-by-data-id.js $B 0 ./template-test/
+# Path ./template-test/
 ```
 
-**Note**: Alternatively you can run **`./scripts/geth-console.sh`** for live console output.
-
-To run the tests, use the following in a second terminal:
-```sh
-npm run test:dev
-```
-
-### Running Tests with the HardHat Node
-
-Alternatively, to run with the HH built-in node, use the following:
-
-```sh
-npm run hhnode
-```
-
-To run the tests, use the following in a separate terminal:
-
-```sh
-npm run compile && npm run test:hardhat
-```
-
-Alternatively, there is an all-in-one run for doing all of the above:
-
-```sh
-npm run test
-```
-
-### Running Tests with the Dockerised Cluster
-
-After starting the cluster you can run the tests with:
-
-```sh
-npm run test:cluster
-```
+**NOTE**: Last, but not least, to put everything together use the usual **`./scripts/slc-viewer.js ./template-test`**
 
 ---

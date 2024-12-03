@@ -3,8 +3,8 @@
 /**
  * Get token URI and based on that get grammar and cto.
  *
- * usage: ./get-documents-by-id.js <ADDRESS> <[ID]> <[OUT_GRAMMAR]> <[OUT_CTO]> <[PORT]> <[IPFS_PORT]>
- * usageJS: const { getDocuments } = require('./get-documents-by-id.js'); // ...
+ * usage: ./get-docs-by-id.js <ADDRESS> <[ID]> <[OUT_GRAMMAR]> <[OUT_CTO]> <[PORT]> <[IPFS_PORT]>
+ * usageJS: const { getDocuments } = require('./get-docs-by-id.js'); // ...
  */
 
 async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS_PORT) {
