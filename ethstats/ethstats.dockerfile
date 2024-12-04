@@ -14,7 +14,7 @@ RUN apk add dumb-init
 WORKDIR /ethstats-server
 COPY --chown=node:node --from=builder /ethstats-server .
 USER node
-EXPOSE 3001
+EXPOSE 3000
 
 ENV WS_SECRET=secret
 CMD ["dumb-init", "node", "./bin/www"]
