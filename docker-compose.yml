@@ -10,6 +10,6 @@ networks:
         - subnet: 172.30.0.0/24
         
 include: 
-    - ./cluster/nodes.yml
-    - ./ethstats/stats.yml
-    - ./ipfs/ipfs.yml
+    - ./docker/cluster/nodes.yml
+    - ./docker/ethstats/stats.yml
+    - ./docker/ipfs/ipfs.yml
