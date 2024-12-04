@@ -18,7 +18,11 @@
     - [Converting SLC files into PDFs](#converting-slc-files-into-pdfs)
   - [Designing the Document Storage and Deal Data Storage Contracts as NFTs](#designing-the-document-storage-and-deal-data-storage-contracts-as-nfts)
   - [Interacting With IPFS Manually](#interacting-with-ipfs-manually)
-  - [Interacting With the Two NFT Factories Manually](#interacting-with-the-two-nft-factories-manually)
+  - [Initialising and Interacting With the Two NFT Factories Manually](#initialising-and-interacting-with-the-two-nft-factories-manually)
+  - [Initialising the SLC NFT System Automatically](#initialising-the-slc-nft-system-automatically)
+  - [Link and Mint a Deal Data Object](#link-and-mint-a-deal-data-object)
+  - [Retrieve a Particular SLC Automatically](#retrieve-a-particular-slc-automatically)
+  - [Converting and Viewing a Particular SLC](#converting-and-viewing-a-particular-slc)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -422,13 +426,15 @@ Finally, pin the newly uploaded IPFS object:
 
 ---
 
-## Interacting With the Two NFT Factories Manually
+## Initialising and Interacting With the Two NFT Factories Manually
+
+**Note**: Before starting, make sure you have, in two separate terminals, either **`HardHat`** + **`IPFS`** open, **`Geth (dev)`** + **`IPFS`** or just the **`Docker Cluster`**.
 
 As mentioned before, there are two NFT Factory contracts, namely **`DocumentStorage`** aka _Docs_ and **`DealData`** aka _Data_.
 
-To manage NFTs trough this two-factory systems, one can go trough the following steps.
+To manage NFTs trough this two-factory systems manually, one can go trough the following steps:
 
-**Note**: Make sure you have, in two separate terminals, either **`HardHat`** + **`IPFS`** open, **`Geth (dev)`** + **`IPFS`** or just the **`Docker Cluster`**.
+<details>
 
 Start by deploying the first NFT Factory, as in, **`DocumentStorage`** ( copy the address because you'll need this later ):
 
@@ -455,19 +461,8 @@ Mint the first (and only) _non-transferrable_ NFT ( **`Docs`** ) and make sure y
 # Docs NFT tokenId 0
 ```
 
-Link the grammar and cto into the data json, also known as **`data-addressed.json`**.
-
-```sh
-./scripts/data-to-docs-linker.js ${A}/0
-# Outputted to template/data-addressed.json
-```
-
-Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember the tokenId for this new _deal data_ NFT which should be zero if done right after deployment.
-
-```sh
-./scripts/dealdata-mint.js $B
-# Data NFT tokenId 0
-```
+</details>
+<br />
 
 To view all the information saved on the chain manually one can use the following steps:
 
@@ -487,13 +482,80 @@ To view all the information saved on the chain manually one can use the followin
 </details>
 <br />
 
+---
+
+## Initialising the SLC NFT System Automatically
+
+To initialise the SLC system automatically you can run ( the script expects as the last two optional arguments the full/partial path for the Grammar file and the full/partial path for the CTO file ):
+
+```sh
+./scripts/slc-initialiser.js
+# Result arr 0x5FbDB2315678afecb367f032d93F642f64180aa3,0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512,0
+# CREATE ENV VARIABLE:
+# A=0x5FbDB2315678afecb367f032d93F642f64180aa3; B=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+# OR: ./scripts/slc-initialiser.js <PATH_GRAMMAR> <PATH_CTO>
+```
+
+This means deploy the _DocumentStore_ NFT factory, aka _Grammar+CTO_, deploy the _DealData_ NFT factory, aka _Data_ AND mint the first _Docs NFT_ which will result, of course, in ID **`0`** ).
+
+---
+
+## Link and Mint a Deal Data Object
+
+Link the data json to the grammar and cto Doc NFT, meaning create the full liked object also known as **`data-addressed.json`**.
+
+```sh
+./scripts/data-to-docs-linker.js ${A}/0 # <OPTIONAL_INPUT_PATH> <OPTIONAL_OUTPUT_PATH>
+# Outputted to template/data-addressed.json
+```
+
+Mint the first deal data NFT ( **`Data`** ) and, again, like before, remember the tokenId for this new _deal data_ NFT which should be zero if done right after deployment.
+
+```sh
+./scripts/dealdata-mint.js $B # <OPTIONAL_DATA_ADDRESSED_PATH>
+# Data NFT tokenId 0
+# COPY ID IN CLIPBOARD
+```
+
+---
+
+## Retrieve a Particular SLC Automatically
+
 To view all the information stored on the chain which is relevant for a particular deal data object in a simple way, use the _all-in-one_ built in script:
 
 ```sh
-./scripts/get-all-by-data-id.js $B 0 ./template-test/
+./scripts/get-slc-by-data-id.js $B 0 ./template-test/
 # Path ./template-test/
+# COPY THE PATH IN CLIPBOARD
 ```
 
-**NOTE**: Last, but not least, to put everything together use the usual **`./scripts/slc-viewer.js ./template-test`**
+The deal data NFT factory address is the only element that is required as the ID will default to zero and the path will default to a random temporary path.
+
+---
+
+## Converting and Viewing a Particular SLC
+
+As described above, to put everything together use the usual **`slc-viewer.js`** script, meaning, with it you can convert a particular previously retrieved SLC into PDF and view it.
+
+```sh
+./scripts/slc-viewer.js ./template-test/
+# Done. Saved in: template-test/text/sample.pdf
+# COPY THE PATH IN CLIPBOARD
+```
+
+View with: **`open template-test/text/sample.pdf`**
+
+<!--
+
+**All-In-One Full Test**
+
+```sh
+./scripts/slc-initialiser.js ; \
+./scripts/data-to-docs-linker.js ${A}/0 ; \
+./scripts/dealdata-mint.js $B ; \
+./scripts/get-slc-by-data-id.js $B 0 ./template-test/
+```
+
+-->
 
 ---
