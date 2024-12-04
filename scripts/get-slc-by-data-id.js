@@ -7,7 +7,7 @@
  * usageJS: const { getSlcByDataId } = require('./get-slc-by-data-id.js'); // ...
  */
 
-async function getByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
+async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
   const fs = require("fs");
 
   const { getData } = require("./get-data-by-id.js");
