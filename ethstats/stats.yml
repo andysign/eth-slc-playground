@@ -7,7 +7,7 @@ services:
       context: .
       dockerfile: ethstats.dockerfile
     ports:
-      - "3000:3000"
+      - "3001:3000"
     image: ethstats-server
     volumes: [ "ethstats-data:/ethstats-server" ]
     restart: unless-stopped
