@@ -73,7 +73,7 @@ This project repository contains a **Docker Compose** file that will create and 
 
 - 5 Geth nodes (v1.13.4)
 - 5 IPFS nodes (v0.31.0)
-- Ethstats (for network monitoring at `localhost:3001`)
+- Ethstats (for network monitoring at `localhost:4000`)
 
 The Geth nodes expose ports `8541-8545` and the IPFS nodes expose ports `5001-5005`.
 
