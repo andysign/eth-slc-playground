@@ -4,6 +4,8 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  app.enableCors();
+  app.setGlobalPrefix('/api/v0', { exclude: [ '/' ] } );
   const document = SwaggerModule.createDocument(
     app,
     new DocumentBuilder()
@@ -13,7 +15,7 @@ async function bootstrap() {
       .addTag('backend')
       .build(),
   );
-  SwaggerModule.setup('api/v0', app, document);
+  SwaggerModule.setup('api/v0', app, document, { jsonDocumentUrl: 'json' });
   await app.listen(process.env.PORT || 3000);
 }
 bootstrap();
