@@ -1,8 +1,8 @@
-import { Test } from '@nestjs/testing';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { Test } from "@nestjs/testing";
+import { AppController } from "./app.controller";
+import { AppService } from "./app.service";
 
-describe('AppController', () => {
+describe("AppController", () => {
   let appController;
 
   beforeEach(async () => {
@@ -14,9 +14,11 @@ describe('AppController', () => {
     appController = app.get(AppController);
   });
 
-  describe('root', () => {
+  describe("root", () => {
     it('should return "Hello World!"', () => {
-      expect(appController.getHello()).toBe('Hello World ! Go to /api/v0/ pls !');
+      expect(appController.getHello()).toBe(
+        "Hello World ! Go to /api/v0/ pls !",
+      );
     });
   });
 });
