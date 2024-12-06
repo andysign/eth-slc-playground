@@ -8,6 +8,12 @@ const descAddrDocs = (() =>
   "DocumentStore factory if deployed else " +
   "returns address zero.")();
 
+const sumAddrData = "Get the address of DealData";
+const descAddrData = (() =>
+  "Returns the address of the newly deployed " +
+  "DealData factory if deployed else returns " +
+  "address zero.")();
+
 @Controller("admin")
 @Dependencies(AdminService)
 export class AdminController {
@@ -21,5 +27,11 @@ export class AdminController {
   @ApiOperation({ summary: sumAddrDocs, description: descAddrDocs })
   getAddressDocs() {
     return { address: this.adminService.getAddressDocs() };
+  }
+
+  @Get("/address/data")
+  @ApiOperation({ summary: sumAddrData, description: descAddrData })
+  getAddressData() {
+    return { address: this.adminService.getAddressData() };
   }
 }

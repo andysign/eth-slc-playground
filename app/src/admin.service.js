@@ -8,6 +8,7 @@ export class AdminService {
   cfg;
 
   addressDocumentStore;
+  addressDealData;
 
   constructor() {
     this.cfg = new ConfigService();
@@ -16,9 +17,17 @@ export class AdminService {
       "ADDRESS_DOCUMENT_STORE",
       ZERO_ADDRESS,
     );
+    this.addressDealData = this.cfg.get(
+      "ADDRESS_DEAL_DATA",
+      ZERO_ADDRESS
+    );
   }
 
   getAddressDocs() {
     return this.addressDocumentStore;
+  }
+
+  getAddressData() {
+    return this.addressDealData;
   }
 }
