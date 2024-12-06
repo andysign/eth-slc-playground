@@ -16,7 +16,7 @@ async function bootstrap() {
       .build(),
   );
   const documentFactory = () => SwaggerModule.createDocument(app, document);
-  const SwaggerCustomOpt = { jsonDocumentUrl: "json", yamlDocumentUrl: "yaml" }
+  const SwaggerCustomOpt = { jsonDocumentUrl: "json", yamlDocumentUrl: "yaml" };
   SwaggerModule.setup("/api/v0", app, documentFactory, SwaggerCustomOpt);
   await app.listen(process.env.PORT || 3000);
 }
