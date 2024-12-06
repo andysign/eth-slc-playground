@@ -12,10 +12,12 @@ async function bootstrap() {
       .setTitle("API")
       .setDescription("The Backend API")
       .setVersion("1.0")
-      .addTag("backend")
+      .addTag("App")
       .build(),
   );
-  SwaggerModule.setup("api/v0", app, document, { jsonDocumentUrl: "json" });
+  const documentFactory = () => SwaggerModule.createDocument(app, document);
+  const SwaggerCustomOpt = { jsonDocumentUrl: "json", yamlDocumentUrl: "yaml" };
+  SwaggerModule.setup("/api/v0", app, documentFactory, SwaggerCustomOpt);
   await app.listen(process.env.PORT || 3000);
 }
 bootstrap();
