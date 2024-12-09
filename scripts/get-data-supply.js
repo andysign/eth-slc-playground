@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Get total supply of data tokens.
+ * Get total number of data items in the data factory.
  *
  * usage: ./get-data-supply.js <ADDRESS> <[PORT]>
  * usageJS: const { getDataTotalSupply } = require('./get-data-supply.js'); // ...

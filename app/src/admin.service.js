@@ -76,10 +76,10 @@ export class AdminService {
   }
 
   async getDocsTokenIds() {
-    const addressDealData = getAddressDocs();
+    const address = getAddressDocs();
     let supply;
     try {
-      supply = await getDocsTotalSupply(addressDealData, PORT);
+      supply = await getDocsTotalSupply(address, PORT);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
