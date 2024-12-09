@@ -1,11 +1,16 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { InternalServerErrorException } from "@nestjs/common";
+import { NotFoundException } from "@nestjs/common";
+import * as crypto from "crypto";
 
 import { getDataTotalSupply } from "./utils/get-data-supply";
 
-import { linkData } from "./utils/data-to-docs-linker.js";
-import { mintDealData } from "./utils/dealdata-mint.js";
+import { linkData } from "./utils/data-to-docs-linker";
+import { mintDealData } from "./utils/dealdata-mint";
+
+import { getSlcByDataId } from "./utils/get-slc-by-data-id";
+import { viewerHtml } from "./utils/slc-viewer-html";
 
 const ZERO = `0x${"0".repeat(40)}`;
 const PORT = 8545;
@@ -30,7 +35,7 @@ export class CompanyAndClientService {
     const pathData = file?.path;
     const { docAddress, docTokenId, dataAddress } = par;
     const addressDocAndId = `${docAddress}/${docTokenId}`;
-    const pathDataOut = `uploads/tmp-${String(1 * new Date()).slice(-6)}`;
+    const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
     try {
       await linkData(addressDocAndId, pathData, pathDataOut);
     } catch (error) {
@@ -57,5 +62,32 @@ export class CompanyAndClientService {
       .fill()
       .map((_, i) => i);
     return arr;
+  }
+
+  async getDataHtmlById(id) {
+    const addressData = this.addressDealData;
+    let arrIds;
+    try {
+      arrIds = await this.getDataTokenIds();
+    } catch (error) {
+      throw new InternalServerErrorException(error);
+    }
+    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
+    const htmlFileName = "sample.html";
+    if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
+    try {
+      await getSlcByDataId(addressData, id, pathSlcOut, PORT, IPFS_PORT);
+    } catch (error) {
+      console.log(error);
+      throw new InternalServerErrorException(error);
+    }
+    let pathHtmlOut = "pathHtmlOut";
+    try {
+      pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
+    } catch (error) {
+      console.log(error);
+      throw new InternalServerErrorException(error);
+    }
+    return pathHtmlOut;
   }
 }

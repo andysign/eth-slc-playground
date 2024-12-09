@@ -76,7 +76,7 @@ export class AdminService {
   }
 
   async getDocsTokenIds() {
-    const address = getAddressDocs();
+    const address = this.getAddressDocs();
     let supply;
     try {
       supply = await getDocsTotalSupply(address, PORT);

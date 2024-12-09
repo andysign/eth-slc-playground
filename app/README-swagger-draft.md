@@ -64,9 +64,9 @@ paths:
     post:
       summary: Initialise the two factories and mint 1st doc
       description: |-
-        Deploys the NFT factories and stores their addresses, if those 
+        Deploys the factories and stores their addresses, if those 
         addresses are not already stored, then mints the Grammar-and-CTO 
-        NFT and stores the ID if that's not already stored.
+        and stores the ID if that's not already stored.
       operationId: deployFactoriesAndMintDoc
       requestBody:
         required: true
@@ -120,7 +120,7 @@ paths:
                   error:
                     example: Initialisation failed
         '409':
-          description: NFT factory(ies) initialised or NFT minted already
+          description: factory(ies) initialised or doc minted already
           content:
             application/json:
               schema:
@@ -189,15 +189,15 @@ paths:
 
   /api/v0/admin/docs:
     get:
-      summary: Retrieves an array of all docs token IDs
+      summary: Retrieves an array of all doc item IDs
       description: |-
-        Returns an array of token IDs if documents have been minted, 
+        Returns an array of items IDs if documents have been minted, 
           an empty array if nothing has been minted, or an error if 
           unable to connect to the node.
       operationId: getDocsTokenIds
       responses:
         '200':
-          description: Array of docs NFT token IDs.
+          description: Array of docs IDs.
           content:
             application/json:
               schema:
@@ -269,15 +269,15 @@ paths:
                   error:
                     example: Invalid file or parameters
     get:
-      summary: Retrieves an array of all data token IDs
+      summary: Retrieves an array of all ata item IDs
       description: |-
-        Returns an array of token IDs if data have been minted, 
+        Returns an array of items IDs if data have been minted, 
           an empty array if nothing has been minted, or an error if 
           unable to connect to the node.
       operationId: getCompanyDataTokenIds
       responses:
         '200':
-          description: Array of data NFT token IDs.
+          description: Array of data IDs.
           content:
             application/json:
               schema:
@@ -296,9 +296,9 @@ paths:
 
   /api/v0/company/data/html/{id}:
     get:
-      summary: Retrieves an HTML file for a given data token ID
+      summary: Retrieves an HTML file for a given data ID
       description: |-
-        Returns the generated HTML file based on the provided data token ID.
+        Returns the generated HTML file based on the provided data ID.
       operationId: getCompanyDataHtmlById
       parameters:
         - name: id
@@ -315,13 +315,13 @@ paths:
               schema:
                 type: string
         '404':
-          description: Data token ID not found
+          description: Data ID not found
           content:
             application/json:
               schema:
                 properties:
                   error:
-                    example: Data token ID not found
+                    example: Data ID not found
         '500':
           description: Internal error.
           content:
@@ -341,7 +341,7 @@ paths:
         Posts the user data JSON object as a file and 
           returns and also pass the docs address and 
           doc id as payload. Returns the newly minted
-          tokenID if OK else return error.
+          ID if OK else return error.
       operationId: postClientData
       requestBody:
         required: true
@@ -388,15 +388,15 @@ paths:
                   error:
                     example: Invalid file or parameters
     get:
-      summary: Retrieves an array of all data token IDs
+      summary: Retrieves an array of all ata item IDs
       description: |-
-        Returns an array of token IDs if data have been minted, 
+        Returns an array of IDs if data have been minted, 
           an empty array if nothing has been minted, or an error if 
           unable to connect to the node.
       operationId: getClientDataTokenIds
       responses:
         '200':
-          description: Array of data NFT token IDs.
+          description: Array of data IDs.
           content:
             application/json:
               schema:
@@ -415,9 +415,9 @@ paths:
 
   /api/v0/client/data/html/{id}:
     get:
-      summary: Retrieves an HTML file for a given data token ID
+      summary: Retrieves an HTML file for a given data ID
       description: |-
-        Returns the generated HTML file based on the provided data token ID.
+        Returns the generated HTML file based on the provided data ID.
       operationId: getClientDataHtmlById
       parameters:
         - name: id
@@ -434,13 +434,13 @@ paths:
               schema:
                 type: string
         '404':
-          description: Data token ID not found
+          description: Data ID not found
           content:
             application/json:
               schema:
                 properties:
                   error:
-                    example: Data token ID not found
+                    example: Data ID not found
         '500':
           description: Internal error.
           content:

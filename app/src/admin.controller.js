@@ -27,12 +27,12 @@ const descReset = (() =>
 
 const sumDeployAndMint = "Initialise the two factories and mint 1st doc";
 const descDeployAndMint = (() =>
-  "Deploys the NFT factories and stores their " +
+  "Deploys the factories and stores their " +
   "addresses, if those addresses are not already " +
-  "stored, then mints the Grammar-and-CTO NFT and " +
+  "stored, then mints the Grammar-and-CTO item and " +
   "stores the ID if that's not already stored. " +
   "returns object with the 1st address, the 2nd " +
-  "and the new tokenId.")();
+  "and the new ID.")();
 const grammarName = "grammar.tem.md";
 const ctoName = "model.cto";
 const des = `Files required in exact order: ${grammarName}, ${ctoName}`;
@@ -56,9 +56,9 @@ const initBodyObj = {
   schema: { type: "object", properties: { files: f, params: par } },
 };
 
-const sumGetDocsArr = "Retrieves an array of all docs token IDs";
+const sumGetDocsArr = "Retrieves an array of all doc item IDs";
 const descGetDocsArr = (() =>
-  "Returns an array of token IDs if documents have " +
+  "Returns an array of items IDs if documents have " +
   "been minted, an empty array if nothing has been " +
   "minted, or an error if unable to connect to the " +
   "node.")();
@@ -125,7 +125,7 @@ export class AdminController {
     return r;
   }
 
-  @Get("/api/v0/admin/docs")
+  @Get("/docs")
   @ApiOperation({ summary: sumGetDocsArr, description: descGetDocsArr })
   @ApiResponse(getDocsArrOkResponse)
   async getDocsTokenIds() {

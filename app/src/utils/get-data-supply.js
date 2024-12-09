@@ -26,7 +26,7 @@ async function getDataTotalSupply(ADDRESS, PORT) {
   const DealData = new ethers.ContractFactory(abi, bytecode, signer);
   let dealDataContract;
   try {
-    dealDataContract = DealData.attach(ADDRESS);
+    dealDataContract = await DealData.attach(ADDRESS);
   } catch (error) {
     console.log("Error:", error);
     process.exit(1);

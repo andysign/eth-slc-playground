@@ -1,5 +1,5 @@
 import { Controller, Dependencies } from "@nestjs/common";
-import { Get, Post, Param, Body } from "@nestjs/common";
+import { Get, Post, Param, Body, Res } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiParam, ApiResponse } from "@nestjs/swagger";
 import { ApiConsumes, ApiBody } from "@nestjs/swagger";
 import { BadRequestException } from "@nestjs/common";
@@ -12,7 +12,7 @@ const sumPostData = "Post company data, link it and mint it";
 const descPostData = (() =>
   "Posts the user data JSON object as a file and " +
   "returns and also pass the docs address and doc id " +
-  "as payload? Returns the newly minted tokenID if OK " +
+  "as payload? Returns the newly minted ID if OK " +
   "else return error.")();
 const exa = {
   docAddress: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
@@ -38,9 +38,9 @@ const postDataOkResponse = {
   },
 };
 
-const sumGetDataArr = "Retrieves an array of all data token IDs";
+const sumGetDataArr = "Retrieves an array of all data item IDs";
 const descGetDataArr = (() =>
-  "Returns an array of token IDs if data have been " +
+  "Returns an array of items IDs if data have been " +
   "minted, an empty array if nothing has been minted, " +
   "or an error if unable to connect to the node.")();
 const getDataArrOkDes = "Array retrieved successfully.";
@@ -56,6 +56,24 @@ const getDataArrOkResponse = {
       },
     },
   },
+};
+
+const sumGetHtmlById = "Retrieves an HTML file for a given data ID";
+const descGetHtmlById = (() =>
+  "Returns the generated HTML file based on the " +
+  "provided data ID. ")();
+const getHtmlByIdOkDes = "File Download";
+const getHtmlByIdOkContent = {
+  "application/octet-stream": { schema: { example: "" } },
+};
+const getHtmlByIdOkResponse = {
+  status: 200,
+  description: getHtmlByIdOkDes,
+  content: getHtmlByIdOkContent,
+};
+const getHtmlByIdStreamObj = {
+  "Content-Type": "text/html",
+  "Content-Disposition": 'attachment; filename="sample.html"',
 };
 
 @Controller("")
@@ -101,8 +119,12 @@ export class CompanyAndClientController {
 
   @Get(["/company/data/:id", "/client/data/:id"])
   @ApiParam({ name: "id", required: true, schema: { type: "integer" } })
-  @ApiOperation({ summary: "TBD", description: "TBD" })
-  testParam(@Param("id") id) {
-    return id;
+  @ApiOperation({ summary: sumGetHtmlById, description: descGetHtmlById })
+  @ApiResponse(getHtmlByIdOkResponse)
+  async getDataHtmlById(@Param("id") id, @Res() res) {
+    if (id == undefined) throw new BadRequestException("NoIdProvided");
+    const p = await this.companyAndClientService.getDataHtmlById(id);
+    const f = require("fs").createReadStream(p);
+    f.pipe(res.set(getHtmlByIdStreamObj));
   }
 }
