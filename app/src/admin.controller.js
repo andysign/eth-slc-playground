@@ -56,6 +56,27 @@ const initBodyObj = {
   schema: { type: "object", properties: { files: f, params: par } },
 };
 
+const sumGetDocsArr = "Retrieves an array of all docs token IDs";
+const descGetDocsArr = (() =>
+  "Returns an array of token IDs if documents have " +
+  "been minted, an empty array if nothing has been " +
+  "minted, or an error if unable to connect to the " +
+  "node.")();
+const getDocsArrOkDes = "Array retrieved successfully.";
+const getDocsArrOkResponse = {
+  status: 200,
+  description: getDocsArrOkDes,
+  content: {
+    "application/json": {
+      schema: {
+        type: "array",
+        items: { type: "integer" },
+        example: [0],
+      },
+    },
+  },
+};
+
 @Controller("admin")
 @Dependencies(AdminService)
 export class AdminController {
@@ -89,9 +110,9 @@ export class AdminController {
   }
 
   @Post("/init")
+  @ApiOperation({ summary: sumDeployAndMint, description: descDeployAndMint })
   @ApiConsumes("multipart/form-data")
   @ApiResponse(initOkResponse)
-  @ApiOperation({ summary: sumDeployAndMint, description: descDeployAndMint })
   @ApiBody(initBodyObj)
   @UseInterceptors(FilesInterceptor("files", 2))
   async deployFactoriesAndMintDoc(@UploadedFiles() files) {
@@ -102,5 +123,13 @@ export class AdminController {
     let r = null;
     r = await this.adminService.deployFactoriesAndMintDoc(pathGrammar, pathCto);
     return r;
+  }
+
+  @Get("/api/v0/admin/docs")
+  @ApiOperation({ summary: sumGetDocsArr, description: descGetDocsArr })
+  @ApiResponse(getDocsArrOkResponse)
+  async getDocsTokenIds() {
+    const arr = await this.adminService.getDocsTokenIds();
+    return arr;
   }
 }

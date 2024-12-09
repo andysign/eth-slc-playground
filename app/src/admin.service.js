@@ -1,8 +1,10 @@
 import { Injectable } from "@nestjs/common";
 import { BadRequestException, ConflictException } from "@nestjs/common";
+import { InternalServerErrorException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import * as fs from "fs";
 import { dataAndDocsInitialiser } from "./utils/slc-initialiser";
+import { getDocsTotalSupply } from "./utils/get-docs-supply";
 
 const ZERO = `0x${"0".repeat(40)}`;
 const PORT = 8545;
@@ -65,11 +67,25 @@ export class AdminService {
       fs.writeFileSync(".env.deployed-docs", strToSave01);
       fs.writeFileSync(".env.deployed-data", strToSave02);
     } catch (error) {
-      return BadRequestException(error);
+      throw new BadRequestException(error);
     }
 
     this.addressDocumentStore = addressDocumentStore;
     this.addressDealData = addressDealData;
     return { addressDocumentStore, addressDealData, docsTokenId };
+  }
+
+  async getDocsTokenIds() {
+    const addressDealData = getAddressDocs();
+    let supply;
+    try {
+      supply = await getDocsTotalSupply(addressDealData, PORT);
+    } catch (error) {
+      throw new InternalServerErrorException("InternalError");
+    }
+    const arr = Array(1 * supply.toString())
+      .fill()
+      .map((_, i) => i);
+    return arr;
   }
 }
