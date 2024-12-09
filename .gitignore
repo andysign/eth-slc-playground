@@ -25,3 +25,12 @@ template/data-addressed.json
 template/text/grammar.tem.md
 
 template-test/*
+
+# Keep the uploads dot git ignore
+!app/uploads/.gitkeep
+
+# Uploads
+app/uploads/*
+
+# HardHat for NestJs
+app/cache/*

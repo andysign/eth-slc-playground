@@ -3,8 +3,8 @@
 /**
  * Initialise the DocStore factory (grammar and cto), then the DealData factory and creates the 1st docs NFT
  *
- * usage: ./data-n-docs-initialiser.js <PATH_GRAMMAR> <PATH_CTO> <[PORT]> <[IPFS_PORT]>
- * usageJS: const { dataAndDocsInitialiser } = require('./data-n-docs-initialiser.js'); // ...
+ * usage: ./slc-initialiser.js <PATH_GRAMMAR> <PATH_CTO> <[PORT]> <[IPFS_PORT]>
+ * usageJS: const { dataAndDocsInitialiser } = require('./slc-initialiser.js'); // ...
  */
 
 async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {

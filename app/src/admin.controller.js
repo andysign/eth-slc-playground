@@ -1,7 +1,13 @@
 import { Controller, Dependencies, Get, Post, Body } from "@nestjs/common";
-import { AdminService } from "./admin.service";
+import { BadRequestException } from "@nestjs/common";
 import { InternalServerErrorException } from "@nestjs/common";
 import { ApiOperation, ApiBody, ApiResponse } from "@nestjs/swagger";
+import { ApiConsumes } from "@nestjs/swagger";
+
+import { UploadedFiles, UseInterceptors } from "@nestjs/common";
+import { FilesInterceptor } from "@nestjs/platform-express";
+
+import { AdminService } from "./admin.service";
 
 const sumAddrDocs = "Get the address of DocumentStore";
 const descAddrDocs = (() =>
@@ -18,6 +24,37 @@ const descAddrData = (() =>
 const sumReset = "Resets stored addresses";
 const descReset = (() =>
   "Resets internally stored addressDocumentStore and addressDealData.")();
+
+const sumDeployAndMint = "Initialise the two factories and mint 1st doc";
+const descDeployAndMint = (() =>
+  "Deploys the NFT factories and stores their " +
+  "addresses, if those addresses are not already " +
+  "stored, then mints the Grammar-and-CTO NFT and " +
+  "stores the ID if that's not already stored. " +
+  "returns object with the 1st address, the 2nd " +
+  "and the new tokenId.")();
+const grammarName = "grammar.tem.md";
+const ctoName = "model.cto";
+const des = `Files required in exact order: ${grammarName}, ${ctoName}`;
+const par = { type: "object", description: "AdditionalParams", example: {} };
+const itm = { type: "string", format: "binary" };
+const tpe = "array";
+const f = { description: des, type: tpe, items: itm, minItems: 2, maxItems: 2 };
+const initOkResponse = {
+  status: 201,
+  description: "Init successful",
+  content: {
+    "application/json": {
+      schema: {
+        type: "object",
+        example: { addressDocumentStore: "", addressDealData: "", tokenId: 0 },
+      },
+    },
+  },
+};
+const initBodyObj = {
+  schema: { type: "object", properties: { files: f, params: par } },
+};
 
 @Controller("admin")
 @Dependencies(AdminService)
@@ -47,7 +84,23 @@ export class AdminController {
   @ApiResponse({ status: 500, description: "Unable to delete data" })
   async resetAdminDocsAndData(@Body() body) {
     const res = this.adminService.resetAdminDocsAndData(body);
-    if (!res) throw new InternalServerErrorException("CannotReset");
+    if (!res) throw new InternalServerErrorException("CannotResetEnvFile(s)");
     return { message: "Successfully reset data" };
+  }
+
+  @Post("/init")
+  @ApiConsumes("multipart/form-data")
+  @ApiResponse(initOkResponse)
+  @ApiOperation({ summary: sumDeployAndMint, description: descDeployAndMint })
+  @ApiBody(initBodyObj)
+  @UseInterceptors(FilesInterceptor("files", 2))
+  async deployFactoriesAndMintDoc(@UploadedFiles() files) {
+    const getPath = (arr, n) => arr?.find((i) => i.originalname === n)?.path;
+    const pathGrammar = getPath(files, grammarName);
+    const pathCto = getPath(files, ctoName);
+    if (!pathGrammar || !pathCto) throw new BadRequestException("BadUpload(s)");
+    let r = null;
+    r = await this.adminService.deployFactoriesAndMintDoc(pathGrammar, pathCto);
+    return r;
   }
 }

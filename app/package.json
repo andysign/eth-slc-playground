@@ -6,9 +6,10 @@
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
+    "compile": "$(npm root)/.bin/hardhat compile",
     "format": "prettier --write \"**/*.js\"",
-    "start": "babel-node index.js",
-    "start:dev": "nodemon",
+    "start": "npm run compile && babel-node index.js",
+    "start:dev": "npm run compile && nodemon",
     "test": "jest",
     "test:cov": "jest --coverage",
     "test:e2e": "jest --config ./test/jest-e2e.json"
@@ -20,6 +21,7 @@
     "@nestjs/platform-express": "^10.0.0",
     "@nestjs/swagger": "^8.0.3",
     "babel-plugin-transform-typescript-metadata": "^0.3.2",
+    "multer": "^1.4.5-lts.1",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.2.0"
   },
@@ -32,6 +34,10 @@
     "@babel/register": "7.25.9",
     "@babel/runtime": "7.26.0",
     "@nestjs/testing": "^10.0.0",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
+    "@openzeppelin/contracts": "^4.9.5",
+    "ethers": "^6.13.4",
+    "hardhat": "2.18.3",
     "jest": "29.7.0",
     "nodemon": "3.1.7",
     "prettier": "3.3.3",
