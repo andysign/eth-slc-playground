@@ -86,7 +86,7 @@ export class CompanyAndClientController {
     this.companyAndClientService = companyAndClientService;
   }
 
-  @Post(["/company/data", "/client/data"])
+  @Post(["/company/data"])
   @ApiOperation({ summary: sumPostData, description: descPostData })
   @ApiConsumes("multipart/form-data")
   @ApiBody(postDataBodyObj)

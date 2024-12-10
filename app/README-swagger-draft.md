@@ -218,7 +218,7 @@ paths:
 
   /api/v0/company/data:
     post:
-      summary: Post company data, link it and mint it
+      summary: Post data item, link it and mint it
       description: |-
         Posts the user data JSON object as a file and 
           returns and also pass the docs address and 
@@ -269,7 +269,7 @@ paths:
                   error:
                     example: Invalid file or parameters
     get:
-      summary: Retrieves an array of all ata item IDs
+      summary: Retrieves an array of all data item IDs
       description: |-
         Returns an array of items IDs if data have been minted, 
           an empty array if nothing has been minted, or an error if 
@@ -335,60 +335,8 @@ paths:
 #################################
 
   /api/v0/client/data:
-    post:
-      summary: Post company data, link it and mint it
-      description: |-
-        Posts the user data JSON object as a file and 
-          returns and also pass the docs address and 
-          doc id as payload. Returns the newly minted
-          ID if OK else return error.
-      operationId: postClientData
-      requestBody:
-        required: true
-        content:
-          multipart/form-data:
-            schema:
-              type: object
-              properties:
-                data:
-                  type: string
-                  format: binary
-                  description: The data addressed file
-                params:
-                  type: object
-                  description: Additional parameters
-                  example:
-                    {"docAddressAndId":"", "dataAddress":"", "port": 8545, "ipfsPort": 5001}
-              required:
-                - data
-      responses:
-        '200':
-          description: Data posted successfully
-          content:
-            application/json:
-              schema:
-                properties:
-                  dataTokenID:
-                    type: integer
-                    example: 0
-        '400':
-          description: Error occurred during posting data
-          content:
-            application/json:
-              schema:
-                properties:
-                  error:
-                    example: Data posting failed
-        '422':
-          description: Invalid request payload
-          content:
-            application/json:
-              schema:
-                properties:
-                  error:
-                    example: Invalid file or parameters
     get:
-      summary: Retrieves an array of all ata item IDs
+      summary: Retrieves an array of all data item IDs
       description: |-
         Returns an array of IDs if data have been minted, 
           an empty array if nothing has been minted, or an error if 
@@ -396,7 +344,7 @@ paths:
       operationId: getClientDataTokenIds
       responses:
         '200':
-          description: Array of data IDs.
+          description: Array of data item IDs.
           content:
             application/json:
               schema:
