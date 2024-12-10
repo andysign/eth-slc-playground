@@ -8,7 +8,7 @@ import { FileInterceptor } from "@nestjs/platform-express";
 
 import { CompanyAndClientService } from "./company-and-client.service";
 
-const sumPostData = "Post company data, link it and mint it";
+const sumPostData = "Post data item, link it and mint it";
 const descPostData = (() =>
   "Posts the user data JSON object as a file and " +
   "returns and also pass the docs address and doc id " +
