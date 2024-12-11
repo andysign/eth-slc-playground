@@ -8,8 +8,11 @@ import { MulterModule } from "@nestjs/platform-express";
 import { AdminController } from "./admin.controller";
 import { AdminService } from "./admin.service";
 
-import { CompanyAndClientController } from "./company-and-client.controller";
-import { CompanyAndClientService } from "./company-and-client.service";
+import { CompanyController } from "./company.controller";
+import { CompanyService } from "./company.service";
+
+import { ClientController } from "./client.controller";
+import { ClientService } from "./client.service";
 
 @Module({
   imports: [
@@ -22,8 +25,9 @@ import { CompanyAndClientService } from "./company-and-client.service";
   controllers: [
     AppController,
     AdminController,
-    CompanyAndClientController,
+    CompanyController,
+    ClientController,
   ],
-  providers: [AppService, AdminService, CompanyAndClientService],
+  providers: [AppService, AdminService, CompanyService, ClientService],
 })
 export class AppModule {}

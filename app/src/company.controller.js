@@ -6,7 +6,7 @@ import { BadRequestException } from "@nestjs/common";
 import { UseInterceptors, UploadedFile } from "@nestjs/common";
 import { FileInterceptor } from "@nestjs/platform-express";
 
-import { CompanyAndClientService } from "./company-and-client.service";
+import { CompanyService } from "./company.service";
 
 const sumPostData = "Post data item, link it and mint it";
 const descPostData = (() =>
@@ -77,13 +77,13 @@ const getHtmlByIdStreamObj = {
 };
 
 @Controller("")
-@ApiTags("CompanyAndClient")
-@Dependencies(CompanyAndClientService)
-export class CompanyAndClientController {
-  companyAndClientService;
+@ApiTags("Company")
+@Dependencies(CompanyService)
+export class CompanyController {
+  companyService;
 
-  constructor(companyAndClientService) {
-    this.companyAndClientService = companyAndClientService;
+  constructor(companyService) {
+    this.companyService = companyService;
   }
 
   @Post(["/company/data"])
@@ -102,7 +102,7 @@ export class CompanyAndClientController {
     }
     let r;
     try {
-      r = await this.companyAndClientService.postDealData(file, body);
+      r = await this.companyService.postDealData(file, body);
     } catch (error) {
       throw new InternalServerErrorException(error);
     }
@@ -113,17 +113,17 @@ export class CompanyAndClientController {
   @ApiOperation({ summary: sumGetDataArr, description: descGetDataArr })
   @ApiResponse(getDataArrOkResponse)
   async getDataTokenIds() {
-    const arr = await this.companyAndClientService.getDataTokenIds();
+    const arr = await this.companyService.getDataTokenIds();
     return arr;
   }
 
-  @Get(["/company/data/:id", "/client/data/:id"])
+  @Get(["/company/data/:id"])
   @ApiParam({ name: "id", required: true, schema: { type: "integer" } })
   @ApiOperation({ summary: sumGetHtmlById, description: descGetHtmlById })
   @ApiResponse(getHtmlByIdOkResponse)
   async getDataHtmlById(@Param("id") id, @Res() res) {
     if (id == undefined) throw new BadRequestException("NoIdProvided");
-    const p = await this.companyAndClientService.getDataHtmlById(id);
+    const p = await this.companyService.getDataHtmlById(id);
     const f = require("fs").createReadStream(p);
     f.pipe(res.set(getHtmlByIdStreamObj));
   }
