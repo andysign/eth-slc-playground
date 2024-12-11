@@ -6,9 +6,6 @@ import * as crypto from "crypto";
 
 import { getDataTotalSupply } from "./utils/get-data-supply";
 
-import { linkData } from "./utils/data-to-docs-linker";
-import { mintDealData } from "./utils/dealdata-mint";
-
 import { getSlcByDataId } from "./utils/get-slc-by-data-id";
 import { viewerHtml } from "./utils/slc-viewer-html";
 
@@ -17,7 +14,7 @@ const PORT = 8545;
 const IPFS_PORT = 5001;
 
 @Injectable()
-export class CompanyAndClientService {
+export class ClientService {
   cfg;
 
   addressDocumentStore;
@@ -28,26 +25,6 @@ export class CompanyAndClientService {
 
     this.addressDocumentStore = this.cfg.get("ADDRESS_DOCUMENT_STORE", ZERO);
     this.addressDealData = this.cfg.get("ADDRESS_DEAL_DATA", ZERO);
-  }
-
-  async postDealData(file, body) {
-    const par = JSON.parse(body?.params);
-    const pathData = file?.path;
-    const { docAddress, docTokenId, dataAddress } = par;
-    const addressDocAndId = `${docAddress}/${docTokenId}`;
-    const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
-    try {
-      await linkData(addressDocAndId, pathData, pathDataOut);
-    } catch (error) {
-      throw new InternalServerErrorException(error);
-    }
-    let r;
-    try {
-      r = await mintDealData(dataAddress, pathDataOut, PORT, IPFS_PORT);
-    } catch (error) {
-      throw new InternalServerErrorException(error);
-    }
-    return r;
   }
 
   async getDataTokenIds() {
