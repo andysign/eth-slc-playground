@@ -109,7 +109,7 @@ export class CompanyAndClientController {
     return r;
   }
 
-  @Get(["/company/data", "/client/data"])
+  @Get(["/company/data"])
   @ApiOperation({ summary: sumGetDataArr, description: descGetDataArr })
   @ApiResponse(getDataArrOkResponse)
   async getDataTokenIds() {
