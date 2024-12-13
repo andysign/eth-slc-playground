@@ -25,12 +25,12 @@ const sumReset = "Resets stored addresses";
 const descReset = (() =>
   "Resets internally stored addressDocumentStore and addressDealData.")();
 
-const sumDeployAndMint = "Initialise the two factories and mint 1st doc";
+const sumDeployAndMint = "Initialise the two factories and store 1st contract template";
 const descDeployAndMint = (() =>
   "Deploys the factories and stores their " +
   "addresses, if those addresses are not already " +
-  "stored, then mints the Grammar-and-CTO item and " +
-  "stores the ID if that's not already stored. " +
+  "stored, then uploads the Grammar-and-CTO item and " +
+  "saves the ID if that's not already stored. " +
   "returns object with the 1st address, the 2nd " +
   "and the new ID.")();
 const grammarName = "grammar.tem.md";
