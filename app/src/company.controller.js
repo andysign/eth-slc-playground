@@ -96,10 +96,10 @@ const getDataArrOkResponse = {
   },
 };
 
-const sumGetHtmlById = "Retrieves an HTML file for a given data ID";
+const sumGetHtmlById = "Retrieves an HTML version of an SLC from a given data ID";
 const descGetHtmlById = (() =>
-  "Returns the generated HTML file based on the " +
-  "provided data ID. ")();
+  "Returns the generated HTML file for the SLC " +
+  "based on the provided data ID. ")();
 const getHtmlByIdOkDes = "File Download";
 const getHtmlByIdOkContent = {
   "application/octet-stream": { schema: { example: "" } },
