@@ -30,7 +30,7 @@ const postDataBodyObj = {
 };
 const postDataOkResponse = {
   status: 201,
-  description: "Minted",
+  description: "Stored",
   content: {
     "application/json": {
       schema: { type: "integer", example: 0 },
@@ -56,6 +56,24 @@ const getDocsArrOkResponse = {
       },
     },
   },
+};
+
+const sumDocsGetHtmlById = "Retrieves an HTML version of a given contract template";
+const descDocsGetHtmlById = (() =>
+  "Returns the generated HTML file based on the " +
+  "provided template ID. ")();
+const getDocsHtmlByIdOkDes = "File Download";
+const getDocsHtmlByIdOkContent = {
+  "application/octet-stream": { schema: { example: "" } },
+};
+const getDocsHtmlByIdOkResponse = {
+  status: 200,
+  description: getHtmlByIdOkDes,
+  content: getHtmlByIdOkContent,
+};
+const getDocsHtmlByIdStreamObj = {
+  "Content-Type": "text/html",
+  "Content-Disposition": 'attachment; filename="sample.html"',
 };
 
 const sumGetDataArr = "Retrieves an array of all data item IDs";
@@ -135,6 +153,17 @@ export class CompanyController {
   async getDocsTokenIds() {
     const arr = await this.companyService.getDocsTokenIds();
     return arr;
+  }
+
+  @Get(["/company/templates/:id"])
+  @ApiParam({ name: "id", required: true, schema: { type: "integer" } })
+  @ApiOperation({ summary: sumDocsGetHtmlById, description: descDocsGetHtmlById })
+  @ApiResponse(getDocsHtmlByIdOkResponse)
+  async getDocsHtmlById(@Param("id") id, @Res() res) {
+    if (id == undefined) throw new BadRequestException("NoIdProvided");
+    const p = await this.companyService.getDocsHtmlById(id);
+    const f = require("fs").createReadStream(p);
+    f.pipe(res.set(getDocsHtmlByIdStreamObj));
   }
 
   @Get(["/company/data"])
