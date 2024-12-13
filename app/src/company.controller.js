@@ -147,25 +147,6 @@ export class CompanyController {
     return r;
   }
 
-  @Get(["/company/templates"])
-  @ApiOperation({ summary: sumGetDocsArr, description: descGetDocsArr })
-  @ApiResponse(getDocsArrOkResponse)
-  async getDocsTokenIds() {
-    const arr = await this.companyService.getDocsTokenIds();
-    return arr;
-  }
-
-  @Get(["/company/templates/:id"])
-  @ApiParam({ name: "id", required: true, schema: { type: "integer" } })
-  @ApiOperation({ summary: sumDocsGetHtmlById, description: descDocsGetHtmlById })
-  @ApiResponse(getDocsHtmlByIdOkResponse)
-  async getDocsHtmlById(@Param("id") id, @Res() res) {
-    if (id == undefined) throw new BadRequestException("NoIdProvided");
-    const p = await this.companyService.getDocsHtmlById(id);
-    const f = require("fs").createReadStream(p);
-    f.pipe(res.set(getDocsHtmlByIdStreamObj));
-  }
-
   @Get(["/company/data"])
   @ApiOperation({ summary: sumGetDataArr, description: descGetDataArr })
   @ApiResponse(getDataArrOkResponse)
@@ -183,5 +164,24 @@ export class CompanyController {
     const p = await this.companyService.getDataHtmlById(id);
     const f = require("fs").createReadStream(p);
     f.pipe(res.set(getHtmlByIdStreamObj));
+  }
+  
+  @Get(["/company/templates"])
+  @ApiOperation({ summary: sumGetDocsArr, description: descGetDocsArr })
+  @ApiResponse(getDocsArrOkResponse)
+  async getDocsTokenIds() {
+    const arr = await this.companyService.getDocsTokenIds();
+    return arr;
+  }
+
+  @Get(["/company/templates/:id"])
+  @ApiParam({ name: "id", required: true, schema: { type: "integer" } })
+  @ApiOperation({ summary: sumDocsGetHtmlById, description: descDocsGetHtmlById })
+  @ApiResponse(getDocsHtmlByIdOkResponse)
+  async getDocsHtmlById(@Param("id") id, @Res() res) {
+    if (id == undefined) throw new BadRequestException("NoIdProvided");
+    const p = await this.companyService.getDocsHtmlById(id);
+    const f = require("fs").createReadStream(p);
+    f.pipe(res.set(getDocsHtmlByIdStreamObj));
   }
 }
