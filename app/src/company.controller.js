@@ -8,11 +8,11 @@ import { FileInterceptor } from "@nestjs/platform-express";
 
 import { CompanyService } from "./company.service";
 
-const sumPostData = "Post data item, link it and mint it";
+const sumPostData = "Post data item, link it to a contract template, and store it";
 const descPostData = (() =>
   "Posts the user data JSON object as a file and " +
   "returns and also pass the docs address and doc id " +
-  "as payload? Returns the newly minted ID if OK " +
+  "as payload. Returns the newly stored ID if OK " +
   "else return error.")();
 const exa = {
   docAddress: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
@@ -38,10 +38,30 @@ const postDataOkResponse = {
   },
 };
 
+const sumGetDocsArr = "Retrieves an array of all contract template IDs";
+const descGetDocsArr = (() =>
+  "Returns an array of contract template IDs if they have been " +
+  "stored, an empty array if nothing has been stored, " +
+  "or an error if unable to connect to the node.")();
+const getDocsArrOkDes = "Array retrieved successfully.";
+const getDocsArrOkResponse = {
+  status: 200,
+  description: getDocsArrOkDes,
+  content: {
+    "application/json": {
+      schema: {
+        type: "array",
+        items: { type: "integer" },
+        example: [0],
+      },
+    },
+  },
+};
+
 const sumGetDataArr = "Retrieves an array of all data item IDs";
 const descGetDataArr = (() =>
   "Returns an array of items IDs if data have been " +
-  "minted, an empty array if nothing has been minted, " +
+  "stored, an empty array if nothing has been stored, " +
   "or an error if unable to connect to the node.")();
 const getDataArrOkDes = "Array retrieved successfully.";
 const getDataArrOkResponse = {
@@ -107,6 +127,14 @@ export class CompanyController {
       throw new InternalServerErrorException(error);
     }
     return r;
+  }
+
+  @Get(["/company/templates"])
+  @ApiOperation({ summary: sumGetDocsArr, description: descGetDocsArr })
+  @ApiResponse(getDocsArrOkResponse)
+  async getDocsTokenIds() {
+    const arr = await this.companyService.getDocsTokenIds();
+    return arr;
   }
 
   @Get(["/company/data"])
