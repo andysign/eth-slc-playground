@@ -56,12 +56,11 @@ const initBodyObj = {
   schema: { type: "object", properties: { files: f, params: par } },
 };
 
-const sumGetDocsArr = "Retrieves an array of all doc item IDs";
+const sumGetDocsArr = "Retrieves an array of all contract template IDs";
 const descGetDocsArr = (() =>
-  "Returns an array of items IDs if documents have " +
-  "been minted, an empty array if nothing has been " +
-  "minted, or an error if unable to connect to the " +
-  "node.")();
+  "Returns an array of contract template IDs if they have been " +
+  "stored, an empty array if nothing has been stored, " +
+  "or an error if unable to connect to the node.")();
 const getDocsArrOkDes = "Array retrieved successfully.";
 const getDocsArrOkResponse = {
   status: 200,
@@ -125,7 +124,7 @@ export class AdminController {
     return { address: this.adminService.getAddressData() };
   }
 
-  @Get("/docs")
+  @Get("/templates")
   @ApiOperation({ summary: sumGetDocsArr, description: descGetDocsArr })
   @ApiResponse(getDocsArrOkResponse)
   async getDocsTokenIds() {
