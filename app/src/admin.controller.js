@@ -30,7 +30,7 @@ const descDeployAndMint = (() =>
   "Deploys the factories and stores their " +
   "addresses, if those addresses are not already " +
   "stored, then uploads the Grammar-and-CTO item and " +
-  "saves the ID if that's not already stored. " +
+  "saves the ID if that's not already saved. " +
   "returns object with the 1st address, the 2nd " +
   "and the new ID.")();
 const grammarName = "grammar.tem.md";
