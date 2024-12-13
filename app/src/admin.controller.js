@@ -9,13 +9,13 @@ import { FilesInterceptor } from "@nestjs/platform-express";
 
 import { AdminService } from "./admin.service";
 
-const sumAddrDocs = "Get the address of DocumentStore";
+const sumAddrDocs = "Get the address of the DocumentStore factory";
 const descAddrDocs = (() =>
   "Returns the address of the newly deployed " +
   "DocumentStore factory if deployed else " +
   "returns address zero.")();
 
-const sumAddrData = "Get the address of DealData";
+const sumAddrData = "Get the address of the DealData factory";
 const descAddrData = (() =>
   "Returns the address of the newly deployed " +
   "DealData factory if deployed else returns " +
