@@ -9,13 +9,13 @@ import { FilesInterceptor } from "@nestjs/platform-express";
 
 import { AdminService } from "./admin.service";
 
-const sumAddrDocs = "Get the address of DocumentStore";
+const sumAddrDocs = "Get the address of the DocumentStore factory";
 const descAddrDocs = (() =>
   "Returns the address of the newly deployed " +
   "DocumentStore factory if deployed else " +
   "returns address zero.")();
 
-const sumAddrData = "Get the address of DealData";
+const sumAddrData = "Get the address of the DealData factory";
 const descAddrData = (() =>
   "Returns the address of the newly deployed " +
   "DealData factory if deployed else returns " +
@@ -25,12 +25,12 @@ const sumReset = "Resets stored addresses";
 const descReset = (() =>
   "Resets internally stored addressDocumentStore and addressDealData.")();
 
-const sumDeployAndMint = "Initialise the two factories and mint 1st doc";
+const sumDeployAndMint = "Initialise the two factories and store 1st contract template";
 const descDeployAndMint = (() =>
   "Deploys the factories and stores their " +
   "addresses, if those addresses are not already " +
-  "stored, then mints the Grammar-and-CTO item and " +
-  "stores the ID if that's not already stored. " +
+  "stored, then uploads the Grammar-and-CTO item and " +
+  "saves the ID if that's not already saved. " +
   "returns object with the 1st address, the 2nd " +
   "and the new ID.")();
 const grammarName = "grammar.tem.md";
@@ -56,12 +56,11 @@ const initBodyObj = {
   schema: { type: "object", properties: { files: f, params: par } },
 };
 
-const sumGetDocsArr = "Retrieves an array of all doc item IDs";
+const sumGetDocsArr = "Retrieves an array of all contract template IDs";
 const descGetDocsArr = (() =>
-  "Returns an array of items IDs if documents have " +
-  "been minted, an empty array if nothing has been " +
-  "minted, or an error if unable to connect to the " +
-  "node.")();
+  "Returns an array of contract template IDs if they have been " +
+  "stored, an empty array if nothing has been stored, " +
+  "or an error if unable to connect to the node.")();
 const getDocsArrOkDes = "Array retrieved successfully.";
 const getDocsArrOkResponse = {
   status: 200,
@@ -125,7 +124,7 @@ export class AdminController {
     return { address: this.adminService.getAddressData() };
   }
 
-  @Get("/docs")
+  @Get("/templates")
   @ApiOperation({ summary: sumGetDocsArr, description: descGetDocsArr })
   @ApiResponse(getDocsArrOkResponse)
   async getDocsTokenIds() {

@@ -4,6 +4,7 @@ import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
 import * as crypto from "crypto";
 
+import { getDocsTotalSupply } from "./utils/get-docs-supply";
 import { getDataTotalSupply } from "./utils/get-data-supply";
 
 import { linkData } from "./utils/data-to-docs-linker";
@@ -29,7 +30,7 @@ export class CompanyService {
     this.addressDocumentStore = this.cfg.get("ADDRESS_DOCUMENT_STORE", ZERO);
     this.addressDealData = this.cfg.get("ADDRESS_DEAL_DATA", ZERO);
   }
-
+  
   async postDealData(file, body) {
     const par = JSON.parse(body?.params);
     const pathData = file?.path;
@@ -48,6 +49,20 @@ export class CompanyService {
       throw new InternalServerErrorException(error);
     }
     return r;
+  }
+
+  async getDocsTokenIds() {
+    const addressData = this.addressDocumentStore;
+    let supply;
+    try {
+      supply = await getDocsTotalSupply(addressData, PORT);
+    } catch (error) {
+      throw new InternalServerErrorException("InternalError");
+    }
+    const arr = Array(1 * supply.toString())
+      .fill()
+      .map((_, i) => i);
+    return arr;
   }
 
   async getDataTokenIds() {
