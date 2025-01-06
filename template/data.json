@@ -1,5 +1,5 @@
 {
-  "$class": "org.accordproject.wayleave.WayleaveClause",
+  "$class": "org.accordproject.wayleave@0.0.1.WayleaveClause",
   "ownerOrOccupier": "OWNER",
   "agreementDate": "2004-09-20T00:00:00.000Z",
   "grantorName": "Fred Blogs",
@@ -9,17 +9,17 @@
   "referenceToPlan": "A reference to a plan",
   "propertyDescription": "A property description",
   "oneOffAmount": {
-    "$class": "org.accordproject.money.MonetaryAmount",
+    "$class": "org.accordproject.money@0.3.0.MonetaryAmount",
     "doubleValue": 1800,
     "currencyCode": "GBP"
   },
   "annualAmounts": {
-    "$class": "org.accordproject.money.MonetaryAmount",
+    "$class": "org.accordproject.money@0.3.0.MonetaryAmount",
     "doubleValue": 120,
     "currencyCode": "GBP"
   },
   "agreementPeriod": {
-    "$class": "org.accordproject.time.Duration",
+    "$class": "org.accordproject.time@0.3.0.Duration",
     "amount": 52,
     "unit": "weeks"
   },
