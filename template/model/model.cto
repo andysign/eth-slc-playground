@@ -1,9 +1,16 @@
 namespace org.accordproject.wayleave
 
-import org.accordproject.contract.* from https://models.accordproject.org/accordproject/contract.cto
-import org.accordproject.runtime.* from https://models.accordproject.org/accordproject/runtime.cto
-import org.accordproject.money.MonetaryAmount from https://models.accordproject.org/money@0.2.0.cto
-import org.accordproject.time.* from https://models.accordproject.org/time@0.2.0.cto
+import org.accordproject.contract.*
+import org.accordproject.runtime.*
+import org.accordproject.money.*
+import org.accordproject.time.*
+
+/**
+ * import org.accordproject.contract.* from https://models.accordproject.org/accordproject/contract.cto
+ * import org.accordproject.runtime.* from https://models.accordproject.org/accordproject/runtime.cto
+ * import org.accordproject.money.MonetaryAmount from https://models.accordproject.org/money@0.2.0.cto
+ * import org.accordproject.time.* from https://models.accordproject.org/time@0.2.0.cto
+ */
 
 transaction MyRequest extends Request {
   o String input

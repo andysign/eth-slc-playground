@@ -1,6 +1,6 @@
 {
   "name": "eth-slc-playground",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "description": "Ethereum Smart Legal Contracts Playground",
   "main": "index.js",
   "scripts": {
@@ -14,7 +14,7 @@
     "test": "$(npm root)/.bin/concurrently --kill-others \"npm run hhnode\" \"npm run wait && npm run test:hardhat\""
   },
   "devDependencies": {
-    "@accordproject/cicero-core": "^0.24.0",
+    "@accordproject/cicero-core": "^0.22.0",
     "@accordproject/markdown-transform": "^0.16.25",
     "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
     "@nomicfoundation/hardhat-network-helpers": "^1.0.10",

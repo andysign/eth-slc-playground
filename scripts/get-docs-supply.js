@@ -26,7 +26,7 @@ async function getDocsTotalSupply(ADDRESS, PORT) {
   const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
   let documentStore;
   try {
-    documentStore = DocumentStore.attach(ADDRESS);
+    documentStore = await DocumentStore.attach(ADDRESS);
   } catch (error) {
     console.log("Error:", error);
     process.exit(1);

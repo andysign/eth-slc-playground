@@ -180,7 +180,11 @@ The composition of our SLC implementation is as follows:
 |- text/grammar.tem.md ( the contract template with content-based addressing of the logic and data types CTO file )
 |- text/sample.md ( could be derived by combining data, cto and tem.md )
 |- model/
-|- model/model.cto ( just one data types CTO file for now )
+|  │- model.cto ( just one data types CTO file for now )
+│  │- @models.accordproject.org.accordproject.contract.cto ( external dependency )
+│  │- @models.accordproject.org.accordproject.runtime.cto ( external dependency )
+│  │- @models.accordproject.org.money@0.2.0.cto ( external dependency )
+│  │- @models.accordproject.org.time@0.2.0.cto ( external dependency )
 |- ~~logic~~ ( removed in favour of ../contracts )
 |- ~~logic/...~~ ( removed in favour of ../contracts/Logic.sol )
 |- data.json ( Deal Data/Points JSON - all specific entities in the contract )
@@ -475,6 +479,8 @@ To view all the information saved on the chain manually one can use the followin
 # ( views DealData, meaning, deal data file stored withing the given NFT )
 ./scripts/get-package-json.js ./template-test/package.json
 # ( gets the package.json that's required when trying to build the PDF )
+./scripts/get-cto-external-deps.js "./template-test/model/@models.accordproject.org.accordproject.contract.cto" "./template-test/model/@models.accordproject.org.accordproject.runtime.cto" "./template-test/model/@models.accordproject.org.money@0.2.0.cto" "./template-test/model/@models.accordproject.org.time@0.2.0.cto"
+# ( gets four cto external dependencies )
 ./scripts/data-link-remover.js ./template-test/data-addressed.json ./template-test/data.json
 # ( gets the final data.json, as in data-addressed w/o the key-value pair that points to its DocumentStore )
 ```
@@ -535,7 +541,7 @@ The deal data NFT factory address is the only element that is required as the ID
 
 ## Converting and Viewing a Particular SLC
 
-As described above, to put everything together use the usual **`slc-viewer.js`** script, meaning, with it you can convert a particular previously retrieved SLC into PDF and view it.
+As described above, to put everything together use the usual **`slc-viewer.js`** script, meaning, with it you can convert a particular previously retrieved SLC into PDF and view it. **NOTE**: This has been crafted to avoid connecting to the Accord Models server, meaning it should work completely off-line without any problems.
 
 ```sh
 ./scripts/slc-viewer.js ./template-test/
@@ -553,7 +559,8 @@ View with: **`open template-test/text/sample.pdf`**
 ./scripts/slc-initialiser.js ; \
 ./scripts/data-to-docs-linker.js ${A}/0 ; \
 ./scripts/dealdata-mint.js $B ; \
-./scripts/get-slc-by-data-id.js $B 0 ./template-test/
+./scripts/get-slc-by-data-id.js $B 0 ./template-test/ ; \
+./scripts/slc-viewer.js ./template-test/
 ```
 
 -->

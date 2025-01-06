@@ -64,7 +64,7 @@ async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
     const signer = await provider.getSigner();
     try {
       const DealData = new ethers.ContractFactory(abi, bytecode, signer);
-      const dealData = DealData.attach(ADDRESS);
+      const dealData = await DealData.attach(ADDRESS);
 
       const tx = await dealData.safeMint(signer.address, cid);
       const receipt = await tx.wait();

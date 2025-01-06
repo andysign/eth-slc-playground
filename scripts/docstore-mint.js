@@ -70,7 +70,7 @@ async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
 
   try {
     const DOCS = new ethers.ContractFactory(abi, bytecode, signer);
-    const contractDocs = DOCS.attach(ADDRESS);
+    const contractDocs = await DOCS.attach(ADDRESS);
 
     const tx = await contractDocs.safeMint(signer.address, cid);
     const receipt = await tx.wait();

@@ -20,7 +20,7 @@ async function getPackageJson(OUT) {
       "This is the structure of an example wayleave agreement with a single and currently non-functional termination clause.",
     author: "Digital Catapult",
     license: "Apache-2.0",
-    accordproject: { template: "clause", cicero: "^0.24.0" },
+    accordproject: { template: "clause", cicero: "^0.22.0" },
     devDependencies: {},
     scripts: { test: `echo "Error: no test specified" && exit 1` },
     keywords: ["clause", "period", "acceptance", "notice", "rejecting"],

@@ -28,7 +28,13 @@ async function viewerPdf(INPUT_PATH, OUTPUT_NAME) {
 
   if (!INPUT_PATH || !OUTPUT_NAME) throw new Error(`InvalidArgs`);
 
-  const l = [ "package.json", "data.json", "model/model.cto", "text/grammar.tem.md" ];
+  const l = [
+    "package.json", "data.json", "model/model.cto", "text/grammar.tem.md",
+    "model/@models.accordproject.org.accordproject.contract.cto",
+    "model/@models.accordproject.org.accordproject.runtime.cto",
+    "model/@models.accordproject.org.money@0.2.0.cto",
+    "model/@models.accordproject.org.time@0.2.0.cto",
+  ];
   for (const f of l) if (!fs.existsSync(path.join(INPUT_PATH, f))) {
     console.error(`File not found: ${f}`);
     process.exit(1);

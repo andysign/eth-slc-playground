@@ -34,3 +34,6 @@ app/uploads/*
 
 # HardHat for NestJs
 app/cache/*
+
+# MacOS files
+.DS_Store

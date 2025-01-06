@@ -14,6 +14,7 @@ async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
   const { linkRemover } = require("./data-link-remover.js");
   const { getDocuments } = require("./get-docs-by-id.js");
   const { getPackageJson } = require('./get-package-json.js');
+  const { createDeps } = require('./get-cto-external-deps.js');
 
   const dropEndSlash = (p) => p.endsWith("/") ? p.slice(0, -1) : p;
 
@@ -22,6 +23,8 @@ async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
   if (!fs.existsSync(OUT_FOLDER_PATH)) fs.mkdirSync(OUT_FOLDER_PATH, { recursive: true });
 
   let dataAddressedPath, dataPath, grammarPath, ctoPath, link, packageJsonPath;
+  let ctoContractFile, ctoRuntimeFile, ctoMoneyFile, ctoTimeFile;
+  let ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath;
   try {
     dataAddressedPath = `${dropEndSlash(OUT_FOLDER_PATH)}/data-addressed.json`;
     await getData(ADDRESS, ID, dataAddressedPath, PORT, IPFS_PORT);
@@ -40,7 +43,7 @@ async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
 
   link = "";
   try {
-    link = JSON.parse(fs.readFileSync(dataAddressedPath))?.grammarAndCtoAddress;
+    link = await JSON.parse(fs.readFileSync(dataAddressedPath))?.grammarAndCtoAddress;
   } catch (error) {
     console.log(`Error reading data-addressed.json.`);
     process.exit(1);
@@ -51,6 +54,21 @@ async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
   try {
     const [ addr, id ] = link.split("/");
     await getDocuments(addr, id, grammarPath, ctoPath, PORT, IPFS_PORT);
+  } catch (error) {
+    console.log(`Error executing getDocuments.`);
+    process.exit(1);
+  }
+
+  ctoContractFile = `@models.accordproject.org.accordproject.contract.cto`;
+  ctoRuntimeFile = `@models.accordproject.org.accordproject.runtime.cto`;
+  ctoMoneyFile = `@models.accordproject.org.money@0.2.0.cto`;
+  ctoTimeFile = `@models.accordproject.org.time@0.2.0.cto`;
+  ctoContractPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoContractFile}`;
+  ctoRuntimePath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoRuntimeFile}`;
+  ctoMoneyPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoMoneyFile}`;
+  ctoTimePath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoTimeFile}`;
+  try {
+    await createDeps(ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath);
   } catch (error) {
     console.log(`Error executing getDocuments.`);
     process.exit(1);

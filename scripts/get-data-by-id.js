@@ -35,25 +35,30 @@ async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
 
   let data, tokenURI, cid;
   try {
-    data = Data.attach(ADDRESS);
+    data = await Data.attach(ADDRESS);
     tokenURI = await data.tokenURI(ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
-    console.log("Error:", error);
+    console.log("ErrorGetCid:", error);
     process.exit(1);
   }
 
   let metaRaw = null, meta = null, file_url = null;
   try {
-    await ipfsGet(cid, PATH_TMP, IPFS_PORT)
+    await new Promise(r => setTimeout(r, 200));
+    await ipfsGet(cid, PATH_TMP, IPFS_PORT);
+    await new Promise(r => setTimeout(r, 200));
     metaRaw = fs.readFileSync(path.resolve(PATH_TMP), "utf8");
-    meta = JSON.parse(metaRaw);
+    meta = await JSON.parse(metaRaw);
     file_url = meta?.file_url;
-    if (!file_url) process.exit(1);
+    if (!file_url) {
+      console.log("NoMetaFileUrl");
+      process.exit(1)
+    }
     cid = file_url;
     fs.unlinkSync(PATH_TMP);
   } catch (error) {
-    console.log("Error:", JSON.stringify(error));
+    console.log("ErrorIpfsGetMeta:", JSON.stringify(error));
     process.exit(1);
   }
 
@@ -62,7 +67,7 @@ async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
     await ipfsGet(cid, OUT, IPFS_PORT);
     metaRaw = fs.readFileSync(path.resolve(OUT), "utf8");
   } catch (error) {
-    console.log("Error:", JSON.stringify(error));
+    console.log("ErrorIpfsGetData:", JSON.stringify(error));
     process.exit(1);
   }
 
