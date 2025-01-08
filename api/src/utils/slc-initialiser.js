@@ -8,8 +8,8 @@
  */
 
 async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
-  const { deployDocStore } = require('./docstore-deployer.js');
-  const { deployDealData } = require('./dealdata-deployer.js');
+  const { deployDocStore } = require("./docstore-deployer.js");
+  const { deployDealData } = require("./dealdata-deployer.js");
   const { mintDocStore } = require("./docstore-mint.js");
 
   let addressDocStore, addressDealData, id;

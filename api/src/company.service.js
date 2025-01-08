@@ -30,7 +30,7 @@ export class CompanyService {
     this.addressDocumentStore = this.cfg.get("ADDRESS_DOCUMENT_STORE", ZERO);
     this.addressDealData = this.cfg.get("ADDRESS_DEAL_DATA", ZERO);
   }
-  
+
   async postDealData(file, body) {
     const par = JSON.parse(body?.params);
     const pathData = file?.path;

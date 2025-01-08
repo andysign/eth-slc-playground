@@ -8,7 +8,6 @@
  */
 
 async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
-  const hre = require("hardhat");
   const { ethers } = require("ethers");
   const fs = require("fs");
 
@@ -58,7 +57,7 @@ async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
 
   let artifact = null;
   try {
-    artifact = hre.artifacts.readArtifactSync(NAME);
+    artifact = require(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1); // Exit with a non-zero status code on error

@@ -8,7 +8,6 @@
  */
 
 async function deployDocStore(PORT) {
-  const hre = require("hardhat");
   const { ethers } = require("ethers");
 
   // URL of the blockchain network
@@ -21,7 +20,7 @@ async function deployDocStore(PORT) {
 
   let artifact = null;
   try {
-    artifact = hre.artifacts.readArtifactSync(NAME);
+    artifact = require(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1); // Exit with a non-zero status code on error

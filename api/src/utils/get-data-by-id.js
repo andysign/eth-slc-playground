@@ -8,7 +8,6 @@
  */
 
 async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
-  const hre = require("hardhat");
   const { ethers } = require("ethers");
 
   const path = require("path");
@@ -19,11 +18,13 @@ async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
   const URL = `http://localhost:${PORT}`;
   const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
 
+  const NAME = "DealData";
+
   if (!ADDRESS || ID == undefined || !OUT || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
-    artifact = await hre.artifacts.readArtifact("DealData");
+    artifact = require(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);

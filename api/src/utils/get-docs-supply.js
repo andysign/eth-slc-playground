@@ -8,14 +8,15 @@
  */
 
 async function getDocsTotalSupply(ADDRESS, PORT) {
-  const hre = require("hardhat");
   const { ethers } = require("ethers");
 
   const URL = `http://localhost:${PORT}`;
+  const NAME = "DocumentStore";
+
   if (!ADDRESS || !PORT) throw new Error(`InvalidArgs`);
   let artifact = null;
   try {
-    artifact = await hre.artifacts.readArtifact("DocumentStore");
+    artifact = require(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
