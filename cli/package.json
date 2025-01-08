@@ -1,0 +1,37 @@
+{
+  "name": "eth-slc-playground",
+  "version": "0.2.18",
+  "description": "Ethereum Smart Legal Contracts Playground",
+  "main": "index.js",
+  "scripts": {
+    "clean": "$(npm root)/.bin/hardhat clean",
+    "compile": "$(npm root)/.bin/hardhat compile",
+    "hhnode": "$(npm root)/.bin/hardhat node --hostname 127.0.0.1",
+    "wait": "$(npm root)/.bin/wait-on http://localhost:8545",
+    "test:hardhat": "$(npm root)/.bin/hardhat test test/*.mjs --network hardhat",
+    "test:dev": "$(npm root)/.bin/hardhat test test/*.mjs --network dev",
+    "test:cluster": "$(npm root)/.bin/hardhat test test/*.mjs --network cluster",
+    "test": "$(npm root)/.bin/concurrently --kill-others \"npm run hhnode\" \"npm run wait && npm run test:hardhat\""
+  },
+  "devDependencies": {
+    "@accordproject/cicero-core": "^0.22.0",
+    "@accordproject/markdown-transform": "^0.16.25",
+    "@nomicfoundation/hardhat-chai-matchers": "^2.0.8",
+    "@nomicfoundation/hardhat-network-helpers": "^1.0.10",
+    "@openzeppelin/contracts": "4.9.5",
+    "chai": "^4.5.0",
+    "concurrently": "^7.6.0",
+    "ethers": "^6.13.4",
+    "form-data": "^4.0.1",
+    "hardhat": "2.18.3",
+    "html-to-pdfmake": "^2.4.22",
+    "jsdom": "^22.1.0",
+    "node-fetch": "^2.7.0",
+    "pdfmake": "^0.2.7",
+    "tar": "^7.4.3",
+    "wait-on": "^5.2.2"
+  },
+  "keywords": [],
+  "author": "AB",
+  "license": "ISC"
+}
