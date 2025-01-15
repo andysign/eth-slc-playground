@@ -71,25 +71,3 @@ async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
 
   return OUT;
 }
-
-module.exports = { getData };
-
-if (!module.parent) {
-  const ZERO = `0x${"0".repeat(40)}`;
-
-  const ADDRESS_DEFAULT = ZERO;
-  const ID_DEFAULT = 0;
-  const OUT_DEFAULT = `/tmp/data-${require("crypto").randomUUID().substring(0, 13)}.json`;
-  const PORT_DEFAULT = 8545;
-  const IPFS_PORT_DEFAULT = 5001;
-
-  const args = process.argv.slice(2);
-
-  const ADDRESS = args.length > 0 ? args[0] : ADDRESS_DEFAULT;
-  const ID = args.length > 1 ? parseInt(args[1]) : ID_DEFAULT;
-  const OUT = args.length > 2 ? args[2] : OUT_DEFAULT;
-  const PORT = args.length > 3 ? args[3] : PORT_DEFAULT;
-  const IPFS_PORT = args.length > 4 ? args[4] : IPFS_PORT_DEFAULT;
-
-  getData(ADDRESS, ID, OUT, PORT, IPFS_PORT).then(p=>console.log(`Deal data saved to path ${p}`));
-}
