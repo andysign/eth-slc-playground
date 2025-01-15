@@ -103,7 +103,7 @@ if (!module.parent) {
   const OUT_GRAMMAR = args.length > 2 ? args[2] : OUT_GRAMMAR_DEFAULT;
   const OUT_CTO = args.length > 3 ? args[3] : OUT_CTO_DEFAULT;
   const PORT = args.length > 4 ? args[4] : PORT_DEFAULT;
-  const IPFS_PORT = args.length > 4 ? args[5] : IPFS_PORT_DEFAULT;
+  const IPFS_PORT = args.length > 5 ? args[5] : IPFS_PORT_DEFAULT;
 
   getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS_PORT).then(p=>console.log(`Documents saved to path ${p}`));
 }
