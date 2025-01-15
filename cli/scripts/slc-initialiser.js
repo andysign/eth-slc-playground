@@ -37,8 +37,8 @@ async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
 module.exports = { dataAndDocsInitialiser };
 
 if (!module.parent) {
-  const PATH_GRAMMAR_DEFAULT = "./template/text/grammar.tem.md";
-  const PATH_CTO_DEFAULT = "./template/model/model.cto";
+  const PATH_GRAMMAR_DEFAULT = "../template/text/grammar.tem.md";
+  const PATH_CTO_DEFAULT = "../template/model/model.cto";
   const PORT_DEFAULT = 8545;
   const IPFS_PORT_DEFAULT = 5001;
 
