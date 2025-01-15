@@ -81,7 +81,7 @@ if (!module.parent) {
   const ZERO = `0x${"0".repeat(40)}`;
 
   const ADDRESS_DEFAULT = ZERO;
-  const PATH_DATA_DEFAULT = "./template/data-addressed.json";
+  const PATH_DATA_DEFAULT = "../template/data-addressed.json";
   const PORT_DEFAULT = 8545;
   const IPFS_PORT_DEFAULT = 5001;
 

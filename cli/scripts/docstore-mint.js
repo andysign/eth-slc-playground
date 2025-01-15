@@ -88,8 +88,8 @@ if (!module.parent) {
   const ZERO = `0x${"0".repeat(40)}`;
 
   const ADDRESS_DEFAULT = ZERO;
-  const PATH_GRAMMAR_DEFAULT = "./template/text/grammar.tem.md";
-  const PATH_CTO_DEFAULT = "./template/model/model.cto";
+  const PATH_GRAMMAR_DEFAULT = "../template/text/grammar.tem.md";
+  const PATH_CTO_DEFAULT = "../template/model/model.cto";
   const PORT_DEFAULT = 8545;
   const IPFS_PORT_DEFAULT = 5001;
 

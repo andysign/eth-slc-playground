@@ -46,8 +46,8 @@ if (!module.parent) {
   const args = process.argv.slice(2);
 
   const GRAMMAR_N_CTO_ADDR = args.length > 0 ? args[0] : ZERO + "/0";
-  const INPUT_NAME = args.length > 1 ? args[1] : "./template/data.json";
-  const OUTPUT_NAME = args.length > 2 ? args[2] : "./template/data-addressed.json";
+  const INPUT_NAME = args.length > 1 ? args[1] : "../template/data.json";
+  const OUTPUT_NAME = args.length > 2 ? args[2] : "../template/data-addressed.json";
 
   linkData(GRAMMAR_N_CTO_ADDR, INPUT_NAME, OUTPUT_NAME).then(p=>console.log(`Outputted to ${p}`));
 }
