@@ -41,19 +41,3 @@ export async function getDataTotalSupply(ADDRESS, PORT) {
     process.exit(1);
   }
 }
-
-module.exports = { getDataTotalSupply }
-
-if (!module.parent) {
-  const ZERO = `0x${"0".repeat(40)}`;
-
-  const ADDRESS_DEFAULT = ZERO;
-  const PORT_DEFAULT = 8545;
-
-  const args = process.argv.slice(2);
-
-  const ADDRESS = args.length > 0 ? args[0] : ADDRESS_DEFAULT;
-  const PORT = args.length > 1 ? parseInt(args[1]) : PORT_DEFAULT;
-
-  getDataTotalSupply(ADDRESS, PORT).then(n=>console.log(1*n.toString()));
-}
