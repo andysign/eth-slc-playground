@@ -9,14 +9,14 @@
 
 async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS_PORT) {
   const { ethers } = require("ethers");
-
   const path = require("path");
   const fs = require("fs");
+  const crypto = require("crypto");
 
   const { ipfsGet } = require("./ipfs-get.js");
 
   const URL = `http://localhost:${PORT}`;
-  const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
+  const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   const NAME = "DocumentStore";
 

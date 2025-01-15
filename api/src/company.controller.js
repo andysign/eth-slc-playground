@@ -5,7 +5,7 @@ import { ApiConsumes, ApiBody } from "@nestjs/swagger";
 import { BadRequestException } from "@nestjs/common";
 import { UseInterceptors, UploadedFile } from "@nestjs/common";
 import { FileInterceptor } from "@nestjs/platform-express";
-
+import { createReadStream } from "fs";
 import { CompanyService } from "./company.service";
 
 const sumPostData = "Post data item, link it to a contract template, and store it";
@@ -144,7 +144,7 @@ export class CompanyController {
   async getDataHtmlById(@Param("id") id, @Res() res) {
     if (id == undefined) throw new BadRequestException("NoIdProvided");
     const p = await this.companyService.getDataHtmlById(id);
-    const f = require("fs").createReadStream(p);
+    const f = createReadStream(p);
     f.pipe(res.set(getHtmlByIdStreamObj));
   }
   

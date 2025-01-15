@@ -10,6 +10,7 @@
 async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
   const { ethers } = require("ethers");
   const fs = require("fs");
+  const crypto = require("crypto");
 
   const { ipfsAdd } = require("./ipfs-add.js");
   const { ipfsCp } = require("./ipfs-cp.js");
@@ -20,7 +21,7 @@ async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
 
   const IPFS_CID_V = 0;
 
-  const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
+  const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   if (!ADDRESS || !PATH_DATA  || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
 
