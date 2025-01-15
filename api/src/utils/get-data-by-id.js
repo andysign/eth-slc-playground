@@ -8,7 +8,7 @@ import { ethers } from "ethers";
 import * as path from "path";
 import * as fs from "fs";
 import * as crypto from "crypto";
-import { ipfsGet } from "./ipfs-get";
+import { ipfsGet } from "./ipfs-utils";
 
 async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
   const URL = `http://localhost:${PORT}`;
