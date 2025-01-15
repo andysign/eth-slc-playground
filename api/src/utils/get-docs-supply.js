@@ -16,7 +16,7 @@ async function getDocsTotalSupply(ADDRESS, PORT) {
   if (!ADDRESS || !PORT) throw new Error(`InvalidArgs`);
   let artifact = null;
   try {
-    artifact = require(`../assets/${NAME}.json`);
+    artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
