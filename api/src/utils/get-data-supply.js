@@ -11,6 +11,7 @@ export async function getDataTotalSupply(ADDRESS, PORT) {
   const NAME = "DealData";
 
   if (!ADDRESS || !PORT) throw new Error(`InvalidArgs`);
+
   let artifact = null;
   try {
     artifact = await import(`../assets/${NAME}.json`);
@@ -18,10 +19,12 @@ export async function getDataTotalSupply(ADDRESS, PORT) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
   }
+
   const { abi, bytecode } = artifact;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
   const DealData = new ethers.ContractFactory(abi, bytecode, signer);
+  
   let dealDataContract;
   try {
     dealDataContract = await DealData.attach(ADDRESS);

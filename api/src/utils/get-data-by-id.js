@@ -25,11 +25,12 @@ async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
   }
+
   const { abi, bytecode } = artifact;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
   const Data = new ethers.ContractFactory(abi, bytecode, signer);
-
+  
   let data, tokenURI, cid;
   try {
     data = await Data.attach(ADDRESS);

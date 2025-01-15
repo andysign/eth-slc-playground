@@ -22,6 +22,7 @@ export async function getDocsTotalSupply(ADDRESS, PORT) {
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
   const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
+  
   let documentStore;
   try {
     documentStore = await DocumentStore.attach(ADDRESS);

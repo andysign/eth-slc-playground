@@ -13,7 +13,6 @@ import { ipfsGet } from "./ipfs-get";
 export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS_PORT) {
   const URL = `http://localhost:${PORT}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
-
   const NAME = "DocumentStore";
 
   if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
@@ -25,11 +24,12 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
   }
+
   const { abi, bytecode } = artifact;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
   const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
-
+  
   let documentStore, tokenURI, cid;
   try {
     documentStore = await DocumentStore.attach(ADDRESS);
