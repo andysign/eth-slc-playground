@@ -24,7 +24,7 @@ async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
 
   let artifact = null;
   try {
-    artifact = require(`../assets/${NAME}.json`);
+    artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1);
