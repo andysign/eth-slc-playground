@@ -1,15 +1,12 @@
-#!/usr/bin/env node
-
 /**
  * Get the usual package.json in place which is required for conversion
  *
- * usage: ./get-package-json.js <OUT>
- * usageJS: const { getPackageJson } = require('./get-package-json.js'); // ...
+ * usageJS: import { getPackageJson } from "./get-package-json"; // ...
  */
 
-async function getPackageJson(OUT) {
-  const fs = require("fs");
+import * as fs from "fs";
 
+export async function getPackageJson(OUT) {
   if (!OUT) throw new Error(`InvalidArgs`);
 
   const pkgJson = {
@@ -32,16 +29,4 @@ async function getPackageJson(OUT) {
     process.exit(1);
   }
   return OUT;
-}
-
-module.exports = { getPackageJson }
-
-if (!module.parent) {
-  const OUT_DEFAULT = `/tmp/package-json-${require("crypto").randomUUID().substring(0, 13)}`;
-
-  const args = process.argv.slice(2);
-
-  const OUT = args.length ? args[0] : OUT_DEFAULT;
-
-  getPackageJson(OUT).then(p=>console.log(`package.json saved to path ${p}`));
 }

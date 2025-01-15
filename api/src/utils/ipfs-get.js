@@ -1,18 +1,14 @@
-#!/usr/bin/env node
-
 /**
  * Get IPFS data contained by an obj at given CID path, and saved it
  *
- * usage: ./ipfs-get.js [<CID>] [<OUT>] [<PORT>]
- * usageJS: const { ipfsGet } = require('./ipfs-get.js'); // ...
+ * usageJS: import { ipfsGet } from "./ipfs-get"; // ...
  */
 
-async function ipfsGet(CID, OUT, PORT) {
-  const fetch = require("node-fetch");
-  const fs = require("fs");
+import * as fetch from "node-fetch";
+import * as fs from "fs";
+import * as tar from "tar";
 
-  const tar = require("tar");
-
+export async function ipfsGet(CID, OUT, PORT) {
   if (!CID || !OUT || !PORT) throw new Error(`InvalidArgs`);
 
   const url = `http://localhost:${PORT}/api/v0/get?arg=${CID}`;
@@ -39,29 +35,4 @@ async function ipfsGet(CID, OUT, PORT) {
   }
 
   return OUT;
-}
-
-module.exports = { ipfsGet }
-
-if (!module.parent) {
-  const EMPTY = "QmbFMke1KXqnYyBBWxB74N4c5SBnJMVAiMNRcGu6x1AwQH";
-
-  const CID_DEFAULT = EMPTY;
-  const OUT_DEFAULT = `/tmp/out-${require("crypto").randomUUID().substring(0, 13)}`;
-  const PORT_DEFAULT = 5001;
-
-  const args = process.argv.slice(2);
-
-  const CID = args.length ? args[0] : CID_DEFAULT;
-  const OUT = args.length > 1 ? args[1] : OUT_DEFAULT;
-  const PORT = args.length > 2 ? args[2] : PORT_DEFAULT;
-
-  if (CID === EMPTY && args.length === 0) {
-    console.log(`CidNotFound: Pulling known empty file CID ${EMPTY}`);
-  }
-  if (OUT === OUT_DEFAULT) {
-    console.log(`OutPathNotFound: Using default OUT ${OUT}`);
-  }
-
-  ipfsGet(CID, OUT, PORT).then(o=>console.log(`Output ${o}`));
 }

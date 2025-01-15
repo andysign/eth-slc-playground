@@ -1,15 +1,12 @@
-#!/usr/bin/env node
-
 /**
  * Get total number of data items in the data factory.
  *
- * usage: ./get-data-supply.js <ADDRESS> <[PORT]>
- * usageJS: const { getDataTotalSupply } = require('./get-data-supply.js'); // ...
+ * usageJS: import { getDataTotalSupply } from "./get-data-supply"; // ...
  */
 
-async function getDataTotalSupply(ADDRESS, PORT) {
-  const { ethers } = require("ethers");
+import { ethers } from "ethers";
 
+export async function getDataTotalSupply(ADDRESS, PORT) {
   const URL = `http://localhost:${PORT}`;
   const NAME = "DealData";
 

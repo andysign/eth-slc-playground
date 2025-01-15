@@ -1,20 +1,16 @@
-#!/usr/bin/env node
-
 /**
  * Get token URI and based on it get the data.json.
- *
- * usage: ./get-data-by-id.js <ADDRESS> <[ID]> <[OUT]> <[PORT]> <[IPFS_PORT]>
- * usageJS: const { getData } = require('./get-data-by-id.js'); // ...
+ * 
+ * usageJS: import { getData } from "./get-data-by-id"; // ...
  */
 
+import { ethers } from "ethers";
+import * as path from "path";
+import * as fs from "fs";
+import * as crypto from "crypto";
+import { ipfsGet } from "./ipfs-get";
+
 async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
-  const { ethers } = require("ethers");
-  const path = require("path");
-  const fs = require("fs");
-  const crypto = require("crypto");
-
-  const { ipfsGet } = require("./ipfs-get.js");
-
   const URL = `http://localhost:${PORT}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
