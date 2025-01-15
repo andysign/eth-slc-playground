@@ -14,7 +14,7 @@
     "test": "$(npm root)/.bin/concurrently --kill-others \"npm run hhnode\" \"npm run wait && npm run test:hardhat\""
   },
   "dependencies": {
-    "@accordproject/cicero-core": "^0.22.0",
+    "@accordproject/cicero-core": "0.22.0",
     "@accordproject/markdown-transform": "^0.16.25",
     "ethers": "^6.13.4",
     "form-data": "^4.0.1",

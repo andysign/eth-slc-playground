@@ -14,7 +14,7 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@accordproject/cicero-core": "^0.22.0",
+    "@accordproject/cicero-core": "0.22.0",
     "@accordproject/markdown-transform": "^0.16.25",
     "@nestjs/common": "^10.0.0",
     "@nestjs/config": "^3.3.0",
