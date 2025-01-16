@@ -120,3 +120,19 @@ export async function ipfsPin(CID, ALIAS, PORT) {
 
   return CID;
 }
+
+export async function ipfsAddCopyPin(PATH, CID_VER, PORT) {
+  if (!PATH || !CID_VER || !PORT) throw new Error(`InvalidArgs`);
+
+  let CID;
+  try {
+    CID = await ipfsAdd(PATH, CID_VER, PORT);
+    await ipfsCp(CID, `/${CID}`, PORT);
+    await ipfsPin(CID, CID, PORT);
+  } catch (error) {
+    console.log('Error: ', error);
+    process.exit(1);
+  }
+
+  return CID;
+}
