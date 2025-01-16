@@ -130,7 +130,7 @@ export async function ipfsAddCopyPin(PATH, CID_VER, PORT) {
     await ipfsCp(CID, `/${CID}`, PORT);
     await ipfsPin(CID, CID, PORT);
   } catch (error) {
-    console.log('Error: ', error);
+    console.log(JSON.stringify(error));
     process.exit(1);
   }
 
