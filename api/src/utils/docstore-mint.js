@@ -7,9 +7,7 @@
 import { ethers } from "ethers";
 import * as fs from "fs";
 import * as crypto from "crypto";
-import { ipfsAdd } from "./ipfs-add";
-import { ipfsCp } from "./ipfs-cp";
-import { ipfsPin } from "./ipfs-pin";
+import { ipfsAdd, ipfsCp, ipfsPin } from "./ipfs-utils";
 
 export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
   const URL = `http://localhost:${PORT}`;
