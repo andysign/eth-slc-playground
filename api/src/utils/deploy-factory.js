@@ -9,8 +9,6 @@ import { ethers } from "ethers";
 export async function deployFactory(NAME, PORT) {
   if (!NAME || !PORT) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${PORT}`;
-
   let artifact = null;
   try {
     artifact = await import(`../assets/${NAME}.json`);
@@ -22,6 +20,7 @@ export async function deployFactory(NAME, PORT) {
   const { abi, bytecode } = artifact;
 
   // Set up the provider and signer for deployment
+  const URL = `http://localhost:${PORT}`;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
 
@@ -38,3 +37,4 @@ export async function deployFactory(NAME, PORT) {
 
   return factoryName.target;
 }
+
