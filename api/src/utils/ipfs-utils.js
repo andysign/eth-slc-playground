@@ -104,9 +104,9 @@ export async function ipfsCp(CID, PATH, PORT) {
 }
 
 export async function ipfsPin(CID, ALIAS, PORT) {
-  const url = `http://localhost:${PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
-
   if (!CID || !ALIAS || !PORT) throw new Error(`InvalidArgs`);
+
+  const url = `http://localhost:${PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
 
   let res;
   try {
