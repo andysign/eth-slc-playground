@@ -7,9 +7,9 @@
 import { ethers } from "ethers";
 
 export async function deployFactory(NAME, PORT) {
-  const URL = `http://localhost:${PORT}`;
-
   if (!NAME || !PORT) throw new Error(`InvalidArgs`);
+
+  const URL = `http://localhost:${PORT}`;
 
   let artifact = null;
   try {
