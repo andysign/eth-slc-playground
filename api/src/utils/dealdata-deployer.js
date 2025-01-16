@@ -1,19 +1,13 @@
-#!/usr/bin/env node
-
 /**
  * Deploy deal data NFT factory contract to a local blockchain network
  *
- * usage: ./dealdata-deployer.js <[OPTIONAL_PORT]>
- * usageJS: const { deployDealData } = require('./dealdata-deployer.js'); // ...
+ * usageJS: import { deployDealData } from "./dealdata-deployer"; // ...
  */
 
-async function deployDealData(PORT) {
-  const { ethers } = require("ethers");
+import { ethers } from "ethers";
 
-  // URL of the blockchain network
+export async function deployDealData(PORT) {
   const URL = `http://localhost:${PORT}`;
-
-  // Name of the contract
   const NAME = "DealData";
 
   if (!PORT) throw new Error(`InvalidArgs`);
@@ -44,13 +38,4 @@ async function deployDealData(PORT) {
   await dealData.waitForDeployment();
 
   return dealData.target;
-}
-
-module.exports = { deployDealData }
-
-if (!module.parent) {
-  const args = process.argv.slice(2);
-  const PORT = args.length > 0 ? args[0] : 8545;
-
-  deployDealData(PORT).then(a=>console.log(`Deal data NFT factory deployed at ${a}`));
 }

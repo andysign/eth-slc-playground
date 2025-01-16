@@ -1,19 +1,13 @@
-#!/usr/bin/env node
-
 /**
  * Deploy the document store as a non-transferable NFT contract to a local blockchain network
  *
- * usage: ./docstore-deployer.js <[OPTIONAL_PORT]>
- * usageJS: const { deployDocStore } = require('./docstore-deployer.js'); // ...
+ * usageJS: import { deployDocStore } from "./docstore-deployer"; // ...
  */
 
-async function deployDocStore(PORT) {
-  const { ethers } = require("ethers");
+import { ethers } from "ethers";
 
-  // URL of the blockchain network
+export async function deployDocStore(PORT) {
   const URL = `http://localhost:${PORT}`;
-
-  // Name of the contract
   const NAME = "DocumentStore";
 
   if (!PORT) throw new Error(`InvalidArgs`);
@@ -44,13 +38,4 @@ async function deployDocStore(PORT) {
   await docStore.waitForDeployment();
 
   return docStore.target;
-}
-
-module.exports = { deployDocStore }
-
-if (!module.parent) {
-  const args = process.argv.slice(2);
-  const PORT = args.length > 0 ? args[0] : 8545;
-
-  deployDocStore(PORT).then(a=>console.log(`Document Store NFT factory contract deployed at ${a}`));
 }

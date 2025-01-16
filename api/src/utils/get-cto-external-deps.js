@@ -1,10 +1,7 @@
-#!/usr/bin/env node
-
 /**
  * Creates the usual four CTO file for off-line use which are required by the main model.cto file.
  *
- * usage: ./get-cto-external-deps.js OUT_CONTRACT OUT_RUNTIME OUT_MONEY OUT_TIME
- * usageJS: const { createDeps } = require('./get-cto-external-deps.js'); // ...
+ * usageJS: import { createDeps } from ('./get-cto-external-deps.js'); // ...
  */
 
 const CONTRACT = `/*
@@ -426,9 +423,9 @@ concept Period {
 }
 `;
 
-async function createDeps(OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME) {
-  const fs = require("fs");
+import * as fs from "fs";
 
+export async function createDeps(OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME) {
   if (!OUT_CONTRACT || !OUT_RUNTIME || !OUT_MONEY || !OUT_TIME) throw new Error(`InvalidArgs`);
 
   try {
@@ -441,22 +438,4 @@ async function createDeps(OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME) {
     process.exit(1);
   }
   return [OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME];
-}
-
-module.exports = { createDeps }
-
-if (!module.parent) {
-  const OUT_CONTRACT_DEFAULT = `/tmp/cto-contract-${require("crypto").randomUUID().substring(0, 13)}`;
-  const OUT_RUNTIME_DEFAULT = `/tmp/cto-runtime-${require("crypto").randomUUID().substring(0, 13)}`;
-  const OUT_MONEY_DEFAULT = `/tmp/cto-money-${require("crypto").randomUUID().substring(0, 13)}`;
-  const OUT_TIME_DEFAULT = `/tmp/cto-time-${require("crypto").randomUUID().substring(0, 13)}`;
-
-  const args = process.argv.slice(2);
-
-  const OUT_CONTRACT = args.length > 0 ? args[0] : OUT_CONTRACT_DEFAULT;
-  const OUT_RUNTIME = args.length > 1 ? args[1] : OUT_RUNTIME_DEFAULT;
-  const OUT_MONEY = args.length > 2 ? args[2] : OUT_MONEY_DEFAULT;
-  const OUT_TIME = args.length > 3 ? args[3] : OUT_TIME_DEFAULT;
-
-  createDeps(OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME).then(p=>console.log(`CTO deps files saved to paths ${p}`));
 }

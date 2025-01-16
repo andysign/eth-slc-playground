@@ -1,21 +1,16 @@
-#!/usr/bin/env node
-
 /**
  * Generates a HTML file from the template folder provided
  *
- * usage: ./slc-viewer-html.js <IN_PATH_OPT> <OUT_NAME_OPT>
- * usageJS: const { viewerHtml } = require("./slc-viewer-html.js"); // ...
+ * usageJS: import { viewerHtml } from "./slc-viewer-html"; // ...
  */
 
-async function viewerHtml(INPUT_PATH, OUTPUT_NAME) {
-  const fs = require("fs");
-  const path = require("path");
+import * as fs from "fs";
+import * as path from "path";
+import * as Transform from "@accordproject/markdown-transform";
+import { Template, Clause } from "@accordproject/cicero-core";
 
-  const Transform = require("@accordproject/markdown-transform");
-  const { Template, Clause } = require("@accordproject/cicero-core");
-
+export async function viewerHtml(INPUT_PATH, OUTPUT_NAME) {
   const getPath = (n) => n.includes("/") ? n : require("path").join(INPUT_PATH, "./text", n);
-
   const pathFull = getPath(OUTPUT_NAME);
 
   if (!INPUT_PATH || !OUTPUT_NAME) throw new Error(`InvalidArgs`);
@@ -48,15 +43,4 @@ async function viewerHtml(INPUT_PATH, OUTPUT_NAME) {
   }
 
   return pathFull;
-}
-
-module.exports = { viewerHtml }
-
-if (!module.parent) {
-  // Get command-line arguments (or default values if not provided)
-  const args = process.argv.slice(2);
-  const INPUT_PATH = args.length ? args[0] : "./template";
-  const OUTPUT_NAME = args.length > 1 ? args[1] : "sample.html";
-
-  viewerHtml(INPUT_PATH, OUTPUT_NAME).then(console.log);
 }

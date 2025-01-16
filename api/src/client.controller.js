@@ -2,7 +2,7 @@ import { Controller, Dependencies } from "@nestjs/common";
 import { Get, Param, Res } from "@nestjs/common";
 import { ApiTags, ApiOperation, ApiParam, ApiResponse } from "@nestjs/swagger";
 import { BadRequestException } from "@nestjs/common";
-
+import { createReadStream } from "fs";
 import { ClientService } from "./client.service";
 
 const sumGetHtmlById = "Retrieves an HTML file for a given data ID";
@@ -40,7 +40,7 @@ export class ClientController {
   async getDataHtmlById(@Param("id") id, @Res() res) {
     if (id == undefined) throw new BadRequestException("NoIdProvided");
     const p = await this.clientService.getDataHtmlById(id);
-    const f = require("fs").createReadStream(p);
+    const f = createReadStream(p);
     f.pipe(res.set(getHtmlByIdStreamObj));
   }
 }

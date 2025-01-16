@@ -1,21 +1,17 @@
-#!/usr/bin/env node
-
 /**
  * Get the data, read it, get docs link (grammar and CTO), get the actual docs and create the package json
  *
- * usage: ./get-slc-by-data-id.js <ADDRESS> <ID> <[OUT_FOLDER_PATH]> <[PORT]> <[IPFS_PORT]>
- * usageJS: const { getSlcByDataId } = require('./get-slc-by-data-id.js'); // ...
+ * usageJS: import { getSlcByDataId } from "./get-slc-by-data-id"; // ...
  */
 
-async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
-  const fs = require("fs");
+import * as fs from "fs";
+import { getData } from "./get-data-by-id";
+import { linkRemover } from "./data-link-remover";
+import { getDocuments } from "./get-docs-by-id";
+import { getPackageJson } from './get-package-json';
+import { createDeps } from './get-cto-external-deps';
 
-  const { getData } = require("./get-data-by-id.js");
-  const { linkRemover } = require("./data-link-remover.js");
-  const { getDocuments } = require("./get-docs-by-id.js");
-  const { getPackageJson } = require('./get-package-json.js');
-  const { createDeps } = require('./get-cto-external-deps.js');
-
+export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
   const dropEndSlash = (p) => p.endsWith("/") ? p.slice(0, -1) : p;
 
   if (!ADDRESS || ID == undefined || !OUT_FOLDER_PATH || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
@@ -83,26 +79,4 @@ async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT) {
   }
 
   return OUT_FOLDER_PATH;
-}
-
-module.exports = { getSlcByDataId };
-
-if (!module.parent) {
-  const ZERO = `0x${"0".repeat(40)}`;
-
-  const ADDRESS_DEFAULT = ZERO;
-  const ID_DEFAULT = 0;
-  const OUT_FOLDER_PATH_DEFAULT = `/tmp/template-${require("crypto").randomUUID().substring(0, 13)}`;
-  const PORT_DEFAULT = 8545;
-  const IPFS_PORT_DEFAULT = 5001;
-
-  const args = process.argv.slice(2);
-
-  const ADDRESS = args.length > 0 ? args[0] : ADDRESS_DEFAULT;
-  const ID = args.length > 1 ? parseInt(args[1]) : ID_DEFAULT;
-  const OUT_FOLDER_PATH = args.length > 2 ? args[2] : OUT_FOLDER_PATH_DEFAULT;
-  const PORT = args.length > 3 ? parseInt(args[3]) : PORT_DEFAULT;
-  const IPFS_PORT = args.length > 4 ? args[4] : IPFS_PORT_DEFAULT;
-
-  getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT, IPFS_PORT).then(p=>{console.log(`Path ${p}`)});
 }

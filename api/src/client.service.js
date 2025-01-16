@@ -3,9 +3,7 @@ import { ConfigService } from "@nestjs/config";
 import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
 import * as crypto from "crypto";
-
 import { getDataTotalSupply } from "./utils/get-data-supply";
-
 import { getSlcByDataId } from "./utils/get-slc-by-data-id";
 import { viewerHtml } from "./utils/slc-viewer-html";
 

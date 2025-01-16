@@ -1,26 +1,23 @@
-#!/usr/bin/env node
-
 /**
  * Mints a brand new NFT representing the deal data.
  *
- * usage: ./dealdata-mint.js <OPTIONAL_ADDRESS> <[PATH_DATA]> <[PORT]> <[IPFS_PORT]>
- * usageJS: const { mintDealData } = require("./dealdata-mint.js"); // ...
+ * usageJS: import { mintDealData } from "./dealdata-mint"; // ...
  */
 
-async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
-  const { ethers } = require("ethers");
-  const fs = require("fs");
+import { ethers } from "ethers";
+import * as fs from "fs";
+import * as crypto from "crypto";
+import { ipfsAdd } from "./ipfs-add";
+import { ipfsCp } from "./ipfs-cp";
+import { ipfsPin } from "./ipfs-pin";
 
-  const { ipfsAdd } = require("./ipfs-add.js");
-  const { ipfsCp } = require("./ipfs-cp.js");
-  const { ipfsPin } = require("./ipfs-pin.js");
-
+export async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
   const URL = `http://localhost:${PORT}`;
   const NAME = "DealData";
 
   const IPFS_CID_V = 0;
 
-  const PATH_TMP = `/tmp/meta-${require("crypto").randomUUID().substring(0, 13)}.json`;
+  const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   if (!ADDRESS || !PATH_DATA  || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
 
@@ -73,24 +70,4 @@ async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
     console.error("Error minting Data NFT:", error.message);
     process.exit(1); // Exit with a non-zero status code on error
   }
-}
-
-module.exports = { mintDealData }
-
-if (!module.parent) {
-  const ZERO = `0x${"0".repeat(40)}`;
-
-  const ADDRESS_DEFAULT = ZERO;
-  const PATH_DATA_DEFAULT = "../template/data-addressed.json";
-  const PORT_DEFAULT = 8545;
-  const IPFS_PORT_DEFAULT = 5001;
-
-  const args = process.argv.slice(2);
-
-  const ADDRESS = args.length ? args[0] : ADDRESS_DEFAULT;
-  const PATH_DATA = args.length > 1 ? args[1] : PATH_DATA_DEFAULT;
-  const PORT = args.length > 2 ? args[2] : PORT_DEFAULT;
-  const IPFS_PORT = args.length > 3 ? args[3] : IPFS_PORT_DEFAULT;
-
-  mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT).then(id=>console.log(`Data NFT tokenId ${id}`));
 }
