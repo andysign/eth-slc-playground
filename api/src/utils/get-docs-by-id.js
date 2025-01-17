@@ -1,5 +1,5 @@
 /**
- * Get token URI and based on that get grammar and cto.
+ * Get token URI and, based on that, get the grammar and the cto.
  *
  * usageJS: import { getDocuments } from "./get-docs-by-id"; // ...
  */
@@ -29,7 +29,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
   const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
-  
+
   let documentStore, tokenURI, cid;
   try {
     documentStore = await DocumentStore.attach(ADDRESS);
@@ -51,10 +51,9 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
 
   let metaRaw = null, meta = null;
   try {
-    await new Promise(r => setTimeout(r, 200));
     metaRaw = fs.readFileSync(path.resolve(pathMeta), "utf8");
     meta = await JSON.parse(metaRaw);
-    fs.unlinkSync(path.resolve(pathMeta));
+    await fs.promises.unlink(path.resolve(pathMeta), { force: true });
   } catch (error) {
     console.log("ErrorRead:", JSON.stringify(error));
     process.exit(1);
