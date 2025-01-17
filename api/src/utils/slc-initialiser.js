@@ -9,12 +9,12 @@ import { mintDocStore } from './docstore-mint';
 
 export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
   let addressDocStore, addressDealData, id;
-  const docStoreFactory = "DocumentStore";
-  const dealDataFactory = "DealData";
+  const docStoreFactoryName = "DocumentStore";
+  const dealDataFactoryName = "DealData";
 
   try {
-    addressDocStore = await deployFactory(docStoreFactory, PORT);
-    addressDealData = await deployFactory(dealDataFactory, PORT);
+    addressDocStore = await deployFactory(docStoreFactoryName, PORT);
+    addressDealData = await deployFactory(dealDataFactoryName, PORT);
   } catch (error) {
     console.log(`Error while deploying: ${error}`);
     process.exit(1);
