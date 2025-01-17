@@ -25,7 +25,7 @@ export async function ipfsAdd(NAME, CID_VER, PORT) {
     json = await body.json();
     return json?.Hash || "";
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsAddError:", JSON.stringify(error));
     process.exit(1);
   }
 }
@@ -75,7 +75,7 @@ export async function ipfsGet(CID, OUT, PORT) {
     */
 
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsGetError:", JSON.stringify(error));
     process.exit(1);
   }
 
@@ -91,7 +91,7 @@ export async function ipfsCp(CID, PATH, PORT) {
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsCopyError:", JSON.stringify(error));
     process.exit(1);
   }
 
@@ -104,19 +104,35 @@ export async function ipfsCp(CID, PATH, PORT) {
 }
 
 export async function ipfsPin(CID, ALIAS, PORT) {
-  const url = `http://localhost:${PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
-
   if (!CID || !ALIAS || !PORT) throw new Error(`InvalidArgs`);
+
+  const url = `http://localhost:${PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
 
   let res;
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsPinError:", JSON.stringify(error));
     process.exit(1);
   }
 
   if (!res.ok) process.exit(1);
+
+  return CID;
+}
+
+export async function ipfsAddCopyPin(PATH, CID_VER, PORT) {
+  if (!PATH || !CID_VER || !PORT) throw new Error(`InvalidArgs`);
+
+  let CID;
+  try {
+    CID = await ipfsAdd(PATH, CID_VER, PORT);
+    await ipfsCp(CID, `/${CID}`, PORT);
+    await ipfsPin(CID, CID, PORT);
+  } catch (error) {
+    console.log("ipfsAddCopyPinError:", JSON.stringify(error));
+    process.exit(1);
+  }
 
   return CID;
 }
