@@ -10,10 +10,10 @@ import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
 
-export async function getData(ADDRESS, ID, OUT, PORT) {
-  if (!ADDRESS || ID == undefined || !OUT || !PORT) throw new Error(`InvalidArgs`);
+export async function getData(ADDRESS, ID, OUT) {
+  if (!ADDRESS || ID == undefined || !OUT) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DealData";
 

@@ -9,10 +9,10 @@ import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
 
-export async function mintDealData(ADDRESS, PATH_DATA, PORT) {
-  if (!ADDRESS || !PATH_DATA  || !PORT) throw new Error(`InvalidArgs`);
+export async function mintDealData(ADDRESS, PATH_DATA) {
+  if (!ADDRESS || !PATH_DATA) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
   const NAME = "DealData";
   const IPFS_CID_VER = 0;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;

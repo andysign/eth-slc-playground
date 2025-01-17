@@ -11,10 +11,10 @@ import { getDocuments } from "./get-docs-by-id";
 import { getPackageJson } from './get-package-json';
 import { createDeps } from './get-cto-external-deps';
 
-export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT) {
+export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
   const dropEndSlash = (p) => p.endsWith("/") ? p.slice(0, -1) : p;
 
-  if (!ADDRESS || ID == undefined || !OUT_FOLDER_PATH || !PORT) throw new Error(`InvalidArgs`);
+  if (!ADDRESS || ID == undefined || !OUT_FOLDER_PATH) throw new Error(`InvalidArgs`);
 
   if (!fs.existsSync(OUT_FOLDER_PATH)) fs.mkdirSync(OUT_FOLDER_PATH, { recursive: true });
 
@@ -23,7 +23,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT) {
   let ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath;
   try {
     dataAddressedPath = `${dropEndSlash(OUT_FOLDER_PATH)}/data-addressed.json`;
-    await getData(ADDRESS, ID, dataAddressedPath, PORT);
+    await getData(ADDRESS, ID, dataAddressedPath);
   } catch (error) {
     console.log(`Error executing getData.`);
     process.exit(1);
@@ -49,7 +49,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH, PORT) {
   ctoPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/model.cto`;
   try {
     const [ addr, id ] = link.split("/");
-    await getDocuments(addr, id, grammarPath, ctoPath, PORT);
+    await getDocuments(addr, id, grammarPath, ctoPath);
   } catch (error) {
     console.log(`Error executing getDocuments.`);
     process.exit(1);

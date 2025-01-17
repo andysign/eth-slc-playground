@@ -10,10 +10,10 @@ import * as path from "path";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
 
-export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT) {
-  if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO || !PORT) throw new Error(`InvalidArgs`);
+export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
+  if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DocumentStore";
 

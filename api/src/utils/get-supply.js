@@ -6,10 +6,10 @@
 
 import { ethers } from "ethers";
 
-export async function getSupply(NAME, ADDRESS, PORT) {
-  const URL = `http://localhost:${PORT}`;
+export async function getSupply(NAME, ADDRESS) {
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
 
-  if (!NAME || !ADDRESS || !PORT) throw new Error(`InvalidArgs`);
+  if (!NAME || !ADDRESS) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {

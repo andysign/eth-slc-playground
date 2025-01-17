@@ -13,7 +13,6 @@ import { getSlcByDataId } from "./utils/get-slc-by-data-id";
 import { viewerHtml } from "./utils/slc-viewer-html";
 
 const ZERO = `0x${"0".repeat(40)}`;
-const PORT = 8545;
 
 @Injectable()
 export class CompanyService {
@@ -42,7 +41,7 @@ export class CompanyService {
     }
     let r;
     try {
-      r = await mintDealData(dataAddress, pathDataOut, PORT);
+      r = await mintDealData(dataAddress, pathDataOut);
     } catch (error) {
       throw new InternalServerErrorException(error);
     }
@@ -54,7 +53,7 @@ export class CompanyService {
     const factoryName = "DocumentStore";
     let supply;
     try {
-      supply = await getSupply(factoryName, addressData, PORT);
+      supply = await getSupply(factoryName, addressData);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
@@ -69,7 +68,7 @@ export class CompanyService {
     const factoryName = "DealData";
     let supply;
     try {
-      supply = await getSupply(factoryName, addressData, PORT);
+      supply = await getSupply(factoryName, addressData);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
@@ -91,7 +90,7 @@ export class CompanyService {
     const htmlFileName = "sample.html";
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
     try {
-      await getSlcByDataId(addressData, id, pathSlcOut, PORT);
+      await getSlcByDataId(addressData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(error);
