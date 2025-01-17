@@ -77,10 +77,10 @@ export class AdminService {
 
   async getDocsTokenIds() {
     const address = this.getAddressDocs();
-    const factory = "DocumentStore";
+    const factoryName = "DocumentStore";
     let supply;
     try {
-      supply = await getSupply(factory, address, PORT);
+      supply = await getSupply(factoryName, address, PORT);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }

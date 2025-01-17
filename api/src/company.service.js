@@ -52,10 +52,10 @@ export class CompanyService {
 
   async getDocsTokenIds() {
     const addressData = this.addressDocumentStore;
-    const factory = "DocumentStore";
+    const factoryName = "DocumentStore";
     let supply;
     try {
-      supply = await getSupply(factory, addressData, PORT);
+      supply = await getSupply(factoryName, addressData, PORT);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
@@ -67,10 +67,10 @@ export class CompanyService {
 
   async getDataTokenIds() {
     const addressData = this.addressDealData;
-    const factory = "DealData";
+    const factoryName = "DealData";
     let supply;
     try {
-      supply = await getSupply(factory, addressData, PORT);
+      supply = await getSupply(factoryName, addressData, PORT);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
