@@ -12,13 +12,13 @@ import * as fetch from "node-fetch";
 import * as fs from "fs";
 import * as tar from "tar";
 
-export async function ipfsAdd(NAME, CID_VER) {
-  if (!NAME || CID_VER == undefined) throw new Error(`InvalidArgs`);
+export async function ipfsAdd(NAME) {
+  if (!NAME) throw new Error(`InvalidArgs`);
 
   const form = new FormData();
   form.append("file", fs.createReadStream(NAME));
 
-  const url = `http://localhost:${process.env.IPFS_PORT}/api/v0/add?cid-version=${CID_VER}&pin=false`;
+  const url = `http://localhost:${process.env.IPFS_PORT}/api/v0/add?cid-version=${process.env.CID_VERSION}&pin=false`;
 
   let body, json;
   try {
@@ -122,12 +122,12 @@ export async function ipfsPin(CID, ALIAS) {
   return CID;
 }
 
-export async function ipfsAddCopyPin(PATH, CID_VER) {
-  if (!PATH || CID_VER == undefined) throw new Error(`InvalidArgs`);
+export async function ipfsAddCopyPin(PATH) {
+  if (!PATH) throw new Error(`InvalidArgs`);
 
   let CID;
   try {
-    CID = await ipfsAdd(PATH, CID_VER);
+    CID = await ipfsAdd(PATH);
     await ipfsCp(CID, `/${CID}`);
     await ipfsPin(CID, CID);
   } catch (error) {
