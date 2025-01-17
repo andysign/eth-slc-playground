@@ -1,9 +1,10 @@
 /**
  * Ipfs utilities
  *
- * usageJS: import * as ipfs from "./ipfs-utils"; 
- * or import { name_of_function } from "./ipfs-utils";
- * 
+ * usageJS: import * as ipfsUtils from "./ipfs-utils";
+ * OR
+ * import { ipfsAdd, ipfsGet, ipfsCp, ipfsPin, ipfsAddCopyPin } from "./ipfs-utils";
+ *
  */
 
 import { default as FormData } from "form-data";
