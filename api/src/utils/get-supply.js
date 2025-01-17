@@ -36,7 +36,7 @@ export async function getSupply(NAME, ADDRESS, PORT) {
     const totalSupply = await itemsFactory.totalSupply();
     return totalSupply;
   } catch (error) {
-    console.log("Error:", JSON.stringify(error));
+    console.log("Error:"+NAME, JSON.stringify(error));
     process.exit(1);
   }
 }
