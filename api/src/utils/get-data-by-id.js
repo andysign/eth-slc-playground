@@ -1,6 +1,6 @@
 /**
  * Get token URI and based on it get the data.json.
- * 
+ *
  * usageJS: import { getData } from "./get-data-by-id"; // ...
  */
 
@@ -30,7 +30,7 @@ export async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
   const Data = new ethers.ContractFactory(abi, bytecode, signer);
-  
+
   let data, tokenURI, cid;
   try {
     data = await Data.attach(ADDRESS);
@@ -43,10 +43,8 @@ export async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
 
   let metaRaw = null, meta = null, file_url = null;
   try {
-    await new Promise(r => setTimeout(r, 200));
     await ipfsGet(cid, PATH_TMP, IPFS_PORT);
-    await new Promise(r => setTimeout(r, 200));
-    metaRaw = fs.readFileSync(path.resolve(PATH_TMP), "utf8");
+    metaRaw = await fs.promises.readFile(path.resolve(PATH_TMP), "utf8");
     meta = await JSON.parse(metaRaw);
     file_url = meta?.file_url;
     if (!file_url) {
@@ -54,16 +52,16 @@ export async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
       process.exit(1)
     }
     cid = file_url;
-    fs.unlinkSync(PATH_TMP);
+    await fs.promises.unlink(PATH_TMP, { force: true });
   } catch (error) {
     console.log("ErrorIpfsGetMeta:", JSON.stringify(error));
     process.exit(1);
   }
 
   try {
-    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    await fs.promises.mkdir(path.dirname(OUT), { recursive: true });
     await ipfsGet(cid, OUT, IPFS_PORT);
-    metaRaw = fs.readFileSync(path.resolve(OUT), "utf8");
+    metaRaw = await fs.promises.readFile(path.resolve(OUT), "utf8");
   } catch (error) {
     console.log("ErrorIpfsGetData:", JSON.stringify(error));
     process.exit(1);

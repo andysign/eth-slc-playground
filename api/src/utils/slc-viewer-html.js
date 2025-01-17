@@ -22,21 +22,23 @@ export async function viewerHtml(INPUT_PATH, OUTPUT_NAME) {
     "model/@models.accordproject.org.money@0.2.0.cto",
     "model/@models.accordproject.org.time@0.2.0.cto",
   ];
-  for await (const f of l) if (!fs.existsSync(path.join(INPUT_PATH, f))) {
-    console.error(`File not found: ${f}`);
-    process.exit(1);
+  for await (const f of l) {
+    if ((await fs.promises.access(path.join(INPUT_PATH, f)) !== undefined)) {
+      console.error(`File not found: ${f}`);
+      process.exit(1);
+    }
   }
 
   const template = await Template.fromDirectory(INPUT_PATH);
   const clause = new Clause(template);
 
-  const dataStr = fs.readFileSync(path.join(INPUT_PATH, "data.json"));
+  const dataStr = await fs.promises.readFile(path.join(INPUT_PATH, "data.json"));
   clause.setData(await JSON.parse(dataStr.toString())); // console.log( { data } );
 
   const html = await Transform.transform(clause.draft(), "markdown", ["html"]);
 
   try {
-    fs.writeFileSync(pathFull, html);
+    await fs.promises.writeFile(pathFull, html);
   } catch (error) {
     console.error(error);
     process.exit(1);
