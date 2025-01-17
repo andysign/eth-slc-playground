@@ -24,16 +24,16 @@ export async function getSupply(NAME, ADDRESS, PORT) {
   const signer = await provider.getSigner();
   const factory = new ethers.ContractFactory(abi, bytecode, signer);
   
-  let ethFactory;
+  let itemsFactory;
   try {
-    ethFactory = await factory.attach(ADDRESS);
+    itemsFactory = await factory.attach(ADDRESS);
   } catch (error) {
     console.log("Error:", error);
     process.exit(1);
   }
 
   try {
-    const totalSupply = await ethFactory.totalSupply();
+    const totalSupply = await itemsFactory.totalSupply();
     return totalSupply;
   } catch (error) {
     console.log("Error:", JSON.stringify(error));
