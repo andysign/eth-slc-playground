@@ -4,10 +4,11 @@
  * usageJS: import { mintDealData } from "./dealdata-mint"; // ...
  */
 
-import { ethers } from "ethers";
+import { safeMint } from "ethers";
 import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
+import { attachFactory } from "./factory-utils";
 
 export async function mintDealData(ADDRESS, PATH_DATA) {
   if (!ADDRESS || !PATH_DATA) throw new Error(`InvalidArgs`);
@@ -28,22 +29,9 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
   fs.writeFileSync(PATH_TMP, JSON.stringify(metadata, "", "  "));
 
   cid = await ipfsAddCopyPin(PATH_TMP);
-
-  let artifact = null;
+  
   try {
-    artifact = await import(`../assets/${NAME}.json`);
-  } catch (error) {
-    console.error("Error reading contract artifact:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
-  }
-  const { abi, bytecode } = artifact;
-
-  const provider = new ethers.JsonRpcProvider(URL);
-  const signer = await provider.getSigner();
-  try {
-    const DealData = new ethers.ContractFactory(abi, bytecode, signer);
-    const dealData = await DealData.attach(ADDRESS);
-
+    const dealData = await attachFactory(NAME, ADDRESS);
     const tx = await dealData.safeMint(signer.address, cid);
     const receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;

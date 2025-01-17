@@ -9,6 +9,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
+import { attachFactory } from "./factory-utils";
 
 export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO) throw new Error(`InvalidArgs`);
@@ -17,22 +18,9 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DocumentStore";
 
-  let artifact = null;
-  try {
-    artifact = await import(`../assets/${NAME}.json`);
-  } catch (error) {
-    console.error("Error reading contract artifact:", error.message);
-    process.exit(1);
-  }
-
-  const { abi, bytecode } = artifact;
-  const provider = new ethers.JsonRpcProvider(URL);
-  const signer = await provider.getSigner();
-  const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
-
   let documentStore, tokenURI, cid;
   try {
-    documentStore = await DocumentStore.attach(ADDRESS);
+    documentStore = await attachFactory(NAME, ADDRESS);
     tokenURI = await documentStore.tokenURI(ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {

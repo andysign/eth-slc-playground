@@ -4,10 +4,11 @@
  * usageJS: import { mintDocStore } from "./docstore-mint"; // ...
  */
 
-import { ethers } from "ethers";
+import { safeMint } from "ethers";
 import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
+import { attachFactory } from "./factory-utils";
 
 export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   if (!ADDRESS || !PATH_GRAMMAR || !PATH_CTO) throw new Error(`InvalidArgs`);
@@ -35,22 +36,8 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   cid = await ipfsAddCopyPin(PATH_TMP);
   fs.unlinkSync(PATH_TMP);
 
-  let artifact = null;
   try {
-    artifact = await import(`../assets/${NAME}.json`);
-  } catch (error) {
-    console.error("Error reading contract artifact:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
-  }
-  const { abi, bytecode } = artifact;
-
-  const provider = new ethers.JsonRpcProvider(URL);
-  const signer = await provider.getSigner();
-
-  try {
-    const DOCS = new ethers.ContractFactory(abi, bytecode, signer);
-    const contractDocs = await DOCS.attach(ADDRESS);
-
+    const contractDocs = await attachFactory(NAME, ADDRESS);
     const tx = await contractDocs.safeMint(signer.address, cid);
     const receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
