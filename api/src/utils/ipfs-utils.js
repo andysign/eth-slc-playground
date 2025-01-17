@@ -25,7 +25,7 @@ export async function ipfsAdd(NAME, CID_VER, PORT) {
     json = await body.json();
     return json?.Hash || "";
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsAddError:", JSON.stringify(error));
     process.exit(1);
   }
 }
@@ -75,7 +75,7 @@ export async function ipfsGet(CID, OUT, PORT) {
     */
 
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsGetError:", JSON.stringify(error));
     process.exit(1);
   }
 
@@ -91,7 +91,7 @@ export async function ipfsCp(CID, PATH, PORT) {
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsCopyError:", JSON.stringify(error));
     process.exit(1);
   }
 
@@ -112,7 +112,7 @@ export async function ipfsPin(CID, ALIAS, PORT) {
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsPinError:", JSON.stringify(error));
     process.exit(1);
   }
 
@@ -130,7 +130,7 @@ export async function ipfsAddCopyPin(PATH, CID_VER, PORT) {
     await ipfsCp(CID, `/${CID}`, PORT);
     await ipfsPin(CID, CID, PORT);
   } catch (error) {
-    console.log(JSON.stringify(error));
+    console.log("ipfsAddCopyPinError:", JSON.stringify(error));
     process.exit(1);
   }
 
