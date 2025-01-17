@@ -10,13 +10,12 @@ import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
 
-export async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
+export async function getData(ADDRESS, ID, OUT, PORT) {
+  if (!ADDRESS || ID == undefined || !OUT || !PORT) throw new Error(`InvalidArgs`);
+
   const URL = `http://localhost:${PORT}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
-
   const NAME = "DealData";
-
-  if (!ADDRESS || ID == undefined || !OUT || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
@@ -43,7 +42,7 @@ export async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
 
   let metaRaw = null, meta = null, file_url = null;
   try {
-    await ipfsGet(cid, PATH_TMP, IPFS_PORT);
+    await ipfsGet(cid, PATH_TMP);
     metaRaw = await fs.promises.readFile(path.resolve(PATH_TMP), "utf8");
     meta = await JSON.parse(metaRaw);
     file_url = meta?.file_url;
@@ -60,7 +59,7 @@ export async function getData(ADDRESS, ID, OUT, PORT, IPFS_PORT) {
 
   try {
     await fs.promises.mkdir(path.dirname(OUT), { recursive: true });
-    await ipfsGet(cid, OUT, IPFS_PORT);
+    await ipfsGet(cid, OUT);
     metaRaw = await fs.promises.readFile(path.resolve(OUT), "utf8");
   } catch (error) {
     console.log("ErrorIpfsGetData:", JSON.stringify(error));

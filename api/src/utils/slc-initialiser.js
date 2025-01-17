@@ -7,7 +7,7 @@
 import { deployFactory } from './deploy-factory';
 import { mintDocStore } from './docstore-mint';
 
-export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
+export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT) {
   let addressDocStore, addressDealData, id;
   const docStoreFactoryName = "DocumentStore";
   const dealDataFactoryName = "DealData";
@@ -21,7 +21,7 @@ export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_
   }
 
   try {
-    id = await mintDocStore(addressDocStore, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT);
+    id = await mintDocStore(addressDocStore, PATH_GRAMMAR, PATH_CTO, PORT);
   } catch (error) {
     console.log(`Error minting: ${error}`);
     process.exit(1);

@@ -9,7 +9,6 @@ import { viewerHtml } from "./utils/slc-viewer-html";
 
 const ZERO = `0x${"0".repeat(40)}`;
 const PORT = 8545;
-const IPFS_PORT = 5001;
 
 @Injectable()
 export class ClientService {
@@ -52,7 +51,7 @@ export class ClientService {
     const htmlFileName = "sample.html";
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
     try {
-      await getSlcByDataId(addressData, id, pathSlcOut, PORT, IPFS_PORT);
+      await getSlcByDataId(addressData, id, pathSlcOut, PORT);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(error);

@@ -11,13 +11,13 @@ import * as fetch from "node-fetch";
 import * as fs from "fs";
 import * as tar from "tar";
 
-export async function ipfsAdd(NAME, CID_VER, PORT) {
-  if (!NAME || CID_VER == undefined || !PORT) throw new Error(`InvalidArgs`);
+export async function ipfsAdd(NAME, CID_VER) {
+  if (!NAME || CID_VER == undefined) throw new Error(`InvalidArgs`);
 
   const form = new FormData();
   form.append("file", fs.createReadStream(NAME));
 
-  const url = `http://localhost:${PORT}/api/v0/add?cid-version=${CID_VER}&pin=false`;
+  const url = `http://localhost:${IPFS_PORT}/api/v0/add?cid-version=${CID_VER}&pin=false`;
 
   let body, json;
   try {
@@ -30,10 +30,10 @@ export async function ipfsAdd(NAME, CID_VER, PORT) {
   }
 }
 
-export async function ipfsGet(CID, OUT, PORT) {
-  if (!CID || !OUT || !PORT) throw new Error(`InvalidArgs`);
+export async function ipfsGet(CID, OUT) {
+  if (!CID || !OUT) throw new Error(`InvalidArgs`);
 
-  const url = `http://localhost:${PORT}/api/v0/get?arg=${CID}`;
+  const url = `http://localhost:${IPFS_PORT}/api/v0/get?arg=${CID}`;
   const PATH_TAR_TMP = `/tmp/tar-${crypto.randomUUID().substring(0, 13)}`;
 
   let response, bfr;
@@ -82,10 +82,10 @@ export async function ipfsGet(CID, OUT, PORT) {
   return OUT;
 }
 
-export async function ipfsCp(CID, PATH, PORT) {
-  if (!CID || !PATH || !PORT) throw new Error(`InvalidArgs`);
+export async function ipfsCp(CID, PATH) {
+  if (!CID || !PATH) throw new Error(`InvalidArgs`);
 
-  const url = `http://localhost:${PORT}/api/v0/files/cp?arg=/ipfs/${CID}&arg=${PATH}`;
+  const url = `http://localhost:${IPFS_PORT}/api/v0/files/cp?arg=/ipfs/${CID}&arg=${PATH}`;
 
   let res;
   try {
@@ -103,10 +103,10 @@ export async function ipfsCp(CID, PATH, PORT) {
   return PATH;
 }
 
-export async function ipfsPin(CID, ALIAS, PORT) {
-  if (!CID || !ALIAS || !PORT) throw new Error(`InvalidArgs`);
+export async function ipfsPin(CID, ALIAS) {
+  if (!CID || !ALIAS) throw new Error(`InvalidArgs`);
 
-  const url = `http://localhost:${PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
+  const url = `http://localhost:${IPFS_PORT}/api/v0/pin/add?arg=${CID}&name=${ALIAS}&recursive=false`;
 
   let res;
   try {
@@ -121,14 +121,14 @@ export async function ipfsPin(CID, ALIAS, PORT) {
   return CID;
 }
 
-export async function ipfsAddCopyPin(PATH, CID_VER, PORT) {
-  if (!PATH || !CID_VER || !PORT) throw new Error(`InvalidArgs`);
+export async function ipfsAddCopyPin(PATH, CID_VER) {
+  if (!PATH || !CID_VER) throw new Error(`InvalidArgs`);
 
   let CID;
   try {
-    CID = await ipfsAdd(PATH, CID_VER, PORT);
-    await ipfsCp(CID, `/${CID}`, PORT);
-    await ipfsPin(CID, CID, PORT);
+    CID = await ipfsAdd(PATH, CID_VER);
+    await ipfsCp(CID, `/${CID}`);
+    await ipfsPin(CID, CID);
   } catch (error) {
     console.log("ipfsAddCopyPinError:", JSON.stringify(error));
     process.exit(1);
