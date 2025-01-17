@@ -122,7 +122,7 @@ export async function ipfsPin(CID, ALIAS) {
 }
 
 export async function ipfsAddCopyPin(PATH, CID_VER) {
-  if (!PATH || !CID_VER) throw new Error(`InvalidArgs`);
+  if (!PATH || CID_VER == undefined) throw new Error(`InvalidArgs`);
 
   let CID;
   try {
