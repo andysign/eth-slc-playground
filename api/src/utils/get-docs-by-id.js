@@ -42,8 +42,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
 
   let pathMeta = null;
   try {
-    await new Promise(r => setTimeout(r, 200));
-    pathMeta = await ipfsGet(cid, PATH_TMP);
+    pathMeta = await ipfsGet(cid, PATH_TMP, IPFS_PORT);
   } catch (error) {
     console.log("ErrorIpfsGetMetadata:", JSON.stringify(error));
     process.exit(1);
@@ -53,6 +52,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   try {
     metaRaw = fs.readFileSync(path.resolve(pathMeta), "utf8");
     meta = await JSON.parse(metaRaw);
+    await fs.promises.unlink(path.resolve(pathMeta), { force: true });
     await fs.promises.unlink(path.resolve(pathMeta), { force: true });
   } catch (error) {
     console.log("ErrorRead:", JSON.stringify(error));
@@ -67,11 +67,11 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   let pathGrammar, pathCto;
   try {
     cid = grammar_tem_md;
-    fs.mkdirSync(path.dirname(OUT_GRAMMAR), { recursive: true });
-    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR);
+    await fs.promises.mkdir(path.dirname(OUT_GRAMMAR), { recursive: true });
+    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR, IPFS_PORT);
     cid  = model_cto;
-    fs.mkdirSync(path.dirname(OUT_CTO), { recursive: true });
-    pathCto  = await ipfsGet(cid, OUT_CTO);
+    await fs.promises.mkdir(path.dirname(OUT_CTO), { recursive: true });
+    pathCto  = await ipfsGet(cid, OUT_CTO, IPFS_PORT);
   } catch (error) {
     console.log("ErrorIpfsGetDoc:", JSON.stringify(error));
     process.exit(1);
