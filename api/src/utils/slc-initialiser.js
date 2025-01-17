@@ -23,7 +23,7 @@ export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_
   try {
     id = await mintDocStore(addressDocStore, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT);
   } catch (error) {
-    console.log(`Error minting: ${error}`);
+    console.log(`Error minting document: ${error}`);
     process.exit(1);
   }
 

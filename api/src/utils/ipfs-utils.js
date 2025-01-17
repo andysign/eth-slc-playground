@@ -123,7 +123,7 @@ export async function ipfsPin(CID, ALIAS, PORT) {
 }
 
 export async function ipfsAddCopyPin(PATH, CID_VER, PORT) {
-  if (!PATH || !CID_VER || !PORT) throw new Error(`InvalidArgs`);
+  if (!PATH || CID_VER == undefined || !PORT) throw new Error(`InvalidArgs`);
 
   let CID;
   try {
