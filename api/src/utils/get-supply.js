@@ -22,11 +22,11 @@ export async function getSupply(NAME, ADDRESS, PORT) {
   const { abi, bytecode } = artifact;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
-  const factory = new ethers.ContractFactory(abi, bytecode, signer);
+  const FactoryName = new ethers.ContractFactory(abi, bytecode, signer);
   
   let itemsFactory;
   try {
-    itemsFactory = await factory.attach(ADDRESS);
+    itemsFactory = await FactoryName.attach(ADDRESS);
   } catch (error) {
     console.log("Error:", error);
     process.exit(1);
