@@ -4,7 +4,7 @@ import { InternalServerErrorException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import * as fs from "fs";
 import { dataAndDocsInitialiser } from "./utils/slc-initialiser";
-import { getDocsTotalSupply } from "./utils/get-docs-supply";
+import { getSupply } from "./utils/get-supply";
 
 const ZERO = `0x${"0".repeat(40)}`;
 const PORT = 8545;
@@ -77,9 +77,10 @@ export class AdminService {
 
   async getDocsTokenIds() {
     const address = this.getAddressDocs();
+    const factoryName = "DocumentStore";
     let supply;
     try {
-      supply = await getDocsTotalSupply(address, PORT);
+      supply = await getSupply(factoryName, address, PORT);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }

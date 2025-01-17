@@ -4,8 +4,7 @@ import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
 import * as crypto from "crypto";
 
-import { getDocsTotalSupply } from "./utils/get-docs-supply";
-import { getDataTotalSupply } from "./utils/get-data-supply";
+import { getSupply } from "./utils/get-supply";
 
 import { linkData } from "./utils/data-to-docs-linker";
 import { mintDealData } from "./utils/dealdata-mint";
@@ -53,9 +52,10 @@ export class CompanyService {
 
   async getDocsTokenIds() {
     const addressData = this.addressDocumentStore;
+    const factoryName = "DocumentStore";
     let supply;
     try {
-      supply = await getDocsTotalSupply(addressData, PORT);
+      supply = await getSupply(factoryName, addressData, PORT);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
@@ -67,9 +67,10 @@ export class CompanyService {
 
   async getDataTokenIds() {
     const addressData = this.addressDealData;
+    const factoryName = "DealData";
     let supply;
     try {
-      supply = await getDataTotalSupply(addressData, PORT);
+      supply = await getSupply(factoryName, addressData, PORT);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
