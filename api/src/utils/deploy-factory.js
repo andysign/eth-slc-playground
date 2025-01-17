@@ -25,10 +25,10 @@ export async function deployFactory(NAME, PORT) {
   const signer = await provider.getSigner();
 
   // Create a contract factory to then deploy the contract and wait
-  const factory = new ethers.ContractFactory(abi, bytecode, signer);
+  const FactoryName = new ethers.ContractFactory(abi, bytecode, signer);
   let factoryName;
   try {
-    factoryName = await factory.deploy();
+    factoryName = await FactoryName.deploy();
   } catch (error) {
     console.error("Error deploying", NAME, "NFT factory contract ", error.message);
     process.exit(1); // Exit with a non-zero status code on error
