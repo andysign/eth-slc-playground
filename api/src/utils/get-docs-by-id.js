@@ -53,7 +53,6 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
     metaRaw = fs.readFileSync(path.resolve(pathMeta), "utf8");
     meta = await JSON.parse(metaRaw);
     await fs.promises.unlink(path.resolve(pathMeta), { force: true });
-    await fs.promises.unlink(path.resolve(pathMeta), { force: true });
   } catch (error) {
     console.log("ErrorRead:", JSON.stringify(error));
     process.exit(1);
@@ -68,10 +67,10 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   try {
     cid = grammar_tem_md;
     await fs.promises.mkdir(path.dirname(OUT_GRAMMAR), { recursive: true });
-    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR, IPFS_PORT);
+    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR);
     cid  = model_cto;
     await fs.promises.mkdir(path.dirname(OUT_CTO), { recursive: true });
-    pathCto  = await ipfsGet(cid, OUT_CTO, IPFS_PORT);
+    pathCto  = await ipfsGet(cid, OUT_CTO);
   } catch (error) {
     console.log("ErrorIpfsGetDoc:", JSON.stringify(error));
     process.exit(1);
