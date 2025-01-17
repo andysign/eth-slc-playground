@@ -114,7 +114,7 @@ export class CompanyController {
   @ApiResponse({ status: 500, description: "InternalServerError" })
   @UseInterceptors(FileInterceptor("file"))
   async postDealData(@UploadedFile() file, @Body() body) {
-    const par = JSON.parse(body?.params);
+    const par = await JSON.parse(body?.params);
     if (!file) throw new BadRequestException("NoFileUploaded");
     if (!par) throw new BadRequestException("NoParams");
     if (!par?.docAddress || par?.docTokenId == undefined || !par?.dataAddress) {
