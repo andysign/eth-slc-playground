@@ -4,7 +4,7 @@ import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
 import * as crypto from "crypto";
 
-import { getSupply } from "./utils/get-supply";
+import { getSupply } from "./utils/factory-utils";
 
 import { linkData } from "./utils/data-to-docs-linker";
 import { mintDealData } from "./utils/dealdata-mint";

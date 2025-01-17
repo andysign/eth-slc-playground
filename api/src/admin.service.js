@@ -4,7 +4,7 @@ import { InternalServerErrorException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import * as fs from "fs";
 import { dataAndDocsInitialiser } from "./utils/slc-initialiser";
-import { getSupply } from "./utils/get-supply";
+import { getSupply } from "./utils/factory-utils";
 
 const ZERO = `0x${"0".repeat(40)}`;
 
