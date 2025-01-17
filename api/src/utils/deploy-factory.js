@@ -1,16 +1,13 @@
 /**
- * Deploy deal data NFT factory contract to a local blockchain network
+ * Deploy a factory as a non-transferable NFT contract to a local blockchain network
  *
- * usageJS: import { deployDealData } from "./dealdata-deployer"; // ...
+ * usageJS: import { deployFactory } from "./deploy-factory"; // ...
  */
 
 import { ethers } from "ethers";
 
-export async function deployDealData(PORT) {
-  const URL = `http://localhost:${PORT}`;
-  const NAME = "DealData";
-
-  if (!PORT) throw new Error(`InvalidArgs`);
+export async function deployFactory(NAME, PORT) {
+  if (!NAME || !PORT) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
@@ -23,19 +20,21 @@ export async function deployDealData(PORT) {
   const { abi, bytecode } = artifact;
 
   // Set up the provider and signer for deployment
+  const URL = `http://localhost:${PORT}`;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
 
   // Create a contract factory to then deploy the contract and wait
-  const DealData = new ethers.ContractFactory(abi, bytecode, signer);
-  let dealData;
+  const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+  let itemStore;
   try {
-    dealData = await DealData.deploy();
+    itemStore = await itemStoreFactory.deploy();
   } catch (error) {
-    console.error("Error deploying deal data NFT factory contract.", error.message);
+    console.error("Error deploying", NAME, "NFT factory contract ", error.message);
     process.exit(1); // Exit with a non-zero status code on error
   }
-  await dealData.waitForDeployment();
+  await itemStore.waitForDeployment();
 
-  return dealData.target;
+  return itemStore.target;
 }
+

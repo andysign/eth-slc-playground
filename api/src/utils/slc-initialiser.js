@@ -4,16 +4,17 @@
  * usageJS: import { dataAndDocsInitialiser } from "./slc-initialiser"; // ...
  */
 
-import { deployDocStore } from './docstore-deployer';
-import { deployDealData } from './dealdata-deployer';
+import { deployFactory } from './deploy-factory';
 import { mintDocStore } from './docstore-mint';
 
 export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
   let addressDocStore, addressDealData, id;
+  const docStoreFactoryName = "DocumentStore";
+  const dealDataFactoryName = "DealData";
 
   try {
-    addressDocStore = await deployDocStore(PORT);
-    addressDealData = await deployDealData(PORT);
+    addressDocStore = await deployFactory(docStoreFactoryName, PORT);
+    addressDealData = await deployFactory(dealDataFactoryName, PORT);
   } catch (error) {
     console.log(`Error while deploying: ${error}`);
     process.exit(1);
