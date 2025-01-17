@@ -42,7 +42,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
 
   let pathMeta = null;
   try {
-    pathMeta = await ipfsGet(cid, PATH_TMP, IPFS_PORT);
+    pathMeta = await ipfsGet(cid, PATH_TMP);
   } catch (error) {
     console.log("ErrorIpfsGetMetadata:", JSON.stringify(error));
     process.exit(1);
