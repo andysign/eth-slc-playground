@@ -7,7 +7,7 @@
 import { ethers } from "ethers";
 
 export async function getSupply(NAME, ADDRESS) {
-  const URL = `http://localhost:${process.env.NODE_PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT || 8545}`;
 
   if (!NAME || !ADDRESS) throw new Error(`InvalidArgs`);
 

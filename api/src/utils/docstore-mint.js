@@ -12,7 +12,7 @@ import { ipfsAddCopyPin } from "./ipfs-utils";
 export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   if (!ADDRESS || !PATH_GRAMMAR || !PATH_CTO) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${process.env.NODE_PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT || 8545}`;
   const NAME = "DocumentStore";
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 

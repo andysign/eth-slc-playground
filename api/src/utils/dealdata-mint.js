@@ -12,7 +12,7 @@ import { ipfsAddCopyPin } from "./ipfs-utils";
 export async function mintDealData(ADDRESS, PATH_DATA) {
   if (!ADDRESS || !PATH_DATA) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${process.env.NODE_PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT || 8545}`;
   const NAME = "DealData";
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 

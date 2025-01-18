@@ -20,7 +20,7 @@ export async function deployFactory(NAME) {
   const { abi, bytecode } = artifact;
 
   // Set up the provider and signer for deployment
-  const URL = `http://localhost:${process.env.NODE_PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT || 8545}`;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
 
