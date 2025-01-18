@@ -5,13 +5,14 @@
  */
 
 import { ethers } from "ethers";
+import * as fs from "fs";
 
-export async function loadFactory(NAME) {
-  if (!NAME) throw new Error(`InvalidArgs`);
+export async function loadFactory(target) {
+  if (!target) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
-    artifact = await import(`../assets/${NAME}.json`);
+    artifact = await JSON.parse(fs.readFileSync(`./src/assets/${target}.json`,"utf8"));
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
     process.exit(1); // Exit with a non-zero status code on error
@@ -24,21 +25,17 @@ export async function loadFactory(NAME) {
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
 
-  // Create a contract factory
-  const factory = new ethers.ContractFactory(abi, bytecode, signer);
-
-  return factory;
+  return { abi, bytecode, signer};
 }
 
 export async function deployFactory(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
 
-  const itemStoreFactory = loadFactory(NAME);
+  const { abi, bytecode, signer } = await loadFactory(NAME);
   
-  // Deploy the contract factory and wait for success
-  let itemStore;
   try {
-    itemStore = await itemStoreFactory.deploy();
+    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+    const itemStore = await itemStoreFactory.deploy();
     await itemStore.waitForDeployment();
     return itemStore.target;
   } catch (error) {
@@ -47,26 +44,15 @@ export async function deployFactory(NAME) {
   }
 }
 
-export async function attachFactory(NAME, ADDRESS){
-  if (!NAME || !ADDRESS) throw new Error(`InvalidArgs`);
-  let factory;
-  try {
-    factory = await loadFactory(NAME);
-    return await factory.attach(ADDRESS);
-  } catch (error) {
-    console.error("Error attaching", NAME, "NFT factory contract ", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
-  }
-}
-
 export async function getSupply(NAME, ADDRESS) {
   if (!NAME || !ADDRESS) throw new Error(`InvalidArgs`);
 
-  const factory = await attachFactory(NAME, ADDRESS);
+  const { abi, bytecode, signer } = await loadFactory(NAME);
 
+  
   try {
-    const totalSupply = await factory.totalSupply();
-    return totalSupply;
+    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+    return await itemStoreFactory.attach(ADDRESS).totalSupply();
   } catch (error) {
     console.log(`Error ${NAME}:`, JSON.stringify(error));
     process.exit(1);
