@@ -14,7 +14,6 @@ import { ipfsGet } from "./ipfs-utils";
 export async function getData(ADDRESS, ID, OUT) {
   if (!ADDRESS || ID == undefined || !OUT) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${process.env.NODE_PORT || 8545}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DealData";
 
@@ -24,7 +23,9 @@ export async function getData(ADDRESS, ID, OUT) {
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     data = await itemStoreFactory.attach(ADDRESS);
+    console.log("Data:",data);
     tokenURI = await data.tokenURI(ID);
+    console.log("URI:",tokenURI);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("ErrorGetCid:", error);
