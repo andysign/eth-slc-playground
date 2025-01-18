@@ -33,9 +33,10 @@ export async function deployFactory(NAME) {
 
   const { abi, bytecode, signer } = await loadFactory(NAME);
   
+  let itemStore;
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
-    const itemStore = await itemStoreFactory.deploy();
+    itemStore = await itemStoreFactory.deploy();
     await itemStore.waitForDeployment();
     return itemStore.target;
   } catch (error) {
@@ -49,12 +50,16 @@ export async function getSupply(NAME, ADDRESS) {
 
   const { abi, bytecode, signer } = await loadFactory(NAME);
 
-  
+  let itemStore;
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
-    return await itemStoreFactory.attach(ADDRESS).totalSupply();
+    itemStore = await itemStoreFactory.attach(ADDRESS);
+    const totalSupply = await itemStore.totalSupply();
+    return totalSupply;
   } catch (error) {
     console.log(`Error ${NAME}:`, JSON.stringify(error));
     process.exit(1);
   }
 }
+
+
