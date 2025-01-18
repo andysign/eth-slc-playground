@@ -4,12 +4,11 @@
  * usageJS: import { getDocuments } from "./get-docs-by-id"; // ...
  */
 
-import { ethers } from "ethers";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
-import { loadFactory } from "./factory-utils";
+import { getTokenURI } from "./factory-utils";
 
 export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO) throw new Error(`InvalidArgs`);
@@ -17,13 +16,9 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DocumentStore";
 
-  const { abi, bytecode, signer } = await loadFactory(NAME);
-
-  let documentStore, tokenURI, cid;
+  let tokenURI, cid;
   try {
-    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
-    documentStore = await itemStoreFactory.attach(ADDRESS);
-    tokenURI = await documentStore.tokenURI(ID);
+    tokenURI = await getTokenURI(NAME, ADDRESS, ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("ErrorCid:", error);
