@@ -4,11 +4,11 @@
  * usageJS: import { mintDocStore } from "./docstore-mint"; // ...
  */
 
-import { safeMint } from "ethers";
+import { ethers } from "ethers";
 import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
-import { attachFactory } from "./factory-utils";
+import { loadFactory } from "./factory-utils";
 
 export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   if (!ADDRESS || !PATH_GRAMMAR || !PATH_CTO) throw new Error(`InvalidArgs`);
@@ -36,10 +36,14 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   cid = await ipfsAddCopyPin(PATH_TMP);
   fs.unlinkSync(PATH_TMP);
 
+  const { abi, bytecode, signer } = await loadFactory(NAME);
+
+  let contractDocs, tx, receipt;
   try {
-    const contractDocs = await attachFactory(NAME, ADDRESS);
-    const tx = await contractDocs.safeMint(signer.address, cid);
-    const receipt = await tx.wait();
+    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+    contractDocs = await itemStoreFactory.attach(ADDRESS);
+    tx = await contractDocs.safeMint(signer.address, cid);
+    receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
     return tokenId.toString();
   } catch (error) {
