@@ -1,6 +1,6 @@
 {
   "name": "eth-slc-playground",
-  "version": "0.2.30",
+  "version": "0.2.31",
   "description": "Ethereum Smart Legal Contracts Playground",
   "main": "index.js",
   "scripts": {

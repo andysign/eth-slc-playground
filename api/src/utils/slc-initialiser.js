@@ -7,21 +7,21 @@
 import { deployFactory } from './deploy-factory';
 import { mintDocStore } from './docstore-mint';
 
-export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
+export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO) {
   let addressDocStore, addressDealData, id;
   const docStoreFactoryName = "DocumentStore";
   const dealDataFactoryName = "DealData";
 
   try {
-    addressDocStore = await deployFactory(docStoreFactoryName, PORT);
-    addressDealData = await deployFactory(dealDataFactoryName, PORT);
+    addressDocStore = await deployFactory(docStoreFactoryName);
+    addressDealData = await deployFactory(dealDataFactoryName);
   } catch (error) {
     console.log(`Error while deploying: ${error}`);
     process.exit(1);
   }
 
   try {
-    id = await mintDocStore(addressDocStore, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT);
+    id = await mintDocStore(addressDocStore, PATH_GRAMMAR, PATH_CTO);
   } catch (error) {
     console.log(`Error minting document: ${error}`);
     process.exit(1);

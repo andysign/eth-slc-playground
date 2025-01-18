@@ -10,12 +10,12 @@ import * as path from "path";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
 
-export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS_PORT) {
-  const URL = `http://localhost:${PORT}`;
+export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
+  if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO) throw new Error(`InvalidArgs`);
+
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DocumentStore";
-
-  if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
@@ -42,7 +42,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS
 
   let pathMeta = null;
   try {
-    pathMeta = await ipfsGet(cid, PATH_TMP, IPFS_PORT);
+    pathMeta = await ipfsGet(cid, PATH_TMP);
   } catch (error) {
     console.log("ErrorIpfsGetMetadata:", JSON.stringify(error));
     process.exit(1);
@@ -67,10 +67,10 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO, PORT, IPFS
   try {
     cid = grammar_tem_md;
     await fs.promises.mkdir(path.dirname(OUT_GRAMMAR), { recursive: true });
-    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR, IPFS_PORT);
+    pathGrammar = await ipfsGet(cid, OUT_GRAMMAR);
     cid  = model_cto;
     await fs.promises.mkdir(path.dirname(OUT_CTO), { recursive: true });
-    pathCto  = await ipfsGet(cid, OUT_CTO, IPFS_PORT);
+    pathCto  = await ipfsGet(cid, OUT_CTO);
   } catch (error) {
     console.log("ErrorIpfsGetDoc:", JSON.stringify(error));
     process.exit(1);

@@ -7,8 +7,6 @@ import { dataAndDocsInitialiser } from "./utils/slc-initialiser";
 import { getSupply } from "./utils/get-supply";
 
 const ZERO = `0x${"0".repeat(40)}`;
-const PORT = 8545;
-const IPFS_PORT = 5001;
 
 @Injectable()
 export class AdminService {
@@ -55,7 +53,7 @@ export class AdminService {
     }
     let r = null;
     try {
-      r = await dataAndDocsInitialiser(pathGrammar, pathCto, PORT, IPFS_PORT);
+      r = await dataAndDocsInitialiser(pathGrammar, pathCto);
     } catch (error) {
       throw new BadRequestException(error);
     }
@@ -80,7 +78,7 @@ export class AdminService {
     const factoryName = "DocumentStore";
     let supply;
     try {
-      supply = await getSupply(factoryName, address, PORT);
+      supply = await getSupply(factoryName, address);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }

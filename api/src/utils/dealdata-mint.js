@@ -9,16 +9,15 @@ import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
 
-export async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
-  if (!ADDRESS || !PATH_DATA  || !PORT || !IPFS_PORT) throw new Error(`InvalidArgs`);
+export async function mintDealData(ADDRESS, PATH_DATA) {
+  if (!ADDRESS || !PATH_DATA) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
   const NAME = "DealData";
-  const IPFS_CID_VER = 0;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   let cid = null;
-  cid = await ipfsAddCopyPin(PATH_DATA, IPFS_CID_VER, IPFS_PORT);
+  cid = await ipfsAddCopyPin(PATH_DATA);
 
   const metadata = {
     name: "Data",
@@ -28,7 +27,7 @@ export async function mintDealData(ADDRESS, PATH_DATA, PORT, IPFS_PORT) {
 
   fs.writeFileSync(PATH_TMP, JSON.stringify(metadata, "", "  "));
 
-  cid = await ipfsAddCopyPin(PATH_TMP, IPFS_CID_VER, IPFS_PORT);
+  cid = await ipfsAddCopyPin(PATH_TMP);
 
   let artifact = null;
   try {

@@ -6,8 +6,8 @@
 
 import { ethers } from "ethers";
 
-export async function deployFactory(NAME, PORT) {
-  if (!NAME || !PORT) throw new Error(`InvalidArgs`);
+export async function deployFactory(NAME) {
+  if (!NAME) throw new Error(`InvalidArgs`);
 
   let artifact = null;
   try {
@@ -20,7 +20,7 @@ export async function deployFactory(NAME, PORT) {
   const { abi, bytecode } = artifact;
 
   // Set up the provider and signer for deployment
-  const URL = `http://localhost:${PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
 

@@ -9,12 +9,11 @@ import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
 
-export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_PORT) {
+export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   if (!ADDRESS || !PATH_GRAMMAR || !PATH_CTO) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${PORT}`;
+  const URL = `http://localhost:${process.env.NODE_PORT}`;
   const NAME = "DocumentStore";
-  const IPFS_CID_VER = 0;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   const metadata = {
@@ -26,14 +25,14 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO, PORT, IPFS_P
 
   let cid = null;
 
-  cid = await ipfsAddCopyPin(PATH_GRAMMAR, IPFS_CID_VER, IPFS_PORT);
+  cid = await ipfsAddCopyPin(PATH_GRAMMAR);
   metadata.custom_fields.grammar_tem_md = cid;
 
-  cid = await ipfsAddCopyPin(PATH_CTO, IPFS_CID_VER, IPFS_PORT);
+  cid = await ipfsAddCopyPin(PATH_CTO);
   metadata.custom_fields.model_cto = cid;
 
   fs.writeFileSync(PATH_TMP, JSON.stringify(metadata, "", "  "));
-  cid = await ipfsAddCopyPin(PATH_TMP, IPFS_CID_VER, IPFS_PORT);
+  cid = await ipfsAddCopyPin(PATH_TMP);
   fs.unlinkSync(PATH_TMP);
 
   let artifact = null;
