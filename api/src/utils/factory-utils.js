@@ -62,4 +62,38 @@ export async function getSupply(NAME, ADDRESS) {
   }
 }
 
+export async function mintToken(NAME, ADDRESS, CID){
+  if (!NAME || !ADDRESS || !CID) throw new Error(`InvalidArgs`);
 
+  const { abi, bytecode, signer } = await loadFactory(NAME);
+
+  let itemStore, tx, receipt;
+  try {
+    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+    itemStore = await itemStoreFactory.attach(ADDRESS);
+    tx = await itemStore.safeMint(signer.address, CID);
+    receipt = await tx.wait();
+    const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
+    return tokenId.toString();
+  } catch (error) {
+    console.error("Error minting", NAME, "token:", error.message);
+    process.exit(1); // Exit with a non-zero status code on error
+  }
+}
+
+export async function getTokenURI(NAME, ADDRESS, ID){
+  if (!NAME || !ADDRESS || !ID) throw new Error(`InvalidArgs`);
+
+  const { abi, bytecode, signer } = await loadFactory(NAME);
+
+  let itemStore, tokenURI;
+  try {
+    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+    itemStore = await itemStoreFactory.attach(ADDRESS);
+    tokenURI = await itemStore.tokenURI(ID);
+    return tokenURI;
+  } catch (error) {
+    console.error("Error accessing", NAME, "ID:", ID, "error:", error.message);
+    process.exit(1); // Exit with a non-zero status code on error
+  }
+}
