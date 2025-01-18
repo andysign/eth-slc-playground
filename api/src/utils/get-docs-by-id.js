@@ -9,7 +9,7 @@ import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
-import { attachFactory } from "./factory-utils";
+import { loadFactory } from "./factory-utils";
 
 export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO) throw new Error(`InvalidArgs`);
@@ -18,9 +18,12 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DocumentStore";
 
+  const { abi, bytecode, signer } = await loadFactory(NAME);
+
   let documentStore, tokenURI, cid;
   try {
-    documentStore = await attachFactory(NAME, ADDRESS);
+    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+    documentStore = await itemStoreFactory.attach(ADDRESS);
     tokenURI = await documentStore.tokenURI(ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {

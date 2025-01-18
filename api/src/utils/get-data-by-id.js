@@ -8,7 +8,7 @@ import { ethers } from "ethers";
 import * as path from "path";
 import * as fs from "fs";
 import * as crypto from "crypto";
-import { attachFactory } from "./factory-utils";
+import { loadFactory } from "./factory-utils";
 import { ipfsGet } from "./ipfs-utils";
 
 export async function getData(ADDRESS, ID, OUT) {
@@ -18,9 +18,12 @@ export async function getData(ADDRESS, ID, OUT) {
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DealData";
 
+  const { abi, bytecode, signer } = await loadFactory(NAME);
+  
   let data, tokenURI, cid;
   try {
-    data = await attachFactory(NAME, ADDRESS);
+    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
+    data = await itemStoreFactory.attach(ADDRESS);
     tokenURI = await data.tokenURI(ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
