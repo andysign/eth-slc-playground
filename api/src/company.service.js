@@ -16,11 +16,7 @@ const ZERO = `0x${"0".repeat(40)}`;
 
 @Injectable()
 export class CompanyService {
-  cfg;
-
-  addressDocumentStore;
-  addressDealData;
-
+  
   constructor() {
     this.cfg = new ConfigService();
 
@@ -34,6 +30,7 @@ export class CompanyService {
     const { docAddress, docTokenId, dataAddress } = par;
     const addressDocAndId = `${docAddress}/${docTokenId}`;
     const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
+    
     try {
       await linkData(addressDocAndId, pathData, pathDataOut);
     } catch (error) {
@@ -49,11 +46,11 @@ export class CompanyService {
   }
 
   async getDocsTokenIds() {
-    const addressData = this.addressDocumentStore;
     const factoryName = "DocumentStore";
+
     let supply;
     try {
-      supply = await getSupply(factoryName, addressData);
+      supply = await getSupply(factoryName, this.addressDocumentStore);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
@@ -64,11 +61,11 @@ export class CompanyService {
   }
 
   async getDataTokenIds() {
-    const addressData = this.addressDealData;
     const factoryName = "DealData";
+
     let supply;
     try {
-      supply = await getSupply(factoryName, addressData);
+      supply = await getSupply(factoryName, this.addressDealData);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
@@ -79,18 +76,18 @@ export class CompanyService {
   }
 
   async getDataHtmlById(id) {
-    const addressData = this.addressDealData;
+    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
+    const htmlFileName = "sample.html";
+
     let arrIds;
     try {
       arrIds = await this.getDataTokenIds();
     } catch (error) {
       throw new InternalServerErrorException(error);
     }
-    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
-    const htmlFileName = "sample.html";
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
     try {
-      await getSlcByDataId(addressData, id, pathSlcOut);
+      await getSlcByDataId(this.addressDealData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(error);
