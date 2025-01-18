@@ -4,11 +4,11 @@
  * usageJS: import { mintDealData } from "./dealdata-mint"; // ...
  */
 
-import { ethers } from "ethers";
+
 import * as fs from "fs";
 import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
-import { loadFactory } from "./factory-utils";
+import { mintToken } from "./factory-utils";
 
 export async function mintDealData(ADDRESS, PATH_DATA) {
   if (!ADDRESS || !PATH_DATA) throw new Error(`InvalidArgs`);
@@ -29,18 +29,5 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
 
   cid = await ipfsAddCopyPin(PATH_TMP);
   
-  const { abi, bytecode, signer } = await loadFactory(NAME);
-
-  let dealData, tx, receipt;
-  try {
-    const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
-    dealData = await itemStoreFactory.attach(ADDRESS);
-    tx = await dealData.safeMint(signer.address, cid);
-    receipt = await tx.wait();
-    const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
-    return tokenId.toString();
-  } catch (error) {
-    console.error("Error minting Data NFT:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
-  }
+  return await mintToken(NAME, ADDRESS, cid);
 }
