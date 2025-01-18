@@ -29,5 +29,5 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
 
   cid = await ipfsAddCopyPin(PATH_TMP);
   
-  return await mintToken(NAME, ADDRESS, cid);
+  return mintToken(NAME, ADDRESS, cid);
 }

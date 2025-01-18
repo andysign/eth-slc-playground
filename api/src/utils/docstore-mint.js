@@ -34,5 +34,5 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   cid = await ipfsAddCopyPin(PATH_TMP);
   fs.unlinkSync(PATH_TMP);
 
-  return await mintToken(NAME, ADDRESS, cid);
+  return mintToken(NAME, ADDRESS, cid);
 }
