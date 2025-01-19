@@ -7,16 +7,17 @@
  *
  */
 
-import { default as FormData } from "form-data";
-import fetch from "node-fetch";
+// import { default as FormData } from "form-data";
 import * as fs from "fs";
 import * as tar from "tar";
+import fetch, { FormData } from "node-fetch";
 
 export async function ipfsAdd(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
 
   const form = new FormData();
-  form.append("file", fs.createReadStream(NAME));
+  form.append("file", fs.openAsBlob(NAME));
+  // form.append("file", fs.createReadStream(NAME));
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 
@@ -37,13 +38,22 @@ export async function ipfsGet(CID, OUT) {
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/get?arg=${CID}`;
   const PATH_TAR_TMP = `/tmp/tar-${crypto.randomUUID().substring(0, 13)}`;
 
-  let response, bfr;
+  let buffer;
   try {
-    response = await fetch(url, { method: "POST" });
-    bfr = await response.buffer();
+    buffer = await fetch(url, { method: "POST" })
+    .then((response) => {
+      if (!response.ok) {
+        throw new ErrorEvent(`HTTP error, status = ${response.status}`);
+      }
+      return response.arrayBuffer();
+    })
+    // console.log("response:", response);
+    console.log("buffer:", buffer);
+    // bfr = await response.buffer();
+    fs.writeFileSync(PATH_TAR_TMP, buffer);
 
-    await fs.promises.writeFile(PATH_TAR_TMP, bfr);
-
+    await fs.promises.writeFile(PATH_TAR_TMP, buffer);
+/*
     await tar.extract({
       file: PATH_TAR_TMP,
       cwd: "/tmp/",
@@ -54,7 +64,7 @@ export async function ipfsGet(CID, OUT) {
 
     await fs.promises.rename("/tmp/" + CID, OUT);
     await fs.promises.unlink(PATH_TAR_TMP, { force: true });
-
+*/
     /*
     console.log("OLD EXTRACT USING BUFFER");
     response = await fetch(url, { method: "POST" });
@@ -79,7 +89,7 @@ export async function ipfsGet(CID, OUT) {
     console.log("ipfsGetError:", JSON.stringify(error));
     process.exit(1);
   }
-
+  process.exit(1);
   return OUT;
 }
 
