@@ -40,7 +40,7 @@ export async function ipfsGet(CID, OUT) {
   let response, bfr;
   try {
     response = await fetch(url, { method: "POST" });
-    bfr = await response.arrayBuffer();
+    bfr = await response.buffer();
 
     await fs.promises.writeFile(PATH_TAR_TMP, bfr);
 
