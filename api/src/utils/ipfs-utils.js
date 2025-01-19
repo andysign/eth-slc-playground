@@ -8,7 +8,7 @@
  */
 
 import { default as FormData } from "form-data";
-import * as fetch from "node-fetch";
+import fetch from "node-fetch";
 import * as fs from "fs";
 import * as tar from "tar";
 
@@ -20,13 +20,13 @@ export async function ipfsAdd(NAME) {
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 
-  let body, json;
+  let body;
   try {
-    body = await fetch(url, { method: "POST", body: form });
-    json = await body.json();
-    return json?.Hash || "";
+    body = await fetch(url, { method: "POST", body: form })
+    .then(res => res.json())
+    return body?.Hash || "";
   } catch (error) {
-    console.log("ipfsAddError:", JSON.stringify(error));
+    console.log("ipfsAddError:", error);
     process.exit(1);
   }
 }
