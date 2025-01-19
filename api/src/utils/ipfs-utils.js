@@ -15,16 +15,17 @@ import fetch, { FormData } from "node-fetch";
 export async function ipfsAdd(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
 
+  const file = await fs.openAsBlob(NAME, { type: "text/plain" });
   const form = new FormData();
-  form.append("file", fs.openAsBlob(NAME));
-  // form.append("file", fs.createReadStream(NAME));
+  form.append("file", file);
+  console.log(form);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 
   let body;
   try {
     body = await fetch(url, { method: "POST", body: form })
-    .then(res => res.json())
+    .then(res => res.json());
     return body?.Hash || "";
   } catch (error) {
     console.log("ipfsAddError:", error);
@@ -50,9 +51,9 @@ export async function ipfsGet(CID, OUT) {
     // console.log("response:", response);
     console.log("buffer:", buffer);
     // bfr = await response.buffer();
-    fs.writeFileSync(PATH_TAR_TMP, buffer);
+    fs.appendFileSync(PATH_TAR_TMP, Buffer.from(buffer));
 
-    await fs.promises.writeFile(PATH_TAR_TMP, buffer);
+    // await fs.promises.writeFile(PATH_TAR_TMP, buffer);
 /*
     await tar.extract({
       file: PATH_TAR_TMP,
