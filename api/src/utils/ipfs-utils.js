@@ -7,10 +7,8 @@
  *
  */
 
-// import { default as FormData } from "form-data";
 import * as fs from "fs";
 import * as tar from "tar";
-import fetch, { FormData } from "node-fetch";
 
 export async function ipfsAdd(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
@@ -19,6 +17,7 @@ export async function ipfsAdd(NAME) {
   const form = new FormData();
   form.append("file", file);
   console.log(form);
+  process.exit(1);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 
