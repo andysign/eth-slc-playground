@@ -30,8 +30,8 @@ export async function deployFactory(NAME) {
   try {
     itemStore = await itemStoreFactory.deploy();
   } catch (error) {
-    console.error("Error deploying", NAME, "NFT factory contract ", error.message);
-    throw new Error("Error deploying", NAME, "NFT factory contract ", error.message);
+    console.error(`Error deploying ${NAME} NFT factory contract `, error.message);
+    throw new Error(`Error deploying ${NAME} NFT factory contract `, error.message);
   }
   await itemStore.waitForDeployment();
 
