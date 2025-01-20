@@ -8,6 +8,7 @@
  */
 
 import * as fs from "fs";
+import { performance } from "perf_hooks";
 
 export async function ipfsAdd(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
@@ -24,8 +25,8 @@ export async function ipfsAdd(NAME) {
     json = await body.json();
     return json?.Hash || "";
   } catch (error) {
-    console.log("ipfsAddError:", error);
-    process.exit(1);
+    console.log("ipfsAddError:", error.message);
+    throw new Error("ipfsAddError:", error.message);
   }
 }
 
@@ -34,58 +35,18 @@ export async function ipfsGet(CID, OUT) {
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
 
-  let buffer;
+  let body, buffer, output;
   try {
-    buffer = await fetch(url, { method: "POST" })
-    .then((response) => {
-      if (!response.ok) {
-        throw new ErrorEvent(`HTTP error, status = ${response.status}`);
-      }
-      return response.arrayBuffer();
-    }); 
-    const body = Buffer.from(buffer);
-    await fs.promises.createWriteStream(OUT).write(body);
-
-    // bfr = await response.buffer();
-    // fs.appendFileSync(PATH_TAR_TMP, Buffer.from(buffer));
-
-    // await fs.promises.writeFile(PATH_TAR_TMP, buffer);
-/*
-    await tar.extract({
-      file: PATH_TAR_TMP,
-      cwd: "/tmp/",
-      onentry(entry) {
-        if (entry.path !== CID) entry.resume();
-      }
-    });
-
-    await fs.promises.rename("/tmp/" + CID, OUT);
-    await fs.promises.unlink(PATH_TAR_TMP, { force: true });
-*/
-    /*
-    console.log("OLD EXTRACT USING BUFFER");
-    response = await fetch(url, { method: "POST" });
-
-    bfr = await response.buffer();
-
-    await new Promise((res, rej) => {
-      tar.extract({
-        cwd: "/tmp/",
-        onentry(entry) {
-          if (entry.path === CID) entry.pipe(fs.createWriteStream(OUT));
-          if (entry.path !== CID) entry.resume();
-        },
-      }).on("finish", res).on("error", rej).end(bfr);
-    });
-    const accPathTmp = await fs.promises.access("/tmp/" + CID);
-    if (accPathTmp === undefined) await fs.promises.unlink("/tmp/" + CID);
-    if (fs.existsSync(CID)) fs.unlinkSync(CID);
-    */
-
-  } catch (error) {
-    console.log("ipfsGetError:", JSON.stringify(error));
-    process.exit(1);
+    body = await fetch(url, { method: "POST" });
+    buffer = await body.arrayBuffer();
+    output = Buffer.from(buffer);
+    } catch (error) {
+    console.log("ipfsGetError:", error.message);
+    throw new Error("ipfsGetError:", error.message);
   }
+  
+  await fs.promises.createWriteStream(OUT).write(output);
+
   return OUT;
 }
 
@@ -98,8 +59,8 @@ export async function ipfsCp(CID, PATH) {
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log("ipfsCopyError:", JSON.stringify(error));
-    process.exit(1);
+    console.log("ipfsCopyError:", error.message);
+    throw new Error("ipfsCopyError:", error.message);
   }
 
   if (!res.ok) {
@@ -119,8 +80,8 @@ export async function ipfsPin(CID, ALIAS) {
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log("ipfsPinError:", JSON.stringify(error));
-    process.exit(1);
+    console.log("ipfsPinError:", error.message);
+    throw new Error("ipfsPinError:", error.message);
   }
 
   if (!res.ok) process.exit(1);
@@ -137,8 +98,8 @@ export async function ipfsAddCopyPin(PATH) {
     await ipfsCp(CID, `/${CID}`);
     await ipfsPin(CID, CID);
   } catch (error) {
-    console.log("ipfsAddCopyPinError:", JSON.stringify(error));
-    process.exit(1);
+    console.log("ipfsAddCopyPinError:", error.message);
+    throw new Error("ipfsAddCopyPinError:", error.message);
   }
 
   return CID;
