@@ -34,7 +34,7 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
     artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    throw new Error("Error reading contract artifact:", error.message);
   }
   const { abi, bytecode } = artifact;
 
@@ -50,6 +50,6 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
     return tokenId.toString();
   } catch (error) {
     console.error("Error minting Data NFT:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    throw new Error("Error minting Data NFT:", error.message);
   }
 }
