@@ -18,11 +18,11 @@ export async function ipfsAdd(NAME) {
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 
-  let body;
+  let body, json;
   try {
-    body = await fetch(url, { method: "POST", body: form })
-    .then(res => res.json());
-    return body?.Hash || "";
+    body = await fetch(url, { method: "POST", body: form });
+    json = await body.json();
+    return json?.Hash || "";
   } catch (error) {
     console.log("ipfsAddError:", error);
     process.exit(1);
@@ -33,7 +33,6 @@ export async function ipfsGet(CID, OUT) {
   if (!CID || !OUT) throw new Error(`InvalidArgs`);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
-  const PATH_TAR_TMP = `/tmp/tar-${crypto.randomUUID().substring(0, 13)}`;
 
   let buffer;
   try {
