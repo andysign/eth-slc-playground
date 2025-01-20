@@ -37,19 +37,19 @@ export async function ipfsGet(CID, OUT) {
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
   const PATH_TAR_TMP = `/tmp/tar-${crypto.randomUUID().substring(0, 13)}`;
 
-  let body;
+  let buffer;
   try {
-    body = await fetch(url, { method: "POST" })
+    buffer = await fetch(url, { method: "POST" })
     .then((response) => {
       if (!response.ok) {
         throw new ErrorEvent(`HTTP error, status = ${response.status}`);
       }
-      console.log(response);
-      // return response.arrayBuffer();
-    });
-    console.log(body);
-    // console.log("response:", response);
-    // console.log("buffer:", buffer);
+      return response.arrayBuffer();
+    }); 
+    const body = Buffer.from(buffer);
+    console.log(body.toString());
+    fs.createWriteStream(OUT).write(body);
+
     // bfr = await response.buffer();
     // fs.appendFileSync(PATH_TAR_TMP, Buffer.from(buffer));
 
