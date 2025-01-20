@@ -15,7 +15,7 @@ export async function loadFactory(target) {
     artifact = await JSON.parse(fs.readFileSync(`./src/assets/${target}.json`,"utf8"));
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    throw new Error(`Error reading contract artifact: ${target}`, error.message);
   }
 
   const { abi, bytecode } = artifact;
