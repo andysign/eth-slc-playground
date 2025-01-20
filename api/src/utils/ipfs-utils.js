@@ -44,7 +44,7 @@ export async function ipfsGet(CID, OUT) {
     console.log("ipfsGetError:", error.message);
     throw new Error("ipfsGetError:", error.message);
   }
-  
+
   await fs.promises.createWriteStream(OUT).write(output);
 
   return OUT;
