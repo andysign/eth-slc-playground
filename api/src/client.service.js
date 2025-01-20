@@ -11,10 +11,6 @@ const ZERO = `0x${"0".repeat(40)}`;
 
 @Injectable()
 export class ClientService {
-  cfg;
-
-  addressDocumentStore;
-  addressDealData;
 
   constructor() {
     this.cfg = new ConfigService();
@@ -24,11 +20,11 @@ export class ClientService {
   }
 
   async getDataTokenIds() {
-    const addressData = this.addressDealData;
     const factoryName = "DealData";
+
     let supply;
     try {
-      supply = await getSupply(factoryName, addressData);
+      supply = await getSupply(factoryName, this.addressDealData);
     } catch (error) {
       throw new InternalServerErrorException("InternalError");
     }
@@ -39,7 +35,6 @@ export class ClientService {
   }
 
   async getDataHtmlById(id) {
-    const addressData = this.addressDealData;
     let arrIds;
     try {
       arrIds = await this.getDataTokenIds();
@@ -50,7 +45,7 @@ export class ClientService {
     const htmlFileName = "sample.html";
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
     try {
-      await getSlcByDataId(addressData, id, pathSlcOut);
+      await getSlcByDataId(this.addressDealData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(error);
