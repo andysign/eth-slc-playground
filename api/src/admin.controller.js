@@ -83,6 +83,17 @@ export class AdminController {
     this.adminService = adminService;
   }
 
+  @Post("/reset-all")
+  @ApiOperation({ summary: sumReset, description: descReset })
+  @ApiBody({ required: true, type: Object })
+  @ApiResponse({ status: 200, description: "Successfully reset data" })
+  @ApiResponse({ status: 500, description: "Unable to delete data" })
+  async resetAdminDocsAndData(@Body() body) {
+    const res = this.adminService.resetAdminDocsAndData(body);
+    if (!res) throw new InternalServerErrorException("CannotResetEnvFile(s)");
+    return { message: "Successfully reset data" };
+  }
+  
   @Post("/init")
   @ApiOperation({ summary: sumDeployAndMint, description: descDeployAndMint })
   @ApiConsumes("multipart/form-data")
@@ -97,17 +108,6 @@ export class AdminController {
     let r = null;
     r = await this.adminService.deployFactoriesAndMintDoc(pathGrammar, pathCto);
     return r;
-  }
-
-  @Post("/reset-all")
-  @ApiOperation({ summary: sumReset, description: descReset })
-  @ApiBody({ required: true, type: Object })
-  @ApiResponse({ status: 200, description: "Successfully reset data" })
-  @ApiResponse({ status: 500, description: "Unable to delete data" })
-  async resetAdminDocsAndData(@Body() body) {
-    const res = this.adminService.resetAdminDocsAndData(body);
-    if (!res) throw new InternalServerErrorException("CannotResetEnvFile(s)");
-    return { message: "Successfully reset data" };
   }
 
   @Get("/address/docs")
