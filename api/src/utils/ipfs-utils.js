@@ -8,7 +8,6 @@
  */
 
 import * as fs from "fs";
-import * as tar from "tar";
 
 export async function ipfsAdd(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
@@ -23,7 +22,6 @@ export async function ipfsAdd(NAME) {
   try {
     body = await fetch(url, { method: "POST", body: form })
     .then(res => res.json());
-    console.log(body);
     return body?.Hash || "";
   } catch (error) {
     console.log("ipfsAddError:", error);
@@ -47,8 +45,7 @@ export async function ipfsGet(CID, OUT) {
       return response.arrayBuffer();
     }); 
     const body = Buffer.from(buffer);
-    console.log(body.toString());
-    fs.createWriteStream(OUT).write(body);
+    await fs.promises.createWriteStream(OUT).write(body);
 
     // bfr = await response.buffer();
     // fs.appendFileSync(PATH_TAR_TMP, Buffer.from(buffer));
@@ -90,7 +87,6 @@ export async function ipfsGet(CID, OUT) {
     console.log("ipfsGetError:", JSON.stringify(error));
     process.exit(1);
   }
-  process.exit(1);
   return OUT;
 }
 
