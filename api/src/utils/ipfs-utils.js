@@ -39,7 +39,8 @@ export async function ipfsGet(CID, OUT) {
   try {
     body = await fetch(url, { method: "POST" });
     buffer = await body.arrayBuffer();
-    await fs.promises.createWriteStream(OUT).write(Buffer.from(buffer));
+    output = Buffer.from(buffer);
+    await fs.promises.writeFile(OUT, output);
     } catch (error) {
     console.log("ipfsGetError:", error.message);
     throw new Error("ipfsGetError:", error.message);
