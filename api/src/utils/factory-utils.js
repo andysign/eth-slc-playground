@@ -1,13 +1,13 @@
 /**
  * Deploy a factory as a non-transferable NFT contract to a local blockchain network
  *
- * usageJS: import { deployFactory } from "./deploy-factory"; // ...
+ * usageJS: import { deployFactory, getSupply, mintToken, getTokenURI } from "./deploy-factory"; // ...
  */
 
 import { ethers } from "ethers";
 import * as fs from "fs";
 
-export async function loadFactory(target) {
+async function loadFactory(target) {
   if (!target) throw new Error(`InvalidArgs`);
 
   let artifact = null;
