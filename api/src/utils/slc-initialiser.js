@@ -17,14 +17,14 @@ export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO) {
     addressDealData = await deployFactory(dealDataFactoryName);
   } catch (error) {
     console.log(`Error while deploying: ${error}`);
-    process.exit(1);
+    throw new Error(`Error while deploying: ${error}`);
   }
 
   try {
     id = await mintDocStore(addressDocStore, PATH_GRAMMAR, PATH_CTO);
   } catch (error) {
     console.log(`Error minting document: ${error}`);
-    process.exit(1);
+    throw new Error(`Error minting document: ${error}`);
   }
 
   const result = [ addressDocStore, addressDealData, Number(id) ];
