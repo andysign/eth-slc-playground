@@ -120,12 +120,7 @@ export class CompanyController {
     if (!par?.docAddress || par?.docTokenId == undefined || !par?.dataAddress) {
       throw new BadRequestException("IncorrectParams");
     }
-    let r;
-    try {
-      r = await this.companyService.postDealData(file, body);
-    } catch (error) {
-      throw new InternalServerErrorException(error);
-    }
+    const r = await this.companyService.postDealData(file, body);
     return r;
   }
 
