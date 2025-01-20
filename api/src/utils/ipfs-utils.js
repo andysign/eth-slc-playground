@@ -16,8 +16,6 @@ export async function ipfsAdd(NAME) {
   const file = await fs.openAsBlob(NAME, { type: "text/plain" });
   const form = new FormData();
   form.append("file", file);
-  console.log(form);
-  process.exit(1);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 
@@ -25,6 +23,7 @@ export async function ipfsAdd(NAME) {
   try {
     body = await fetch(url, { method: "POST", body: form })
     .then(res => res.json());
+    console.log(body);
     return body?.Hash || "";
   } catch (error) {
     console.log("ipfsAddError:", error);
@@ -35,22 +34,24 @@ export async function ipfsAdd(NAME) {
 export async function ipfsGet(CID, OUT) {
   if (!CID || !OUT) throw new Error(`InvalidArgs`);
 
-  const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/get?arg=${CID}`;
+  const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
   const PATH_TAR_TMP = `/tmp/tar-${crypto.randomUUID().substring(0, 13)}`;
 
-  let buffer;
+  let body;
   try {
-    buffer = await fetch(url, { method: "POST" })
+    body = await fetch(url, { method: "POST" })
     .then((response) => {
       if (!response.ok) {
         throw new ErrorEvent(`HTTP error, status = ${response.status}`);
       }
-      return response.arrayBuffer();
-    })
+      console.log(response);
+      // return response.arrayBuffer();
+    });
+    console.log(body);
     // console.log("response:", response);
-    console.log("buffer:", buffer);
+    // console.log("buffer:", buffer);
     // bfr = await response.buffer();
-    fs.appendFileSync(PATH_TAR_TMP, Buffer.from(buffer));
+    // fs.appendFileSync(PATH_TAR_TMP, Buffer.from(buffer));
 
     // await fs.promises.writeFile(PATH_TAR_TMP, buffer);
 /*
