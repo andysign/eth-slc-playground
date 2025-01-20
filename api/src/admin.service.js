@@ -55,7 +55,7 @@ export class AdminService {
     try {
       r = await dataAndDocsInitialiser(pathGrammar, pathCto);
     } catch (error) {
-      throw new BadRequestException(error);
+      throw new InternalServerErrorException(`ErrorInit: ${error}`);
     }
     const [addressDocumentStore, addressDealData, docsTokenId] = r;
 
@@ -65,7 +65,7 @@ export class AdminService {
       fs.writeFileSync(".env.deployed-docs", strToSave01);
       fs.writeFileSync(".env.deployed-data", strToSave02);
     } catch (error) {
-      throw new BadRequestException(error);
+      throw new InternalServerErrorException(`ErrorInit: ${error}`);
     }
 
     this.addressDocumentStore = addressDocumentStore;
@@ -80,7 +80,7 @@ export class AdminService {
     try {
       supply = await getSupply(factoryName, address);
     } catch (error) {
-      throw new InternalServerErrorException("InternalError");
+      throw new InternalServerErrorException(`ErrorGetDocsIDs: ${error}`);
     }
     const arr = Array(1 * supply.toString())
       .fill()

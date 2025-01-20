@@ -34,13 +34,13 @@ export class CompanyService {
     try {
       await linkData(addressDocAndId, pathData, pathDataOut);
     } catch (error) {
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrorPostData: ${error}`);
     }
     let r;
     try {
       r = await mintDealData(dataAddress, pathDataOut);
     } catch (error) {
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrorPostData: ${error}`);
     }
     return r;
   }
@@ -52,7 +52,7 @@ export class CompanyService {
     try {
       supply = await getSupply(factoryName, this.addressDocumentStore);
     } catch (error) {
-      throw new InternalServerErrorException("InternalError");
+      throw new InternalServerErrorException(`ErrorGetDocsIDs: ${error}`);
     }
     const arr = Array(1 * supply.toString())
       .fill()
@@ -67,7 +67,7 @@ export class CompanyService {
     try {
       supply = await getSupply(factoryName, this.addressDealData);
     } catch (error) {
-      throw new InternalServerErrorException("InternalError");
+      throw new InternalServerErrorException(`ErrorGetDataIDs: ${error}`);
     }
     const arr = Array(1 * supply.toString())
       .fill()
