@@ -8,7 +8,6 @@
  */
 
 import * as fs from "fs";
-import { performance } from "perf_hooks";
 
 export async function ipfsAdd(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
