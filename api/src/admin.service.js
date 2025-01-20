@@ -80,7 +80,7 @@ export class AdminService {
     try {
       supply = await getSupply(factoryName, address);
     } catch (error) {
-      throw new InternalServerErrorException("InternalError");
+      throw new InternalServerErrorException(`ErrorGetDocsIDs: ${error}`);
     }
     const arr = Array(1 * supply.toString())
       .fill()

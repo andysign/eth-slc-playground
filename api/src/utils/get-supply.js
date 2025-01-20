@@ -16,20 +16,20 @@ export async function getSupply(NAME, ADDRESS) {
     artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
-    process.exit(1);
+    throw new Error("Error reading contract artifact:", error.message);
   }
 
   const { abi, bytecode } = artifact;
   const provider = new ethers.JsonRpcProvider(URL);
   const signer = await provider.getSigner();
   const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
-  
+
   let itemStore;
   try {
     itemStore = await itemStoreFactory.attach(ADDRESS);
   } catch (error) {
     console.log("Error:", error);
-    process.exit(1);
+    throw new Error("Error:", error);
   }
 
   try {
@@ -37,6 +37,6 @@ export async function getSupply(NAME, ADDRESS) {
     return totalSupply;
   } catch (error) {
     console.log(`Error ${NAME}:`, JSON.stringify(error));
-    process.exit(1);
+    throw new Error(`Error ${NAME}:`, JSON.stringify(error));
   }
 }
