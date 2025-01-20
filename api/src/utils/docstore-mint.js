@@ -40,7 +40,7 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
     artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    throw new Error("Error reading contract artifact:", error.message);
   }
   const { abi, bytecode } = artifact;
 
@@ -57,6 +57,6 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
     return tokenId.toString();
   } catch (error) {
     console.error("Error minting DocumentStore NFT:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    throw new Error("Error minting DocumentStore NFT:", error.message);
   }
 }

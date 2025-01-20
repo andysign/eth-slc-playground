@@ -14,7 +14,7 @@ export async function deployFactory(NAME) {
     artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
     console.error("Error reading contract artifact:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    throw new Error("Error reading contract artifact:", error.message);
   }
 
   const { abi, bytecode } = artifact;
@@ -31,7 +31,7 @@ export async function deployFactory(NAME) {
     itemStore = await itemStoreFactory.deploy();
   } catch (error) {
     console.error("Error deploying", NAME, "NFT factory contract ", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    throw new Error("Error deploying", NAME, "NFT factory contract ", error.message);
   }
   await itemStore.waitForDeployment();
 
