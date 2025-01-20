@@ -40,8 +40,8 @@ export async function deployFactory(NAME) {
     await itemStore.waitForDeployment();
     return itemStore.target;
   } catch (error) {
-    console.error("Error deploying", NAME, "NFT factory contract ", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    console.error(`Error deploying ${NAME} NFT factory contract `, error.message);
+    throw new Error(`Error deploying ${NAME} NFT factory contract `, error.message);
   }
 }
 
@@ -58,7 +58,7 @@ export async function getSupply(NAME, ADDRESS) {
     return totalSupply;
   } catch (error) {
     console.log(`Error ${NAME}:`, JSON.stringify(error));
-    process.exit(1);
+    throw new Error(`Error ${NAME}:`, JSON.stringify(error));
   }
 }
 
@@ -76,8 +76,8 @@ export async function mintToken(NAME, ADDRESS, CID){
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
     return tokenId.toString();
   } catch (error) {
-    console.error("Error minting", NAME, "token:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    console.error("Error minting Data NFT:", error.message);
+    throw new Error("Error minting Data NFT:", error.message);
   }
 }
 
@@ -93,7 +93,7 @@ export async function getTokenURI(NAME, ADDRESS, ID){
     tokenURI = await itemStore.tokenURI(ID);
     return tokenURI;
   } catch (error) {
-    console.error("Error accessing", NAME, "ID:", ID, "error:", error.message);
-    process.exit(1); // Exit with a non-zero status code on error
+    console.error(`Error minting ${NAME} token`, error.message);
+    throw new Error(`Error minting ${NAME} token`, error.message);
   }
 }
