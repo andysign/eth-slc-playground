@@ -69,19 +69,20 @@ export async function mintToken(NAME, ADDRESS, CID){
 
   const { abi, bytecode, signer } = await loadFactory(NAME);
 
-  let itemStore, tx, receipt;
+  let itemStore, tx, receipt, ID;
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.attach(ADDRESS);
     tx = await itemStore.safeMint(signer.address, CID);
     receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
+    ID = tokenId.toString();
   } catch (error) {
     console.log(`Error minting ${NAME}: `, JSON.stringify(error));
     throw new Error(`Error minting ${NAME}: ` + JSON.stringify(error));
   }
 
-  return tokenId.toString();
+  return ID;
 }
 
 export async function getTokenURI(NAME, ADDRESS, ID){
