@@ -435,7 +435,7 @@ export async function createDeps(OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME)
     fs.writeFileSync(OUT_TIME, TIME);
   } catch (error) {
     console.log(`Error: ${error}`);
-    process.exit(1);
+    throw new Error(`Error: ${error}`);
   }
   return [OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME];
 }

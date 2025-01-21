@@ -33,8 +33,8 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
   try {
     artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
-    console.error("Error reading contract artifact:", error.message);
-    throw new Error("Error reading contract artifact:", error.message);
+    console.error("Error reading contract artifact: " + error);
+    throw new Error("Error reading contract artifact: " + error);
   }
   const { abi, bytecode } = artifact;
 
@@ -49,7 +49,7 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
     return tokenId.toString();
   } catch (error) {
-    console.error("Error minting Data NFT:", error.message);
-    throw new Error("Error minting Data NFT:", error.message);
+    console.error("Error minting Data NFT: " + error);
+    throw new Error("Error minting Data NFT: " + error);
   }
 }

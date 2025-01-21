@@ -17,13 +17,16 @@ export async function linkRemover(INPUT_NAME, OUTPUT_NAME) {
   if (!fs.existsSync(getPath(INPUT_NAME))) {
     console.log(getPath(INPUT_NAME));
     console.log("ERROR:InputFileDoesNotExist");
-    process.exit(1);
+    throw new Error("ERROR:InputFileDoesNotExist");
   }
 
   let data;
   try {
     data = JSON.parse(fs.readFileSync(getPath(INPUT_NAME), "utf8"));
-  } catch (e) { process.exit(1); }
+  } catch (e) {
+    console.log("ErrorParseDataObj");
+    throw new Error("ErrorParseDataObj");
+  }
 
   delete data.grammarAndCtoAddress;
 

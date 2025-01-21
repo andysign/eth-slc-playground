@@ -26,7 +26,7 @@ export async function getPackageJson(OUT) {
     fs.writeFileSync(`${OUT}`, JSON.stringify(pkgJson, null, 2));
   } catch (error) {
     console.log(`ErrorWritePackage: ${error}`);
-    process.exit(1);
+    throw new Error(`ErrorWritePackage: ${error}`);
   }
   return OUT;
 }
