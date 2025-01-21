@@ -26,7 +26,7 @@ export class ClientService {
     try {
       supply = await getSupply(factoryName, this.addressDealData);
     } catch (error) {
-      throw new InternalServerErrorException("InternalError");
+      throw new InternalServerErrorException(`ErrorGetDataIDs: ${error}`);
     }
     const arr = Array(1 * supply.toString())
       .fill()
@@ -39,7 +39,7 @@ export class ClientService {
     try {
       arrIds = await this.getDataTokenIds();
     } catch (error) {
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
     const htmlFileName = "sample.html";
@@ -48,14 +48,14 @@ export class ClientService {
       await getSlcByDataId(this.addressDealData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     let pathHtmlOut = "pathHtmlOut";
     try {
       pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
     } catch (error) {
       console.log(error);
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     return pathHtmlOut;
   }

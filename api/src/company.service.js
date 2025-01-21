@@ -16,7 +16,7 @@ const ZERO = `0x${"0".repeat(40)}`;
 
 @Injectable()
 export class CompanyService {
-  
+
   constructor() {
     this.cfg = new ConfigService();
 
@@ -30,7 +30,7 @@ export class CompanyService {
     const { docAddress, docTokenId, dataAddress } = par;
     const addressDocAndId = `${docAddress}/${docTokenId}`;
     const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
-    
+
     try {
       await linkData(addressDocAndId, pathData, pathDataOut);
     } catch (error) {
@@ -83,21 +83,21 @@ export class CompanyService {
     try {
       arrIds = await this.getDataTokenIds();
     } catch (error) {
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
     try {
       await getSlcByDataId(this.addressDealData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     let pathHtmlOut = "pathHtmlOut";
     try {
       pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
     } catch (error) {
       console.log(error);
-      throw new InternalServerErrorException(error);
+      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     return pathHtmlOut;
   }

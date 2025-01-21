@@ -18,16 +18,16 @@ export async function linkData(GRAMMAR_N_CTO_ADDR, INPUT_NAME, OUTPUT_NAME) {
   try {
     dataStr = fs.readFileSync(path.resolve(INPUT_NAME), "utf8");
   } catch (e) {
-    console.log("Error reading file:", e.message);
-    throw new Error("Error reading file:", e.message);
+    console.log("Error reading file: " + e);
+    throw new Error("Error reading file: " + e);
   }
 
   let data;
   try {
     data = JSON.parse(dataStr);
   } catch (e) {
-    console.log("Error parse data obj:", e.message);
-    throw new Error("Error parse data obj:", e.message);
+    console.log("Error parse data obj: " + e);
+    throw new Error("Error parse data obj: " + e);
   }
 
   data["grammarAndCtoAddress"] = GRAMMAR_N_CTO_ADDR;
@@ -36,7 +36,7 @@ export async function linkData(GRAMMAR_N_CTO_ADDR, INPUT_NAME, OUTPUT_NAME) {
 
     return OUTPUT_NAME;
   } catch (error) {
-    console.log("Error writing file:", error.message);
-    throw new Error("Error writing file:", error.message);
+    console.log("Error writing file: " + error);
+    throw new Error("Error writing file: " + error);
   }
 }

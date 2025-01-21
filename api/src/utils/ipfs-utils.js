@@ -24,8 +24,8 @@ export async function ipfsAdd(NAME) {
     json = await body.json();
     return json?.Hash || "";
   } catch (error) {
-    console.log("ipfsAddError:", error.message);
-    throw new Error("ipfsAddError:", error.message);
+    console.log("ipfsAddError:", JSON.stringify(error));
+    throw new Error("ipfsAddError: " + JSON.stringify(error));
   }
 }
 
@@ -41,8 +41,8 @@ export async function ipfsGet(CID, OUT) {
     output = Buffer.from(buffer);
     await fs.promises.writeFile(OUT, output);
     } catch (error) {
-    console.log("ipfsGetError:", error.message);
-    throw new Error("ipfsGetError:", error.message);
+      console.log("ipfsGetError:", JSON.stringify(error));
+      throw new Error("ipfsGetError: " + JSON.stringify(error));
   }
 
   return OUT;
@@ -57,8 +57,8 @@ export async function ipfsCp(CID, PATH) {
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log("ipfsCopyError:", error.message);
-    throw new Error("ipfsCopyError:", error.message);
+    console.log("ipfsCopyError:", JSON.stringify(error));
+    throw new Error("ipfsCopyError: " + JSON.stringify(error));
   }
 
   if (!res.ok) {
@@ -78,11 +78,14 @@ export async function ipfsPin(CID, ALIAS) {
   try {
     res = await fetch(url, { method: "POST" });
   } catch (error) {
-    console.log("ipfsPinError:", error.message);
-    throw new Error("ipfsPinError:", error.message);
+    console.log("ipfsPinError:", JSON.stringify(error));
+    throw new Error("ipfsPinError: " + JSON.stringify(error));
   }
 
-  if (!res.ok) process.exit(1);
+  if (!res.ok) {
+    console.log("ipfsPinError");
+    throw new Error("ipfsPinError");
+  }
 
   return CID;
 }
@@ -96,8 +99,8 @@ export async function ipfsAddCopyPin(PATH) {
     await ipfsCp(CID, `/${CID}`);
     await ipfsPin(CID, CID);
   } catch (error) {
-    console.log("ipfsAddCopyPinError:", error.message);
-    throw new Error("ipfsAddCopyPinError:", error.message);
+    console.log("ipfsAddCopyPinError:", JSON.stringify(error));
+    throw new Error("ipfsAddCopyPinError: " + JSON.stringify(error));
   }
 
   return CID;

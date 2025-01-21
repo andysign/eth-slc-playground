@@ -15,8 +15,8 @@ export async function getSupply(NAME, ADDRESS) {
   try {
     artifact = await import(`../assets/${NAME}.json`);
   } catch (error) {
-    console.error("Error reading contract artifact:", error.message);
-    throw new Error("Error reading contract artifact:", error.message);
+    console.error("Error reading contract artifact: " + error);
+    throw new Error("Error reading contract artifact: " + error);
   }
 
   const { abi, bytecode } = artifact;
@@ -28,15 +28,15 @@ export async function getSupply(NAME, ADDRESS) {
   try {
     itemStore = await itemStoreFactory.attach(ADDRESS);
   } catch (error) {
-    console.log("Error:", error);
-    throw new Error("Error:", error);
+    console.log("Error: " + error);
+    throw new Error("Error: " + error);
   }
 
   try {
     const totalSupply = await itemStore.totalSupply();
     return totalSupply;
   } catch (error) {
-    console.log(`Error ${NAME}:`, JSON.stringify(error));
-    throw new Error(`Error ${NAME}:`, JSON.stringify(error));
+    console.log(`Error ${NAME}: ` + JSON.stringify(error));
+    throw new Error(`Error ${NAME}: ` + JSON.stringify(error));
   }
 }
