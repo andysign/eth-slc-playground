@@ -22,11 +22,12 @@ export async function ipfsAdd(NAME) {
   try {
     body = await fetch(url, { method: "POST", body: form });
     json = await body.json();
-    return json?.Hash || "";
   } catch (error) {
     console.log("ipfsAddError:", JSON.stringify(error));
     throw new Error("ipfsAddError: " + JSON.stringify(error));
   }
+
+  return json?.Hash || "";
 }
 
 export async function ipfsGet(CID, OUT) {
