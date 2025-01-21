@@ -36,12 +36,11 @@ export async function ipfsGet(CID, OUT) {
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
   // NB using /cat rather than /get (which returns a tarball)
   
-  let body, buffer, output;
+  let body, buffer;
   try {
     body = await fetch(url, { method: "POST" });
     buffer = await body.arrayBuffer();
-    output = Buffer.from(buffer);
-    await fs.promises.writeFile(OUT, output);
+    await fs.promises.writeFile(OUT, Buffer.from(buffer));
   } catch (error) {
     console.log("ipfsGetError:", JSON.stringify(error));
     throw new Error("ipfsGetError: " + JSON.stringify(error));
