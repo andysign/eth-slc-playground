@@ -55,7 +55,7 @@ export async function getSupply(NAME, ADDRESS) {
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.attach(ADDRESS);
-    const totalSupply = await itemStore.totalSupply();
+    totalSupply = await itemStore.totalSupply();
   } catch (error) {
     console.log(`Error ${NAME}: `, JSON.stringify(error));
     throw new Error(`Error ${NAME}: ` + JSON.stringify(error));
