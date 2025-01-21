@@ -4,36 +4,21 @@
  * usageJS: import { getData } from "./get-data-by-id"; // ...
  */
 
-import { ethers } from "ethers";
 import * as path from "path";
 import * as fs from "fs";
 import * as crypto from "crypto";
+import { getTokenURI } from "./factory-utils";
 import { ipfsGet } from "./ipfs-utils";
 
 export async function getData(ADDRESS, ID, OUT) {
   if (!ADDRESS || ID == undefined || !OUT) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${process.env.NODE_PORT || 8545}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DealData";
-
-  let artifact = null;
+  
+  let tokenURI, cid;
   try {
-    artifact = await import(`../assets/${NAME}.json`);
-  } catch (error) {
-    console.error("Error reading contract artifact: " + error);
-    throw new Error("Error reading contract artifact: " + error);
-  }
-
-  const { abi, bytecode } = artifact;
-  const provider = new ethers.JsonRpcProvider(URL);
-  const signer = await provider.getSigner();
-  const Data = new ethers.ContractFactory(abi, bytecode, signer);
-
-  let data, tokenURI, cid;
-  try {
-    data = await Data.attach(ADDRESS);
-    tokenURI = await data.tokenURI(ID);
+    tokenURI = await getTokenURI(NAME, ADDRESS, ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("ErrorGetCid:", error);
