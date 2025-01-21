@@ -14,7 +14,7 @@ async function loadFactory(target) {
   try {
     artifact = await JSON.parse(fs.readFileSync(`./src/assets/${target}.json`,"utf8"));
   } catch (error) {
-    console.error(`Error reading contract artifact ${target}: ` + JSON.stringify(error));
+    console.error(`Error reading contract artifact ${target}: `, JSON.stringify(error));
     throw new Error(`Error reading contract artifact ${target}: ` + JSON.stringify(error));
   }
 
@@ -39,7 +39,7 @@ export async function deployFactory(NAME) {
     itemStore = await itemStoreFactory.deploy();
     await itemStore.waitForDeployment();
   } catch (error) {
-    console.log(`Error deploying ${NAME} factory: ` + JSON.stringify(error));
+    console.log(`Error deploying ${NAME} factory: `, JSON.stringify(error));
     throw new Error(`Error deploying ${NAME} factory: ` + JSON.stringify(error));
   }
 
@@ -51,13 +51,13 @@ export async function getSupply(NAME, ADDRESS) {
 
   const { abi, bytecode, signer } = await loadFactory(NAME);
 
-  let itemStore;
+  let itemStore, totalSupply;
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.attach(ADDRESS);
-    const totalSupply = await itemStore.totalSupply();
+    totalSupply = await itemStore.totalSupply();
   } catch (error) {
-    console.log(`Error ${NAME}: ` + JSON.stringify(error));
+    console.log(`Error ${NAME}: `, JSON.stringify(error));
     throw new Error(`Error ${NAME}: ` + JSON.stringify(error));
   }
 
@@ -69,19 +69,20 @@ export async function mintToken(NAME, ADDRESS, CID){
 
   const { abi, bytecode, signer } = await loadFactory(NAME);
 
-  let itemStore, tx, receipt;
+  let itemStore, tx, receipt, ID;
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.attach(ADDRESS);
     tx = await itemStore.safeMint(signer.address, CID);
     receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
+    ID = tokenId.toString();
   } catch (error) {
-    console.log(`Error minting ${NAME}: ` + JSON.stringify(error));
+    console.log(`Error minting ${NAME}: `, JSON.stringify(error));
     throw new Error(`Error minting ${NAME}: ` + JSON.stringify(error));
   }
 
-  return tokenId.toString();
+  return ID;
 }
 
 export async function getTokenURI(NAME, ADDRESS, ID){
@@ -95,7 +96,7 @@ export async function getTokenURI(NAME, ADDRESS, ID){
     itemStore = await itemStoreFactory.attach(ADDRESS);
     tokenURI = await itemStore.tokenURI(ID);
   } catch (error) {
-    console.error(`Error getting ${NAME} token URI` + JSON.stringify(error));
+    console.error(`Error getting ${NAME} token URI`, JSON.stringify(error));
     throw new Error(`Error getting ${NAME} token URI` + JSON.stringify(error));
   }
 
