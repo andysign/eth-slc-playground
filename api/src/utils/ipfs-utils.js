@@ -42,9 +42,9 @@ export async function ipfsGet(CID, OUT) {
     buffer = await body.arrayBuffer();
     output = Buffer.from(buffer);
     await fs.promises.writeFile(OUT, output);
-    } catch (error) {
-      console.log("ipfsGetError:", JSON.stringify(error));
-      throw new Error("ipfsGetError: " + JSON.stringify(error));
+  } catch (error) {
+    console.log("ipfsGetError:", JSON.stringify(error));
+    throw new Error("ipfsGetError: " + JSON.stringify(error));
   }
 
   return OUT;
