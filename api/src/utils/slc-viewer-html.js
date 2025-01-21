@@ -10,7 +10,7 @@ import * as Transform from "@accordproject/markdown-transform";
 import { Template, Clause } from "@accordproject/cicero-core";
 
 export async function viewerHtml(INPUT_PATH, OUTPUT_NAME) {
-  const getPath = (n) => n.includes("/") ? n : require("path").join(INPUT_PATH, "./text", n);
+  const getPath = (n) => n.includes("/") ? n : path.join(INPUT_PATH, "./text", n);
   const pathFull = getPath(OUTPUT_NAME);
 
   if (!INPUT_PATH || !OUTPUT_NAME) throw new Error(`InvalidArgs`);
