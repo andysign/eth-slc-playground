@@ -33,7 +33,8 @@ export async function ipfsGet(CID, OUT) {
   if (!CID || !OUT) throw new Error(`InvalidArgs`);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
-
+  // NB using /cat rather than /get (which returns a tarball)
+  
   let body, buffer, output;
   try {
     body = await fetch(url, { method: "POST" });
