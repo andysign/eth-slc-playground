@@ -14,8 +14,8 @@ async function loadFactory(target) {
   try {
     artifact = await JSON.parse(fs.readFileSync(`./src/assets/${target}.json`,"utf8"));
   } catch (error) {
-    console.error(`Error reading contract artifact ${target}:`, JSON.stringify(error));
-    throw new Error(`Error reading contract artifact ${target}:`, JSON.stringify(error));
+    console.error(`Error reading contract artifact ${target}:` + JSON.stringify(error));
+    throw new Error(`Error reading contract artifact ${target}:` + JSON.stringify(error));
   }
 
   const { abi, bytecode } = artifact;
@@ -39,8 +39,8 @@ export async function deployFactory(NAME) {
     itemStore = await itemStoreFactory.deploy();
     await itemStore.waitForDeployment();
   } catch (error) {
-    console.log(`Error deploying ${NAME} factory:`, JSON.stringify(error));
-    throw new Error(`Error deploying ${NAME} factory:`, JSON.stringify(error));
+    console.log(`Error deploying ${NAME} factory:` + JSON.stringify(error));
+    throw new Error(`Error deploying ${NAME} factory:` + JSON.stringify(error));
   }
 
   return itemStore.target;
@@ -57,8 +57,8 @@ export async function getSupply(NAME, ADDRESS) {
     itemStore = await itemStoreFactory.attach(ADDRESS);
     const totalSupply = await itemStore.totalSupply();
   } catch (error) {
-    console.log(`Error ${NAME}:`, JSON.stringify(error));
-    throw new Error(`Error ${NAME}:`, JSON.stringify(error));
+    console.log(`Error ${NAME}:` + JSON.stringify(error));
+    throw new Error(`Error ${NAME}:` + JSON.stringify(error));
   }
 
   return totalSupply;
@@ -77,8 +77,8 @@ export async function mintToken(NAME, ADDRESS, CID){
     receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
   } catch (error) {
-    console.log(`Error minting ${NAME}:`, JSON.stringify(error));
-    throw new Error(`Error minting ${NAME}:`, JSON.stringify(error));
+    console.log(`Error minting ${NAME}:` + JSON.stringify(error));
+    throw new Error(`Error minting ${NAME}:` + JSON.stringify(error));
   }
 
   return tokenId.toString();
@@ -95,8 +95,8 @@ export async function getTokenURI(NAME, ADDRESS, ID){
     itemStore = await itemStoreFactory.attach(ADDRESS);
     tokenURI = await itemStore.tokenURI(ID);
   } catch (error) {
-    console.error(`Error getting ${NAME} token URI`, JSON.stringify(error));
-    throw new Error(`Error getting ${NAME} token URI`, JSON.stringify(error));
+    console.error(`Error getting ${NAME} token URI` + JSON.stringify(error));
+    throw new Error(`Error getting ${NAME} token URI` + JSON.stringify(error));
   }
 
   return tokenURI;
