@@ -38,11 +38,12 @@ export async function deployFactory(NAME) {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.deploy();
     await itemStore.waitForDeployment();
-    return itemStore.target;
   } catch (error) {
-    console.error(`Error deploying ${NAME} NFT factory contract `, error.message);
-    throw new Error(`Error deploying ${NAME} NFT factory contract `, error.message);
+    console.log(`Error deploying ${NAME} factory:`, JSON.stringify(error));
+    throw new Error(`Error deploying ${NAME} factory:`, JSON.stringify(error));
   }
+
+  return itemStore.target;
 }
 
 export async function getSupply(NAME, ADDRESS) {
@@ -55,11 +56,12 @@ export async function getSupply(NAME, ADDRESS) {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.attach(ADDRESS);
     const totalSupply = await itemStore.totalSupply();
-    return totalSupply;
   } catch (error) {
     console.log(`Error ${NAME}:`, JSON.stringify(error));
     throw new Error(`Error ${NAME}:`, JSON.stringify(error));
   }
+
+  return totalSupply;
 }
 
 export async function mintToken(NAME, ADDRESS, CID){
@@ -74,11 +76,12 @@ export async function mintToken(NAME, ADDRESS, CID){
     tx = await itemStore.safeMint(signer.address, CID);
     receipt = await tx.wait();
     const { tokenId } = receipt.logs.find((l) => l.eventName == "Transfer").args;
-    return tokenId.toString();
   } catch (error) {
-    console.error("Error minting Data NFT:", error.message);
-    throw new Error("Error minting Data NFT:", error.message);
+    console.log(`Error minting ${NAME}:`, JSON.stringify(error));
+    throw new Error(`Error minting ${NAME}:`, JSON.stringify(error));
   }
+
+  return tokenId.toString();
 }
 
 export async function getTokenURI(NAME, ADDRESS, ID){
@@ -91,9 +94,10 @@ export async function getTokenURI(NAME, ADDRESS, ID){
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.attach(ADDRESS);
     tokenURI = await itemStore.tokenURI(ID);
-    return tokenURI;
   } catch (error) {
-    console.error(`Error minting ${NAME} token`, error.message);
-    throw new Error(`Error minting ${NAME} token`, error.message);
+    console.error(`Error getting ${NAME} token URI`, JSON.stringify(error));
+    throw new Error(`Error getting ${NAME} token URI`, JSON.stringify(error));
   }
+
+  return tokenURI;
 }
