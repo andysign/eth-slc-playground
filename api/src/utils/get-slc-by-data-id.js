@@ -26,7 +26,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     await getData(ADDRESS, ID, dataAddressedPath);
   } catch (error) {
     console.log(`Error executing getData.`);
-    process.exit(1);
+    throw new Error(`Error executing getData.`);
   }
 
   dataPath = `${dropEndSlash(OUT_FOLDER_PATH)}/data.json`;
@@ -34,7 +34,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     await linkRemover(dataAddressedPath, dataPath);
   } catch (error) {
     console.log(`Error executing linkRemover.`);
-    process.exit(1);
+    throw new Error(`Error executing linkRemover.`);
   }
 
   link = "";
@@ -42,7 +42,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     link = await JSON.parse(fs.readFileSync(dataAddressedPath))?.grammarAndCtoAddress;
   } catch (error) {
     console.log(`Error reading data-addressed.json.`);
-    process.exit(1);
+    throw new Error(`Error reading data-addressed.json.`);
   }
 
   grammarPath = `${dropEndSlash(OUT_FOLDER_PATH)}/text/grammar.tem.md`;
@@ -52,7 +52,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     await getDocuments(addr, id, grammarPath, ctoPath);
   } catch (error) {
     console.log(`Error executing getDocuments.`);
-    process.exit(1);
+    throw new Error(`Error executing getDocuments.`);
   }
 
   ctoContractFile = `@models.accordproject.org.accordproject.contract.cto`;
@@ -67,7 +67,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     await createDeps(ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath);
   } catch (error) {
     console.log(`Error executing getDocuments.`);
-    process.exit(1);
+    throw new Error(`Error executing getDocuments.`);
   }
 
   packageJsonPath = `${dropEndSlash(OUT_FOLDER_PATH)}/package.json`;
@@ -75,7 +75,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     await getPackageJson(packageJsonPath);
   } catch (error) {
     console.log(`Error executing getPackageJson.`);
-    process.exit(1);
+    throw new Error(`Error executing getPackageJson.`);
   }
 
   return OUT_FOLDER_PATH;

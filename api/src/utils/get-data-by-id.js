@@ -22,7 +22,7 @@ export async function getData(ADDRESS, ID, OUT) {
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("ErrorGetCid:", error);
-    process.exit(1);
+    throw new Error("ErrorGetCid: " + error);
   }
 
   let metaRaw = null, meta = null, file_url = null;
@@ -33,13 +33,13 @@ export async function getData(ADDRESS, ID, OUT) {
     file_url = meta?.file_url;
     if (!file_url) {
       console.log("NoMetaFileUrl");
-      process.exit(1)
+      throw new Error("NoMetaFileUrl");
     }
     cid = file_url;
     await fs.promises.unlink(PATH_TMP, { force: true });
   } catch (error) {
     console.log("ErrorIpfsGetMeta:", JSON.stringify(error));
-    process.exit(1);
+    throw new Error("ErrorIpfsGetMeta:", JSON.stringify(error));
   }
 
   try {
@@ -48,7 +48,7 @@ export async function getData(ADDRESS, ID, OUT) {
     metaRaw = await fs.promises.readFile(path.resolve(OUT), "utf8");
   } catch (error) {
     console.log("ErrorIpfsGetData:", JSON.stringify(error));
-    process.exit(1);
+    throw new Error("ErrorIpfsGetData:", JSON.stringify(error));
   }
 
   return OUT;

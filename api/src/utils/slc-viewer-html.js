@@ -25,7 +25,7 @@ export async function viewerHtml(INPUT_PATH, OUTPUT_NAME) {
   for await (const f of l) {
     if ((await fs.promises.access(path.join(INPUT_PATH, f)) !== undefined)) {
       console.error(`File not found: ${f}`);
-      process.exit(1);
+      throw new Error(`File not found: ${f}`);
     }
   }
 
@@ -41,7 +41,7 @@ export async function viewerHtml(INPUT_PATH, OUTPUT_NAME) {
     await fs.promises.writeFile(pathFull, html);
   } catch (error) {
     console.error(error);
-    process.exit(1);
+    throw new Error(`ErrWritingFile: ${error}`);
   }
 
   return pathFull;

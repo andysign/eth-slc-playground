@@ -22,7 +22,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("ErrorCid:", error);
-    process.exit(1);
+    throw new Error("ErrorCid: " + error);
   }
 
   let pathMeta = null;
@@ -30,7 +30,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
     pathMeta = await ipfsGet(cid, PATH_TMP);
   } catch (error) {
     console.log("ErrorIpfsGetMetadata:", JSON.stringify(error));
-    process.exit(1);
+    throw new Error("ErrorIpfsGetMetadata: " + JSON.stringify(error));
   }
 
   let metaRaw = null, meta = null;
@@ -40,13 +40,16 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
     await fs.promises.unlink(path.resolve(pathMeta), { force: true });
   } catch (error) {
     console.log("ErrorRead:", JSON.stringify(error));
-    process.exit(1);
+    throw new Error("ErrorRead: " + JSON.stringify(error));
   }
 
   const grammar_tem_md = meta?.custom_fields?.grammar_tem_md;
   const model_cto = meta?.custom_fields?.model_cto;
 
-  if (!grammar_tem_md || !model_cto) process.exit(1);
+  if (!grammar_tem_md || !model_cto) {
+    console.log("ErrGrammarOrCtoNotFound");
+    throw new Error("ErrGrammarOrCtoNotFound");
+  }
 
   let pathGrammar, pathCto;
   try {
@@ -58,7 +61,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
     pathCto  = await ipfsGet(cid, OUT_CTO);
   } catch (error) {
     console.log("ErrorIpfsGetDoc:", JSON.stringify(error));
-    process.exit(1);
+    throw new Error("ErrorIpfsGetDoc:" + JSON.stringify(error));
   }
 
   return [pathGrammar, pathCto];
