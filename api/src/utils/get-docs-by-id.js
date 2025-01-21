@@ -4,36 +4,21 @@
  * usageJS: import { getDocuments } from "./get-docs-by-id"; // ...
  */
 
-import { ethers } from "ethers";
 import * as fs from "fs";
 import * as path from "path";
 import * as crypto from "crypto";
 import { ipfsGet } from "./ipfs-utils";
+import { getTokenURI } from "./factory-utils";
 
 export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   if (!ADDRESS || ID == undefined || !OUT_GRAMMAR || !OUT_CTO) throw new Error(`InvalidArgs`);
 
-  const URL = `http://localhost:${process.env.NODE_PORT || 8545}`;
   const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
   const NAME = "DocumentStore";
 
-  let artifact = null;
+  let tokenURI, cid;
   try {
-    artifact = await import(`../assets/${NAME}.json`);
-  } catch (error) {
-    console.error("Error reading contract artifact:", error.message);
-    throw new Error("Error reading contract artifact: " + error.message);
-  }
-
-  const { abi, bytecode } = artifact;
-  const provider = new ethers.JsonRpcProvider(URL);
-  const signer = await provider.getSigner();
-  const DocumentStore = new ethers.ContractFactory(abi, bytecode, signer);
-
-  let documentStore, tokenURI, cid;
-  try {
-    documentStore = await DocumentStore.attach(ADDRESS);
-    tokenURI = await documentStore.tokenURI(ID);
+    tokenURI = await getTokenURI(NAME, ADDRESS, ID);
     cid = tokenURI.replace("ipfs://", "");
   } catch (error) {
     console.log("ErrorCid:", error);

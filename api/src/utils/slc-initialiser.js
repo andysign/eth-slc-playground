@@ -4,7 +4,7 @@
  * usageJS: import { dataAndDocsInitialiser } from "./slc-initialiser"; // ...
  */
 
-import { deployFactory } from './deploy-factory';
+import { deployFactory } from './factory-utils';
 import { mintDocStore } from './docstore-mint';
 
 export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO) {
