@@ -51,7 +51,7 @@ export async function getSupply(NAME, ADDRESS) {
 
   const { abi, bytecode, signer } = await loadFactory(NAME);
 
-  let itemStore;
+  let itemStore, totalSupply;
   try {
     const itemStoreFactory = new ethers.ContractFactory(abi, bytecode, signer);
     itemStore = await itemStoreFactory.attach(ADDRESS);
