@@ -4,11 +4,8 @@
  * usageJS: import { getData } from "./get-data-by-id"; // ...
  */
 
-import * as path from "path";
-import * as fs from "fs";
-import * as crypto from "crypto";
-import { getTokenURI } from "./factory-utils";
 import { ipfsGet } from "./ipfs-utils";
+import { getTokenURI } from "./factory-utils";
 
 export async function getData(ADDRESS, ID) {
   if (!ADDRESS || ID == undefined) throw new Error(`InvalidArgs`);
