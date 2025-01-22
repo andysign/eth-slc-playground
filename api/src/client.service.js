@@ -35,31 +35,33 @@ export class ClientService {
   }
 
   async getDataHtmlById(id) {
+
     let arrIds;
     try {
       arrIds = await this.getDataTokenIds();
     } catch (error) {
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
-
-    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
-    const htmlFileName = "sample.html";
+    
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
+    
+    let slcOutPath;
     try {
-      await getSlcByDataId(this.addressDealData, id, pathSlcOut);
-    } catch (error) {
-      console.log(error);
-      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
-    }
-
-    let pathHtmlOut = "pathHtmlOut";
-    try {
-      pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
+      slcOutPath = await getSlcByDataId(this.addressDealData, id);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     
+    const htmlFileName = "sample.html";
+    let pathHtmlOut;
+    try {
+      pathHtmlOut = await viewerHtml(slcOutPath, htmlFileName);
+    } catch (error) {
+      console.log(error);
+      throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
+    }
+
     return pathHtmlOut;
   }
 }
