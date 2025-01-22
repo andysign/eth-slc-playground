@@ -13,7 +13,6 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
   if (!ADDRESS || !PATH_GRAMMAR || !PATH_CTO) throw new Error(`InvalidArgs`);
 
   const NAME = "DocumentStore";
-  const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   const metadata = {
     custom_fields: { grammar_tem_md: null, model_cto: null },
@@ -34,7 +33,6 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
 
   const tmp = JSON.stringify(metadata, "", "  ");
   cid = await ipfsAddCopyPin(tmp);
-  // fs.unlinkSync(PATH_TMP);
 
   const token = await mintToken(NAME, ADDRESS, cid);
 

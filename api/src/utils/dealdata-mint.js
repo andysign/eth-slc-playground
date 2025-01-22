@@ -14,7 +14,6 @@ export async function mintDealData(ADDRESS, DATA) {
   if (!ADDRESS || !DATA) throw new Error(`InvalidArgs`);
 
   const NAME = "DealData";
-  // const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   let cid = null;
   cid = await ipfsAddCopyPin(DATA);

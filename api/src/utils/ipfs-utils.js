@@ -7,8 +7,6 @@
  *
  */
 
-import * as fs from "fs";
-
 export async function ipfsAdd(DATA) {
   if (!DATA) throw new Error(`InvalidArgs`);
 
@@ -49,6 +47,7 @@ export async function ipfsGet(CID) {
   return buffer.toString();
 }
 
+// ToDo: Remove PATH
 export async function ipfsCp(CID, PATH) {
   if (!CID || !PATH) throw new Error(`InvalidArgs`);
 
