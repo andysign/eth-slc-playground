@@ -29,7 +29,6 @@ export class CompanyService {
     const pathData = file?.path;
     const { docAddress, docTokenId, dataAddress } = par;
     const addressDocAndId = `${docAddress}/${docTokenId}`;
-    // const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
 
     let linkedData, r;
     try {
