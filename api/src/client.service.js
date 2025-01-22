@@ -41,6 +41,7 @@ export class ClientService {
     } catch (error) {
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
+
     const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
     const htmlFileName = "sample.html";
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
@@ -50,6 +51,7 @@ export class ClientService {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
+
     let pathHtmlOut = "pathHtmlOut";
     try {
       pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
@@ -57,6 +59,7 @@ export class ClientService {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
+    
     return pathHtmlOut;
   }
 }
