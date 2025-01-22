@@ -7,7 +7,6 @@
 import * as fs from "fs";
 import * as path from "path";
 import { getData } from "./get-data-by-id";
-import { linkRemover } from "./binding-utils";
 import { getDocuments } from "./get-docs-by-id";
 import { getPackageJson } from './get-package-json';
 import { createDeps } from './get-cto-external-deps';
@@ -35,12 +34,16 @@ export async function getSlcByDataId(ADDRESS, ID) {
     throw new Error(`Error executing getData.`);
   }
 
-  let link;
+  let data, link, dataStr;
   try {
-    link = await linkRemover(dataWithAddress, dataPath);
+    data = JSON.parse(dataWithAddress);
+    link = data.grammarAndCtoAddress;
+    delete data.grammarAndCtoAddress;
+    dataStr = `${JSON.stringify(data, null, "  ")}\n`;
+    fs.writeFileSync(dataPath, dataStr);
   } catch (error) {
-    console.log(`Error executing linkRemover.`);
-    throw new Error(`Error executing linkRemover.`);
+    console.log(`Error executing unlinkData.`);
+    throw new Error(`Error executing unlinkData.`);
   }
 
   let grammar, model;

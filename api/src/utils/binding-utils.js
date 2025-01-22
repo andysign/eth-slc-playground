@@ -20,36 +20,13 @@ export async function linkData(GRAMMAR_N_CTO_ADDR, DATA_FILE) {
       const dataStr = fs.readFileSync(path.resolve(DATA_FILE), "utf8");
       data = JSON.parse(dataStr);
     }
-  } catch (error) {
-
-}
+  } catch (error) { 
+    console.log("ErrorLoadingDataFile:", JSON.stringify(error));
+    throw new Error("ErrorLoadingDataFile:", JSON.stringify(error));
+  }
 
   data["grammarAndCtoAddress"] = GRAMMAR_N_CTO_ADDR;
   const output = `${JSON.stringify(data, "", "  ")}\n`;
 
   return output;
-}
-
-export async function unlinkData(INPUT, SLC_FOLDER_PATH) {
-  const getPath = (n) => {
-    return n.indexOf("/") > -1 ? n : path.join(process.cwd(), "template/", n);
-  }
-
-  if (!INPUT || !SLC_FOLDER_PATH) throw new Error(`InvalidArgs`);
-
-  let data, cid;
-  try {
-    data = JSON.parse(INPUT);
-    cid = data.grammarAndCtoAddress;
-    delete data.grammarAndCtoAddress;
-  } catch (e) {
-    console.log("ErrorParseDataObj");
-    throw new Error("ErrorParseDataObj");
-  }
-
-  const dataStr = `${JSON.stringify(data, null, "  ")}\n`;
-  
-  fs.writeFileSync(getPath(SLC_FOLDER_PATH), dataStr);
-
-  return cid;
 }
