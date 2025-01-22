@@ -444,7 +444,7 @@ export async function createDeps(pathSlcOut) {
     fs.writeFileSync(ctoTimePath, TIME);
   } catch (error) {
     console.log("ErrorCreatingDeps:", JSON.stringify(error));
-    throw new Error("ErrorCreatingDeps: " + JSON.stringify(error);
+    throw new Error("ErrorCreatingDeps: " + JSON.stringify(error));
   }
 
   return pathSlcOut;
