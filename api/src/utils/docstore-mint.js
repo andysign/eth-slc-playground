@@ -22,11 +22,11 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
 
   let cid = null;
 
-  const grammar = await fs.readFileSync(PATH_GRAMMAR, "utf8");
+  const grammar = fs.readFileSync(PATH_GRAMMAR, "utf8");
   cid = await ipfsAddCopyPin(grammar);
   metadata.custom_fields.grammar_tem_md = cid;
 
-  const cto = await fs.readFileSync(PATH_CTO, "utf8");
+  const cto = fs.readFileSync(PATH_CTO, "utf8");
   cid = await ipfsAddCopyPin(cto);
   metadata.custom_fields.model_cto = cid;
 
