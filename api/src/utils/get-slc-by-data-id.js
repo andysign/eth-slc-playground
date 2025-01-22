@@ -30,8 +30,8 @@ export async function getSlcByDataId(ADDRESS, ID) {
   try {
     dataWithAddress = await getData(ADDRESS, ID);
   } catch (error) {
-    console.log(`Error executing getData.`);
-    throw new Error(`Error executing getData.`);
+    console.log("Error executing getData:", JSON.stringify(error));
+    throw new Error("Error executing getData: " + JSON.stringify(error));
   }
 
   let data, link, dataStr;
@@ -42,8 +42,8 @@ export async function getSlcByDataId(ADDRESS, ID) {
     dataStr = `${JSON.stringify(data, null, "  ")}\n`;
     fs.writeFileSync(dataPath, dataStr);
   } catch (error) {
-    console.log(`Error executing unlinkData.`);
-    throw new Error(`Error executing unlinkData.`);
+    console.log("Error executing unlinkData:", JSON.stringify(error));
+    throw new Error("Error executing unlinkData: " + JSON.stringify(error));
   }
 
   let grammar, model;
@@ -53,22 +53,22 @@ export async function getSlcByDataId(ADDRESS, ID) {
     fs.writeFileSync(grammarPath, grammar);
     fs.writeFileSync(modelPath, model);
   } catch (error) {
-    console.log(`Error executing getDocuments.`);
-    throw new Error(`Error executing getDocuments.`);
+    console.log("Error executing getDocuments:", JSON.stringify(error));
+    throw new Error("Error executing getDocuments: " + JSON.stringify(error));
   }
 
   try {
     await createDeps(pathSlcOut);
   } catch (error) {
-    console.log(`Error executing getDocuments.`);
-    throw new Error(`Error executing getDocuments.`);
+    console.log("Error executing getDocuments:", JSON.stringify(error));
+    throw new Error("Error executing getDocuments: " + JSON.stringify(error));
   }
 
   try {
     await getPackageJson(pathSlcOut);
   } catch (error) {
-    console.log(`Error executing getPackageJson.`);
-    throw new Error(`Error executing getPackageJson.`);
+    console.log("Error executing getPackageJson:", JSON.stringify(error));
+    throw new Error("Error executing getPackageJson: " + JSON.stringify(error));
   }
 
   return pathSlcOut;
