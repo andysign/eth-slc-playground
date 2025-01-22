@@ -8,10 +8,12 @@ import { deployFactory } from './factory-utils';
 import { mintDocStore } from './docstore-mint';
 
 export async function dataAndDocsInitialiser(PATH_GRAMMAR, PATH_CTO) {
-  let addressDocStore, addressDealData, id;
+  if (!PATH_GRAMMAR || !PATH_CTO) throw new Error(`InvalidArgs`);
+
   const docStoreFactoryName = "DocumentStore";
   const dealDataFactoryName = "DealData";
 
+  let addressDocStore, addressDealData, id;
   try {
     addressDocStore = await deployFactory(docStoreFactoryName);
     addressDealData = await deployFactory(dealDataFactoryName);
