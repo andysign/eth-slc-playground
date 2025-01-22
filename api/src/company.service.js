@@ -18,7 +18,6 @@ export class CompanyService {
 
   constructor() {
     this.cfg = new ConfigService();
-
     this.addressDocumentStore = this.cfg.get("ADDRESS_DOCUMENT_STORE", ZERO);
     this.addressDealData = this.cfg.get("ADDRESS_DEAL_DATA", ZERO);
   }
@@ -52,6 +51,7 @@ export class CompanyService {
     const arr = Array(1 * supply.toString())
       .fill()
       .map((_, i) => i);
+
     return arr;
   }
 
@@ -67,6 +67,7 @@ export class CompanyService {
     const arr = Array(1 * supply.toString())
       .fill()
       .map((_, i) => i);
+
     return arr;
   }
 
