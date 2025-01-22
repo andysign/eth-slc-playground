@@ -425,17 +425,27 @@ concept Period {
 
 import * as fs from "fs";
 
-export async function createDeps(OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME) {
-  if (!OUT_CONTRACT || !OUT_RUNTIME || !OUT_MONEY || !OUT_TIME) throw new Error(`InvalidArgs`);
+export async function createDeps(pathSlcOut) {
+  if (!pathSlcOut) throw new Error(`InvalidArgs`);
+
+  const ctoContractFile = `@models.accordproject.org.accordproject.contract.cto`;
+  const ctoRuntimeFile = `@models.accordproject.org.accordproject.runtime.cto`;
+  const ctoMoneyFile = `@models.accordproject.org.money@0.2.0.cto`;
+  const ctoTimeFile = `@models.accordproject.org.time@0.2.0.cto`;
+  const ctoContractPath = `${pathSlcOut}/model/${ctoContractFile}`;
+  const ctoRuntimePath = `${pathSlcOut}/model/${ctoRuntimeFile}`;
+  const ctoMoneyPath = `${pathSlcOut}/model/${ctoMoneyFile}`;
+  const ctoTimePath = `${pathSlcOut}/model/${ctoTimeFile}`;
 
   try {
-    fs.writeFileSync(OUT_CONTRACT, CONTRACT);
-    fs.writeFileSync(OUT_RUNTIME, RUNTIME);
-    fs.writeFileSync(OUT_MONEY, MONEY);
-    fs.writeFileSync(OUT_TIME, TIME);
+    fs.writeFileSync(ctoContractPath, CONTRACT);
+    fs.writeFileSync(ctoRuntimePath, RUNTIME);
+    fs.writeFileSync(ctoMoneyPath, MONEY);
+    fs.writeFileSync(ctoTimePath, TIME);
   } catch (error) {
-    console.log(`Error: ${error}`);
-    throw new Error(`Error: ${error}`);
+    console.log("ErrorCreatingDeps:", JSON.stringify(error));
+    throw new Error("ErrorCreatingDeps: " + JSON.stringify(error);
   }
-  return [OUT_CONTRACT, OUT_RUNTIME, OUT_MONEY, OUT_TIME];
+
+  return pathSlcOut;
 }

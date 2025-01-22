@@ -12,17 +12,17 @@ import { getDocuments } from "./get-docs-by-id";
 import { getPackageJson } from './get-package-json';
 import { createDeps } from './get-cto-external-deps';
 
-export async function getSlcByDataId(ADDRESS, ID, SLC_FOLDER_PATH) {
-  if (!ADDRESS || ID == undefined || !SLC_FOLDER_PATH) throw new Error(`InvalidArgs`);
+export async function getSlcByDataId(ADDRESS, ID) {
+  if (!ADDRESS || ID == undefined) throw new Error(`InvalidArgs`);
 
-  const dropEndSlash = (p) => p.endsWith("/") ? p.slice(0, -1) : p;
+  const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}`;
+  
+  const dataPath = `${pathSlcOut}/data.json`;
+  const grammarPath = `${pathSlcOut}/text/grammar.tem.md`;
+  const modelPath = `${pathSlcOut}/model/model.cto`;
 
-  const dataPath = `${dropEndSlash(SLC_FOLDER_PATH)}/data.json`;
-  const grammarPath = `${dropEndSlash(SLC_FOLDER_PATH)}/text/grammar.tem.md`;
-  const modelPath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/model.cto`;
-
-  if (!fs.existsSync(SLC_FOLDER_PATH)) {
-    fs.mkdirSync(SLC_FOLDER_PATH, { recursive: true });
+  if (!fs.existsSync(pathSlcOut)) {
+    fs.mkdirSync(`${pathSlcOut}/`, { recursive: true });
     fs.mkdirSync(path.dirname(grammarPath), { recursive: true });
     fs.mkdirSync(path.dirname(modelPath), { recursive: true });
   }
@@ -54,28 +54,19 @@ export async function getSlcByDataId(ADDRESS, ID, SLC_FOLDER_PATH) {
     throw new Error(`Error executing getDocuments.`);
   }
 
-  const ctoContractFile = `@models.accordproject.org.accordproject.contract.cto`;
-  const ctoRuntimeFile = `@models.accordproject.org.accordproject.runtime.cto`;
-  const ctoMoneyFile = `@models.accordproject.org.money@0.2.0.cto`;
-  const ctoTimeFile = `@models.accordproject.org.time@0.2.0.cto`;
-  const ctoContractPath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoContractFile}`;
-  const ctoRuntimePath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoRuntimeFile}`;
-  const ctoMoneyPath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoMoneyFile}`;
-  const ctoTimePath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoTimeFile}`;
   try {
-    await createDeps(ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath);
+    await createDeps(pathSlcOut);
   } catch (error) {
     console.log(`Error executing getDocuments.`);
     throw new Error(`Error executing getDocuments.`);
   }
 
-  const packageJsonPath = `${dropEndSlash(SLC_FOLDER_PATH)}/package.json`;
   try {
-    await getPackageJson(packageJsonPath);
+    await getPackageJson(pathSlcOut);
   } catch (error) {
     console.log(`Error executing getPackageJson.`);
     throw new Error(`Error executing getPackageJson.`);
   }
 
-  return SLC_FOLDER_PATH;
+  return pathSlcOut;
 }

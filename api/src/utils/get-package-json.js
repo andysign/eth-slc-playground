@@ -6,8 +6,10 @@
 
 import * as fs from "fs";
 
-export async function getPackageJson(OUT) {
-  if (!OUT) throw new Error(`InvalidArgs`);
+export async function getPackageJson(SLC_PATH) {
+  if (!SLC_PATH) throw new Error(`InvalidArgs`);
+
+  const packageJsonPath = `${SLC_PATH}/package.json`;
 
   const pkgJson = {
     name: "wayleave",
@@ -22,11 +24,13 @@ export async function getPackageJson(OUT) {
     scripts: { test: `echo "Error: no test specified" && exit 1` },
     keywords: ["clause", "period", "acceptance", "notice", "rejecting"],
   };
+
   try {
-    fs.writeFileSync(`${OUT}`, JSON.stringify(pkgJson, null, 2));
+    fs.writeFileSync(packageJsonPath, JSON.stringify(pkgJson, null, 2));
   } catch (error) {
-    console.log(`ErrorWritePackage: ${error}`);
-    throw new Error(`ErrorWritePackage: ${error}`);
+    console.log("ErrorWritePackage:", JSON.stringify(error));
+    throw new Error("ErrorWritePackage: " + JSON.stringify(error));
   }
-  return OUT;
+
+  return SLC_PATH;
 }
