@@ -4,9 +4,6 @@
  * usageJS: import { mintDealData } from "./dealdata-mint"; // ...
  */
 
-
-import * as fs from "fs";
-import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
 import { mintToken } from "./factory-utils";
 
