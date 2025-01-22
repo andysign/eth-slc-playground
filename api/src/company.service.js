@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
-import * as crypto from "crypto";
 
 import { getSupply } from "./utils/factory-utils";
 
