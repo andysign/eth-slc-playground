@@ -12,10 +12,8 @@ import * as fs from "fs";
 export async function ipfsAdd(DATA) {
   if (!DATA) throw new Error(`InvalidArgs`);
 
-  // const file = await fs.openAsBlob(DATA, { type: "text/plain" });
   const blob = new Blob([DATA], { type : 'plain/text' });
   const form = new FormData();
-  // form.append("file", file);
   form.append("file", blob);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
@@ -32,23 +30,23 @@ export async function ipfsAdd(DATA) {
   return json?.Hash || "";
 }
 
-export async function ipfsGet(CID, OUT) {
-  if (!CID || !OUT) throw new Error(`InvalidArgs`);
+export async function ipfsGet(CID) {
+  if (!CID) throw new Error(`InvalidArgs`);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
   // NB using /cat rather than /get (which returns a tarball)
   
-  let body, buffer;
+  let body, arrayBuff, buffer;
   try {
     body = await fetch(url, { method: "POST" });
-    buffer = await body.arrayBuffer();
-    await fs.promises.writeFile(OUT, Buffer.from(buffer));
+    arrayBuff = await body.arrayBuffer();
+    buffer = Buffer.from(arrayBuff);
   } catch (error) {
     console.log("ipfsGetError:", JSON.stringify(error));
     throw new Error("ipfsGetError: " + JSON.stringify(error));
   }
 
-  return OUT;
+  return buffer.toString();
 }
 
 export async function ipfsCp(CID, PATH) {
