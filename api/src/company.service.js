@@ -29,19 +29,16 @@ export class CompanyService {
     const pathData = file?.path;
     const { docAddress, docTokenId, dataAddress } = par;
     const addressDocAndId = `${docAddress}/${docTokenId}`;
-    const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
+    // const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
 
+    let linkedData, r;
     try {
-      await linkData(addressDocAndId, pathData, pathDataOut);
+      linkedData = await linkData(addressDocAndId, pathData);
+      r = await mintDealData(dataAddress, linkedData);
     } catch (error) {
       throw new InternalServerErrorException(`ErrorPostData: ${error}`);
     }
-    let r;
-    try {
-      r = await mintDealData(dataAddress, pathDataOut);
-    } catch (error) {
-      throw new InternalServerErrorException(`ErrorPostData: ${error}`);
-    }
+
     return r;
   }
 

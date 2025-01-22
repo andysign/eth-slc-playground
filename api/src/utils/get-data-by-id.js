@@ -36,7 +36,7 @@ export async function getData(ADDRESS, ID, OUT) {
       throw new Error("NoMetaFileUrl");
     }
     cid = file_url;
-    await fs.promises.unlink(PATH_TMP, { force: true });
+    // await fs.promises.unlink(PATH_TMP, { force: true });
   } catch (error) {
     console.log("ErrorIpfsGetMeta:", JSON.stringify(error));
     throw new Error("ErrorIpfsGetMeta:", JSON.stringify(error));

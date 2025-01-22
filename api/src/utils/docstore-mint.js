@@ -24,15 +24,19 @@ export async function mintDocStore(ADDRESS, PATH_GRAMMAR, PATH_CTO) {
 
   let cid = null;
 
-  cid = await ipfsAddCopyPin(PATH_GRAMMAR);
+  const grammar = await fs.readFileSync(PATH_GRAMMAR, "utf8");
+  cid = await ipfsAddCopyPin(grammar);
   metadata.custom_fields.grammar_tem_md = cid;
 
-  cid = await ipfsAddCopyPin(PATH_CTO);
+  const cto = await fs.readFileSync(PATH_CTO, "utf8");
+  cid = await ipfsAddCopyPin(cto);
   metadata.custom_fields.model_cto = cid;
 
-  fs.writeFileSync(PATH_TMP, JSON.stringify(metadata, "", "  "));
-  cid = await ipfsAddCopyPin(PATH_TMP);
-  fs.unlinkSync(PATH_TMP);
+  const tmp = JSON.stringify(metadata, "", "  ");
+  cid = await ipfsAddCopyPin(tmp);
+  // fs.unlinkSync(PATH_TMP);
 
-  return await mintToken(NAME, ADDRESS, cid);
+  const token = await mintToken(NAME, ADDRESS, cid);
+
+  return token;
 }

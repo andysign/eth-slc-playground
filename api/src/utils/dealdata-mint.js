@@ -10,14 +10,14 @@ import * as crypto from "crypto";
 import { ipfsAddCopyPin } from "./ipfs-utils";
 import { mintToken } from "./factory-utils";
 
-export async function mintDealData(ADDRESS, PATH_DATA) {
-  if (!ADDRESS || !PATH_DATA) throw new Error(`InvalidArgs`);
+export async function mintDealData(ADDRESS, DATA) {
+  if (!ADDRESS || !DATA) throw new Error(`InvalidArgs`);
 
   const NAME = "DealData";
-  const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
+  // const PATH_TMP = `/tmp/meta-${crypto.randomUUID().substring(0, 13)}.json`;
 
   let cid = null;
-  cid = await ipfsAddCopyPin(PATH_DATA);
+  cid = await ipfsAddCopyPin(DATA);
 
   const metadata = {
     name: "Data",
@@ -25,9 +25,11 @@ export async function mintDealData(ADDRESS, PATH_DATA) {
     file_url: cid,
   }
 
-  fs.writeFileSync(PATH_TMP, JSON.stringify(metadata, "", "  "));
+  const data = JSON.stringify(metadata, "", "  ");
 
-  cid = await ipfsAddCopyPin(PATH_TMP);
+  cid = await ipfsAddCopyPin(data);
   
-  return await mintToken(NAME, ADDRESS, cid);
+  const token = await mintToken(NAME, ADDRESS, cid);
+  
+  return token;
 }

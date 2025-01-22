@@ -9,12 +9,14 @@
 
 import * as fs from "fs";
 
-export async function ipfsAdd(NAME) {
-  if (!NAME) throw new Error(`InvalidArgs`);
+export async function ipfsAdd(DATA) {
+  if (!DATA) throw new Error(`InvalidArgs`);
 
-  const file = await fs.openAsBlob(NAME, { type: "text/plain" });
+  // const file = await fs.openAsBlob(DATA, { type: "text/plain" });
+  const blob = new Blob([DATA], { type : 'plain/text' });
   const form = new FormData();
-  form.append("file", file);
+  // form.append("file", file);
+  form.append("file", blob);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 

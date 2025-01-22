@@ -37,7 +37,7 @@ export async function getDocuments(ADDRESS, ID, OUT_GRAMMAR, OUT_CTO) {
   try {
     metaRaw = fs.readFileSync(path.resolve(pathMeta), "utf8");
     meta = await JSON.parse(metaRaw);
-    await fs.promises.unlink(path.resolve(pathMeta), { force: true });
+    // await fs.promises.unlink(path.resolve(pathMeta), { force: true });
   } catch (error) {
     console.log("ErrorRead:", JSON.stringify(error));
     throw new Error("ErrorRead: " + JSON.stringify(error));
