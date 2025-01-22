@@ -7,32 +7,26 @@
 import * as fs from "fs";
 import * as path from "path";
 
-export async function linkRemover(INPUT_NAME, OUTPUT_NAME) {
+export async function linkRemover(INPUT, SLC_FOLDER_PATH) {
   const getPath = (n) => {
     return n.indexOf("/") > -1 ? n : path.join(process.cwd(), "template/", n);
   }
 
-  if (!INPUT_NAME || !OUTPUT_NAME) throw new Error(`InvalidArgs`);
+  if (!INPUT || !SLC_FOLDER_PATH) throw new Error(`InvalidArgs`);
 
-  if (!fs.existsSync(getPath(INPUT_NAME))) {
-    console.log(getPath(INPUT_NAME));
-    console.log("ERROR:InputFileDoesNotExist");
-    throw new Error("ERROR:InputFileDoesNotExist");
-  }
-
-  let data;
+  let data, cid;
   try {
-    data = JSON.parse(fs.readFileSync(getPath(INPUT_NAME), "utf8"));
+    data = JSON.parse(INPUT);
+    cid = data.grammarAndCtoAddress;
+    delete data.grammarAndCtoAddress;
   } catch (e) {
     console.log("ErrorParseDataObj");
     throw new Error("ErrorParseDataObj");
   }
 
-  delete data.grammarAndCtoAddress;
+  const dataStr = `${JSON.stringify(data, null, "  ")}\n`;
+  
+  fs.writeFileSync(getPath(SLC_FOLDER_PATH), dataStr);
 
-  const dataStr = JSON.stringify(data, null, "  ");
-
-  fs.writeFileSync(getPath(OUTPUT_NAME), dataStr + "\n");
-
-  return OUTPUT_NAME;
+  return cid;
 }

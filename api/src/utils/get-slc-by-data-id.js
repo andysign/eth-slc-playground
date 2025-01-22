@@ -5,64 +5,63 @@
  */
 
 import * as fs from "fs";
+import * as path from "path";
 import { getData } from "./get-data-by-id";
 import { linkRemover } from "./data-link-remover";
 import { getDocuments } from "./get-docs-by-id";
 import { getPackageJson } from './get-package-json';
 import { createDeps } from './get-cto-external-deps';
 
-export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
+export async function getSlcByDataId(ADDRESS, ID, SLC_FOLDER_PATH) {
+  if (!ADDRESS || ID == undefined || !SLC_FOLDER_PATH) throw new Error(`InvalidArgs`);
+
   const dropEndSlash = (p) => p.endsWith("/") ? p.slice(0, -1) : p;
 
-  if (!ADDRESS || ID == undefined || !OUT_FOLDER_PATH) throw new Error(`InvalidArgs`);
+  const dataPath = `${dropEndSlash(SLC_FOLDER_PATH)}/data.json`;
+  const grammarPath = `${dropEndSlash(SLC_FOLDER_PATH)}/text/grammar.tem.md`;
+  const modelPath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/model.cto`;
 
-  if (!fs.existsSync(OUT_FOLDER_PATH)) fs.mkdirSync(OUT_FOLDER_PATH, { recursive: true });
-
-  let dataAddressedPath, dataPath, grammarPath, ctoPath, link, packageJsonPath;
-  let ctoContractFile, ctoRuntimeFile, ctoMoneyFile, ctoTimeFile;
-  let ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath;
+  if (!fs.existsSync(SLC_FOLDER_PATH)) {
+    fs.mkdirSync(SLC_FOLDER_PATH, { recursive: true });
+    fs.mkdirSync(path.dirname(grammarPath), { recursive: true });
+    fs.mkdirSync(path.dirname(modelPath), { recursive: true });
+  }
+  
+  let dataWithAddress;
   try {
-    dataAddressedPath = `${dropEndSlash(OUT_FOLDER_PATH)}/data-addressed.json`;
-    await getData(ADDRESS, ID, dataAddressedPath);
+    dataWithAddress = await getData(ADDRESS, ID);
   } catch (error) {
     console.log(`Error executing getData.`);
     throw new Error(`Error executing getData.`);
   }
 
-  dataPath = `${dropEndSlash(OUT_FOLDER_PATH)}/data.json`;
+  let link;
   try {
-    await linkRemover(dataAddressedPath, dataPath);
+    link = await linkRemover(dataWithAddress, dataPath);
   } catch (error) {
     console.log(`Error executing linkRemover.`);
     throw new Error(`Error executing linkRemover.`);
   }
 
-  link = "";
-  try {
-    link = await JSON.parse(fs.readFileSync(dataAddressedPath))?.grammarAndCtoAddress;
-  } catch (error) {
-    console.log(`Error reading data-addressed.json.`);
-    throw new Error(`Error reading data-addressed.json.`);
-  }
-
-  grammarPath = `${dropEndSlash(OUT_FOLDER_PATH)}/text/grammar.tem.md`;
-  ctoPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/model.cto`;
+  let grammar, model;
   try {
     const [ addr, id ] = link.split("/");
-    await getDocuments(addr, id, grammarPath, ctoPath);
+    [ grammar, model ] = await getDocuments(addr, id);
+    fs.writeFileSync(grammarPath, grammar);
+    fs.writeFileSync(modelPath, model);
   } catch (error) {
     console.log(`Error executing getDocuments.`);
     throw new Error(`Error executing getDocuments.`);
   }
 
-  ctoContractFile = `@models.accordproject.org.accordproject.contract.cto`;
-  ctoRuntimeFile = `@models.accordproject.org.accordproject.runtime.cto`;
-  ctoMoneyFile = `@models.accordproject.org.money@0.2.0.cto`;
-  ctoTimeFile = `@models.accordproject.org.time@0.2.0.cto`;
-  ctoContractPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoContractFile}`;
-  ctoRuntimePath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoRuntimeFile}`;
-  ctoMoneyPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoMoneyFile}`;
-  ctoTimePath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoTimeFile}`;
+  const ctoContractFile = `@models.accordproject.org.accordproject.contract.cto`;
+  const ctoRuntimeFile = `@models.accordproject.org.accordproject.runtime.cto`;
+  const ctoMoneyFile = `@models.accordproject.org.money@0.2.0.cto`;
+  const ctoTimeFile = `@models.accordproject.org.time@0.2.0.cto`;
+  const ctoContractPath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoContractFile}`;
+  const ctoRuntimePath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoRuntimeFile}`;
+  const ctoMoneyPath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoMoneyFile}`;
+  const ctoTimePath = `${dropEndSlash(SLC_FOLDER_PATH)}/model/${ctoTimeFile}`;
   try {
     await createDeps(ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath);
   } catch (error) {
@@ -70,7 +69,7 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     throw new Error(`Error executing getDocuments.`);
   }
 
-  packageJsonPath = `${dropEndSlash(OUT_FOLDER_PATH)}/package.json`;
+  const packageJsonPath = `${dropEndSlash(SLC_FOLDER_PATH)}/package.json`;
   try {
     await getPackageJson(packageJsonPath);
   } catch (error) {
@@ -78,5 +77,5 @@ export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
     throw new Error(`Error executing getPackageJson.`);
   }
 
-  return OUT_FOLDER_PATH;
+  return SLC_FOLDER_PATH;
 }
