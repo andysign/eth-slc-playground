@@ -5,7 +5,7 @@ import { NotFoundException } from "@nestjs/common";
 
 import { getSupply } from "./utils/factory-utils";
 
-import { linkData } from "./utils/data-to-docs-linker";
+import { linkData } from "./utils/binding-utils";
 import { mintDealData } from "./utils/dealdata-mint";
 
 import { getSlcByDataId } from "./utils/get-slc-by-data-id";

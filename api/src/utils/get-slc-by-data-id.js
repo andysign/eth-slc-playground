@@ -7,7 +7,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { getData } from "./get-data-by-id";
-import { linkRemover } from "./data-link-remover";
+import { linkRemover } from "./binding-utils";
 import { getDocuments } from "./get-docs-by-id";
 import { getPackageJson } from './get-package-json';
 import { createDeps } from './get-cto-external-deps';

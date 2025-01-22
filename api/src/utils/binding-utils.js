@@ -1,7 +1,8 @@
 /**
- * Data to rest linker.
+ * Creates links between the data and the documents
+ * Remove links between the data and the documents
  *
- * usageJS: import { linkData } from "./data-to-docs-linker"; // ...
+ * usageJS: import { linkData, unlinkData } from "./binding-utils"; // ...
  */
 
 import * as fs from "fs";
@@ -35,4 +36,28 @@ export async function linkData(GRAMMAR_N_CTO_ADDR, DATA) {
   const output = `${JSON.stringify(data, "", "  ")}\n`;
 
   return output;
+}
+
+export async function unlinkData(INPUT, SLC_FOLDER_PATH) {
+  const getPath = (n) => {
+    return n.indexOf("/") > -1 ? n : path.join(process.cwd(), "template/", n);
+  }
+
+  if (!INPUT || !SLC_FOLDER_PATH) throw new Error(`InvalidArgs`);
+
+  let data, cid;
+  try {
+    data = JSON.parse(INPUT);
+    cid = data.grammarAndCtoAddress;
+    delete data.grammarAndCtoAddress;
+  } catch (e) {
+    console.log("ErrorParseDataObj");
+    throw new Error("ErrorParseDataObj");
+  }
+
+  const dataStr = `${JSON.stringify(data, null, "  ")}\n`;
+  
+  fs.writeFileSync(getPath(SLC_FOLDER_PATH), dataStr);
+
+  return cid;
 }
