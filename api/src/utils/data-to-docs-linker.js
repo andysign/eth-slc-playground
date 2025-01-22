@@ -2,7 +2,7 @@
  * Creates links between the data and the documents
  * Remove links between the data and the documents
  *
- * usageJS: import { linkData, unlinkData } from "./binding-utils"; // ...
+ * usageJS: import { linkData } from "./data-to-docs-linker"; // ...
  */
 
 import * as fs from "fs";
