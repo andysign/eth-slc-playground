@@ -8,16 +8,16 @@
 import * as fs from "fs";
 import * as path from "path";
 
-export async function linkData(GRAMMAR_N_CTO_ADDR, DATA) {
-  if (!GRAMMAR_N_CTO_ADDR || !DATA) throw new Error(`InvalidArgs`);
+export async function linkData(GRAMMAR_N_CTO_ADDR, DATA_FILE) {
+  if (!GRAMMAR_N_CTO_ADDR || !DATA_FILE) throw new Error(`InvalidArgs`);
 
   let data;
   try {
-    if (!fs.existsSync(path.resolve(DATA))) {
+    if (!fs.existsSync(path.resolve(DATA_FILE))) {
       console.log("ERROR:InputFileDoesNotExist");
       throw new Error("ERROR:InputFileDoesNotExist");
     } else {
-      const dataStr = fs.readFileSync(path.resolve(DATA), "utf8");
+      const dataStr = fs.readFileSync(path.resolve(DATA_FILE), "utf8");
       data = JSON.parse(dataStr);
     }
   } catch (error) {
