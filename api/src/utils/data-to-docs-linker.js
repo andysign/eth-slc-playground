@@ -34,5 +34,5 @@ export async function linkData(GRAMMAR_N_CTO_ADDR, DATA) {
 
   const output = `${JSON.stringify(data, "", "  ")}\n`;
 
-  return output; // Returns a string
+  return output;
 }
