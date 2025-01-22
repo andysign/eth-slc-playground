@@ -7,16 +7,14 @@
  *
  */
 
-import { default as FormData } from "form-data";
-import * as fetch from "node-fetch";
 import * as fs from "fs";
-import * as tar from "tar";
 
 export async function ipfsAdd(NAME) {
   if (!NAME) throw new Error(`InvalidArgs`);
 
+  const file = await fs.openAsBlob(NAME, { type: "text/plain" });
   const form = new FormData();
-  form.append("file", fs.createReadStream(NAME));
+  form.append("file", file);
 
   const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/add?cid-version=${process.env.CID_VERSION || 0}&pin=false`;
 
@@ -35,47 +33,14 @@ export async function ipfsAdd(NAME) {
 export async function ipfsGet(CID, OUT) {
   if (!CID || !OUT) throw new Error(`InvalidArgs`);
 
-  const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/get?arg=${CID}`;
-  const PATH_TAR_TMP = `/tmp/tar-${crypto.randomUUID().substring(0, 13)}`;
-
-  let response, bfr;
+  const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/cat?arg=${CID}`;
+  // NB using /cat rather than /get (which returns a tarball)
+  
+  let body, buffer;
   try {
-    response = await fetch(url, { method: "POST" });
-    bfr = await response.buffer();
-
-    await fs.promises.writeFile(PATH_TAR_TMP, bfr);
-
-    await tar.extract({
-      file: PATH_TAR_TMP,
-      cwd: "/tmp/",
-      onentry(entry) {
-        if (entry.path !== CID) entry.resume();
-      }
-    });
-
-    await fs.promises.rename("/tmp/" + CID, OUT);
-    await fs.promises.unlink(PATH_TAR_TMP, { force: true });
-
-    /*
-    console.log("OLD EXTRACT USING BUFFER");
-    response = await fetch(url, { method: "POST" });
-
-    bfr = await response.buffer();
-
-    await new Promise((res, rej) => {
-      tar.extract({
-        cwd: "/tmp/",
-        onentry(entry) {
-          if (entry.path === CID) entry.pipe(fs.createWriteStream(OUT));
-          if (entry.path !== CID) entry.resume();
-        },
-      }).on("finish", res).on("error", rej).end(bfr);
-    });
-    const accPathTmp = await fs.promises.access("/tmp/" + CID);
-    if (accPathTmp === undefined) await fs.promises.unlink("/tmp/" + CID);
-    if (fs.existsSync(CID)) fs.unlinkSync(CID);
-    */
-
+    body = await fetch(url, { method: "POST" });
+    buffer = await body.arrayBuffer();
+    await fs.promises.writeFile(OUT, Buffer.from(buffer));
   } catch (error) {
     console.log("ipfsGetError:", JSON.stringify(error));
     throw new Error("ipfsGetError: " + JSON.stringify(error));
