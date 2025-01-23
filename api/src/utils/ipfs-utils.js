@@ -47,10 +47,10 @@ export async function ipfsGet(CID) {
   return buffer.toString();
 }
 
-export async function ipfsCp(CID, PATH) {
-  if (!CID || !PATH) throw new Error(`InvalidArgs`);
+export async function ipfsCp(CID, ALIAS) {
+  if (!CID || !ALIAS) throw new Error(`InvalidArgs`);
 
-  const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/files/cp?arg=/ipfs/${CID}&arg=${PATH}`;
+  const url = `http://localhost:${process.env.IPFS_PORT || 5001}/api/v0/files/cp?arg=/ipfs/${CID}&arg=${ALIAS}`;
 
   let res;
   try {
@@ -61,11 +61,11 @@ export async function ipfsCp(CID, PATH) {
   }
 
   if (!res.ok) {
-    if ((await res.json()).Message.includes("already has entry")) return PATH;
+    if ((await res.json()).Message.includes("already has entry")) return ALIAS;
     throw new Error(await res.json());
   }
 
-  return PATH;
+  return ALIAS;
 }
 
 export async function ipfsPin(CID, ALIAS) {
