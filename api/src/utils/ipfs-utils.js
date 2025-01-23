@@ -47,7 +47,6 @@ export async function ipfsGet(CID) {
   return buffer.toString();
 }
 
-// ToDo: Remove PATH
 export async function ipfsCp(CID, PATH) {
   if (!CID || !PATH) throw new Error(`InvalidArgs`);
 
