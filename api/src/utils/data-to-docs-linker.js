@@ -19,7 +19,7 @@ export async function linkData(GRAMMAR_N_CTO_ADDR, DATA_FILE) {
       const dataStr = fs.readFileSync(path.resolve(DATA_FILE), "utf8");
       data = JSON.parse(dataStr);
     }
-  } catch (error) { 
+  } catch (error) {
     console.log("ErrorLoadingDataFile:", JSON.stringify(error));
     throw new Error("ErrorLoadingDataFile: " + JSON.stringify(error));
   }
