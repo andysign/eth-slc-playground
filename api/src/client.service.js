@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
-import * as crypto from "crypto";
 import { getSupply } from "./utils/factory-utils";
 import { getSlcByDataId } from "./utils/get-slc-by-data-id";
 import { viewerHtml } from "./utils/slc-viewer-html";
