@@ -25,15 +25,15 @@ export class CompanyService {
     const { docAddress, docTokenId, dataAddress } = par;
     const addressDocAndId = `${docAddress}/${docTokenId}`;
 
-    let linkedData, r;
+    let linkedData, res;
     try {
       linkedData = await linkData(addressDocAndId, pathData);
-      r = await mintDealData(dataAddress, linkedData);
+      res = await mintDealData(dataAddress, linkedData);
     } catch (error) {
       throw new InternalServerErrorException(`ErrorPostData: ${error}`);
     }
 
-    return r;
+    return res;
   }
 
   async getDocsTokenIds() {

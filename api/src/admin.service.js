@@ -46,13 +46,13 @@ export class AdminService {
     if (this.addressDocumentStore !== ZERO || this.addressDealData !== ZERO) {
       throw new BadRequestException("Partial init");
     }
-    let r = null;
+    let res = null;
     try {
-      r = await dataAndDocsInitialiser(pathGrammar, pathCto);
+      res = await dataAndDocsInitialiser(pathGrammar, pathCto);
     } catch (error) {
       throw new InternalServerErrorException(`ErrorInit: ${error}`);
     }
-    const [addressDocumentStore, addressDealData, docsTokenId] = r;
+    const [addressDocumentStore, addressDealData, docsTokenId] = res;
 
     const strToSave01 = `ADDRESS_DOCUMENT_STORE="${addressDocumentStore}"`;
     const strToSave02 = `ADDRESS_DEAL_DATA="${addressDealData}"`;
