@@ -21,7 +21,7 @@ export async function linkData(GRAMMAR_N_CTO_ADDR, DATA_FILE) {
     }
   } catch (error) { 
     console.log("ErrorLoadingDataFile:", JSON.stringify(error));
-    throw new Error("ErrorLoadingDataFile:", JSON.stringify(error));
+    throw new Error("ErrorLoadingDataFile: " + JSON.stringify(error));
   }
 
   data["grammarAndCtoAddress"] = GRAMMAR_N_CTO_ADDR;
