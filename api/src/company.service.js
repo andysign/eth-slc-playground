@@ -87,10 +87,9 @@ export class CompanyService {
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
     
-    const htmlFileName = "sample.html";
     let pathHtmlOut;
     try {
-      pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
+      pathHtmlOut = await viewerHtml(pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
