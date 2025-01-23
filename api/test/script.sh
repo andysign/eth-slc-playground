@@ -2,7 +2,7 @@ curl -X POST localhost:3000/api/v0/admin/reset-all -d '{}' && \
 echo && \
 sleep .001 && \
 curl -X POST localhost:3000/api/v0/admin/init -s -F 'files=@../template/text/grammar.tem.md' \
-  -F 'files=@../template/model/model.cto' -F 'params={}' > /tmp/o.json && \
+  -F 'files=@../template/model/model.cto' && \
 sleep .001 && \
 ADDR_DOCS=$( cat /tmp/o.json | jq -r .addressDocumentStore ) && \
 ADDR_DATA=$( cat /tmp/o.json | jq -r .addressDealData ) && \
