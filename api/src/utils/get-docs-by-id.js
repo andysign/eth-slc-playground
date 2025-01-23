@@ -12,19 +12,19 @@ export async function getDocuments(ADDRESS, ID) {
 
   const NAME = "DocumentStore";
 
-  let tokenURI, cid;
+  let metaDataURI, cid;
   try {
-    tokenURI = await getTokenURI(NAME, ADDRESS, ID);
-    cid = tokenURI.replace("ipfs://", "");
+    metaDataURI = await getTokenURI(NAME, ADDRESS, ID);
+    cid = metaDataURI.replace("ipfs://", "");
   } catch (error) {
     console.log("ErrorCid:", error);
     throw new Error("ErrorCid: " + error);
   }
 
-  let docsMetaAddress, json, grammarCID, modelCID;
+  let docsMetadata, json, grammarCID, modelCID;
   try {
-    docsMetaAddress = await ipfsGet(cid);
-    json = await JSON.parse(docsMetaAddress);
+    docsMetadata = await ipfsGet(cid);
+    json = await JSON.parse(docsMetadata);
     grammarCID = json?.custom_fields?.grammar_tem_md;
     modelCID = json?.custom_fields?.model_cto;
     if (!grammarCID || !modelCID) {
