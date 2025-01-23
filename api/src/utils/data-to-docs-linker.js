@@ -1,6 +1,5 @@
 /**
- * Creates links between the data and the documents
- * Remove links between the data and the documents
+ * Captures and removes the link between the data and the documents
  *
  * usageJS: import { linkData } from "./data-to-docs-linker"; // ...
  */
