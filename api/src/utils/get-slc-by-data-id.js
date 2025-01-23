@@ -11,17 +11,15 @@ import { getDocuments } from "./get-docs-by-id";
 import { getPackageJson } from './get-package-json';
 import { createDeps } from './get-cto-external-deps';
 
-export async function getSlcByDataId(ADDRESS, ID) {
-  if (!ADDRESS || ID == undefined) throw new Error(`InvalidArgs`);
-
-  const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}`;
+export async function getSlcByDataId(ADDRESS, ID, OUTPUT_PATH) {
+  if (!ADDRESS || ID == undefined || !OUTPUT_PATH) throw new Error(`InvalidArgs`);
   
-  const dataPath = `${pathSlcOut}/data.json`;
-  const grammarPath = `${pathSlcOut}/text/grammar.tem.md`;
-  const modelPath = `${pathSlcOut}/model/model.cto`;
+  const dataPath = `${OUTPUT_PATH}/data.json`;
+  const grammarPath = `${OUTPUT_PATH}/text/grammar.tem.md`;
+  const modelPath = `${OUTPUT_PATH}/model/model.cto`;
 
-  if (!fs.existsSync(pathSlcOut)) {
-    fs.mkdirSync(`${pathSlcOut}/`, { recursive: true });
+  if (!fs.existsSync(OUTPUT_PATH)) {
+    fs.mkdirSync(`${OUTPUT_PATH}/`, { recursive: true });
     fs.mkdirSync(path.dirname(grammarPath), { recursive: true });
     fs.mkdirSync(path.dirname(modelPath), { recursive: true });
   }
@@ -58,18 +56,18 @@ export async function getSlcByDataId(ADDRESS, ID) {
   }
 
   try {
-    await createDeps(pathSlcOut);
+    await createDeps(OUTPUT_PATH);
   } catch (error) {
     console.log("Error executing getDocuments:", JSON.stringify(error));
     throw new Error("Error executing getDocuments: " + JSON.stringify(error));
   }
 
   try {
-    await getPackageJson(pathSlcOut);
+    await getPackageJson(OUTPUT_PATH);
   } catch (error) {
     console.log("Error executing getPackageJson:", JSON.stringify(error));
     throw new Error("Error executing getPackageJson: " + JSON.stringify(error));
   }
 
-  return pathSlcOut;
+  return true;
 }

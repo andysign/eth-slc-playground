@@ -72,6 +72,7 @@ export class CompanyService {
   }
 
   async getDataHtmlById(id) {
+    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}`;
 
     let arrIds;
     try {
@@ -82,9 +83,8 @@ export class CompanyService {
     
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
     
-    let slcOutPath;
     try {
-      slcOutPath = await getSlcByDataId(this.addressDealData, id);
+      await getSlcByDataId(this.addressDealData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
@@ -93,7 +93,7 @@ export class CompanyService {
     const htmlFileName = "sample.html";
     let pathHtmlOut;
     try {
-      pathHtmlOut = await viewerHtml(slcOutPath, htmlFileName);
+      pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
