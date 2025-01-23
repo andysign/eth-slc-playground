@@ -13,7 +13,6 @@ export class ClientService {
 
   constructor() {
     this.cfg = new ConfigService();
-
     this.addressDocumentStore = this.cfg.get("ADDRESS_DOCUMENT_STORE", ZERO);
     this.addressDealData = this.cfg.get("ADDRESS_DEAL_DATA", ZERO);
   }
