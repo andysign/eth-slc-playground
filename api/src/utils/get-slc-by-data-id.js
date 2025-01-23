@@ -5,78 +5,69 @@
  */
 
 import * as fs from "fs";
+import * as path from "path";
 import { getData } from "./get-data-by-id";
-import { linkRemover } from "./data-link-remover";
 import { getDocuments } from "./get-docs-by-id";
 import { getPackageJson } from './get-package-json';
 import { createDeps } from './get-cto-external-deps';
 
-export async function getSlcByDataId(ADDRESS, ID, OUT_FOLDER_PATH) {
-  const dropEndSlash = (p) => p.endsWith("/") ? p.slice(0, -1) : p;
+export async function getSlcByDataId(ADDRESS, ID, OUTPUT_PATH) {
+  if (!ADDRESS || ID == undefined || !OUTPUT_PATH) throw new Error(`InvalidArgs`);
+  
+  const dataPath = `${OUTPUT_PATH}/data.json`;
+  const grammarPath = `${OUTPUT_PATH}/text/grammar.tem.md`;
+  const modelPath = `${OUTPUT_PATH}/model/model.cto`;
 
-  if (!ADDRESS || ID == undefined || !OUT_FOLDER_PATH) throw new Error(`InvalidArgs`);
-
-  if (!fs.existsSync(OUT_FOLDER_PATH)) fs.mkdirSync(OUT_FOLDER_PATH, { recursive: true });
-
-  let dataAddressedPath, dataPath, grammarPath, ctoPath, link, packageJsonPath;
-  let ctoContractFile, ctoRuntimeFile, ctoMoneyFile, ctoTimeFile;
-  let ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath;
+  if (!fs.existsSync(OUTPUT_PATH)) {
+    fs.mkdirSync(`${OUTPUT_PATH}/`, { recursive: true });
+    fs.mkdirSync(path.dirname(grammarPath), { recursive: true });
+    fs.mkdirSync(path.dirname(modelPath), { recursive: true });
+  }
+  
+  let dataWithAddress;
   try {
-    dataAddressedPath = `${dropEndSlash(OUT_FOLDER_PATH)}/data-addressed.json`;
-    await getData(ADDRESS, ID, dataAddressedPath);
+    dataWithAddress = await getData(ADDRESS, ID);
   } catch (error) {
-    console.log(`Error executing getData.`);
-    throw new Error(`Error executing getData.`);
+    console.log("Error executing getData:", JSON.stringify(error));
+    throw new Error("Error executing getData: " + JSON.stringify(error));
   }
 
-  dataPath = `${dropEndSlash(OUT_FOLDER_PATH)}/data.json`;
+  let dataProcessed, link, dealData;
   try {
-    await linkRemover(dataAddressedPath, dataPath);
+    dataProcessed = JSON.parse(dataWithAddress);
+    link = dataProcessed.grammarAndCtoAddress;
+    delete dataProcessed.grammarAndCtoAddress;
+    dealData = `${JSON.stringify(dataProcessed, null, "  ")}\n`;
+    fs.writeFileSync(dataPath, dealData);
   } catch (error) {
-    console.log(`Error executing linkRemover.`);
-    throw new Error(`Error executing linkRemover.`);
+    console.log("Error executing unlinkData:", JSON.stringify(error));
+    throw new Error("Error executing unlinkData: " + JSON.stringify(error));
   }
 
-  link = "";
-  try {
-    link = await JSON.parse(fs.readFileSync(dataAddressedPath))?.grammarAndCtoAddress;
-  } catch (error) {
-    console.log(`Error reading data-addressed.json.`);
-    throw new Error(`Error reading data-addressed.json.`);
-  }
-
-  grammarPath = `${dropEndSlash(OUT_FOLDER_PATH)}/text/grammar.tem.md`;
-  ctoPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/model.cto`;
+  let grammar, model;
   try {
     const [ addr, id ] = link.split("/");
-    await getDocuments(addr, id, grammarPath, ctoPath);
+    [ grammar, model ] = await getDocuments(addr, id);
+    fs.writeFileSync(grammarPath, grammar);
+    fs.writeFileSync(modelPath, model);
   } catch (error) {
-    console.log(`Error executing getDocuments.`);
-    throw new Error(`Error executing getDocuments.`);
+    console.log("Error executing getDocuments:", JSON.stringify(error));
+    throw new Error("Error executing getDocuments: " + JSON.stringify(error));
   }
 
-  ctoContractFile = `@models.accordproject.org.accordproject.contract.cto`;
-  ctoRuntimeFile = `@models.accordproject.org.accordproject.runtime.cto`;
-  ctoMoneyFile = `@models.accordproject.org.money@0.2.0.cto`;
-  ctoTimeFile = `@models.accordproject.org.time@0.2.0.cto`;
-  ctoContractPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoContractFile}`;
-  ctoRuntimePath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoRuntimeFile}`;
-  ctoMoneyPath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoMoneyFile}`;
-  ctoTimePath = `${dropEndSlash(OUT_FOLDER_PATH)}/model/${ctoTimeFile}`;
   try {
-    await createDeps(ctoContractPath, ctoRuntimePath, ctoMoneyPath, ctoTimePath);
+    await createDeps(OUTPUT_PATH);
   } catch (error) {
-    console.log(`Error executing getDocuments.`);
-    throw new Error(`Error executing getDocuments.`);
+    console.log("Error executing getDocuments:", JSON.stringify(error));
+    throw new Error("Error executing getDocuments: " + JSON.stringify(error));
   }
 
-  packageJsonPath = `${dropEndSlash(OUT_FOLDER_PATH)}/package.json`;
   try {
-    await getPackageJson(packageJsonPath);
+    await getPackageJson(OUTPUT_PATH);
   } catch (error) {
-    console.log(`Error executing getPackageJson.`);
-    throw new Error(`Error executing getPackageJson.`);
+    console.log("Error executing getPackageJson:", JSON.stringify(error));
+    throw new Error("Error executing getPackageJson: " + JSON.stringify(error));
   }
 
-  return OUT_FOLDER_PATH;
+  return true;
 }

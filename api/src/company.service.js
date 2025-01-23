@@ -2,13 +2,9 @@ import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
-import * as crypto from "crypto";
-
 import { getSupply } from "./utils/factory-utils";
-
 import { linkData } from "./utils/data-to-docs-linker";
 import { mintDealData } from "./utils/dealdata-mint";
-
 import { getSlcByDataId } from "./utils/get-slc-by-data-id";
 import { viewerHtml } from "./utils/slc-viewer-html";
 
@@ -19,7 +15,6 @@ export class CompanyService {
 
   constructor() {
     this.cfg = new ConfigService();
-
     this.addressDocumentStore = this.cfg.get("ADDRESS_DOCUMENT_STORE", ZERO);
     this.addressDealData = this.cfg.get("ADDRESS_DEAL_DATA", ZERO);
   }
@@ -29,20 +24,16 @@ export class CompanyService {
     const pathData = file?.path;
     const { docAddress, docTokenId, dataAddress } = par;
     const addressDocAndId = `${docAddress}/${docTokenId}`;
-    const pathDataOut = `/tmp/tmp-${crypto.randomUUID().substring(0, 13)}`;
 
+    let linkedData, res;
     try {
-      await linkData(addressDocAndId, pathData, pathDataOut);
+      linkedData = await linkData(addressDocAndId, pathData);
+      res = await mintDealData(dataAddress, linkedData);
     } catch (error) {
       throw new InternalServerErrorException(`ErrorPostData: ${error}`);
     }
-    let r;
-    try {
-      r = await mintDealData(dataAddress, pathDataOut);
-    } catch (error) {
-      throw new InternalServerErrorException(`ErrorPostData: ${error}`);
-    }
-    return r;
+
+    return res;
   }
 
   async getDocsTokenIds() {
@@ -57,6 +48,7 @@ export class CompanyService {
     const arr = Array(1 * supply.toString())
       .fill()
       .map((_, i) => i);
+
     return arr;
   }
 
@@ -72,12 +64,12 @@ export class CompanyService {
     const arr = Array(1 * supply.toString())
       .fill()
       .map((_, i) => i);
+
     return arr;
   }
 
   async getDataHtmlById(id) {
-    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
-    const htmlFileName = "sample.html";
+    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}`;
 
     let arrIds;
     try {
@@ -85,20 +77,24 @@ export class CompanyService {
     } catch (error) {
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
+    
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
+    
     try {
       await getSlcByDataId(this.addressDealData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
-    let pathHtmlOut = "pathHtmlOut";
+    
+    let pathHtmlOut;
     try {
-      pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
+      pathHtmlOut = await viewerHtml(pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
+
     return pathHtmlOut;
   }
 }

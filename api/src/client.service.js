@@ -2,7 +2,6 @@ import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { InternalServerErrorException } from "@nestjs/common";
 import { NotFoundException } from "@nestjs/common";
-import * as crypto from "crypto";
 import { getSupply } from "./utils/factory-utils";
 import { getSlcByDataId } from "./utils/get-slc-by-data-id";
 import { viewerHtml } from "./utils/slc-viewer-html";
@@ -14,7 +13,6 @@ export class ClientService {
 
   constructor() {
     this.cfg = new ConfigService();
-
     this.addressDocumentStore = this.cfg.get("ADDRESS_DOCUMENT_STORE", ZERO);
     this.addressDealData = this.cfg.get("ADDRESS_DEAL_DATA", ZERO);
   }
@@ -35,28 +33,32 @@ export class ClientService {
   }
 
   async getDataHtmlById(id) {
+    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}`;
+
     let arrIds;
     try {
       arrIds = await this.getDataTokenIds();
     } catch (error) {
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
-    const pathSlcOut = `/tmp/template-${crypto.randomUUID().substring(0, 13)}/`;
-    const htmlFileName = "sample.html";
+    
     if (arrIds.indexOf(parseInt(id)) === -1) throw new NotFoundException("404");
+    
     try {
       await getSlcByDataId(this.addressDealData, id, pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
-    let pathHtmlOut = "pathHtmlOut";
+    
+    let pathHtmlOut;
     try {
-      pathHtmlOut = await viewerHtml(pathSlcOut, htmlFileName);
+      pathHtmlOut = await viewerHtml(pathSlcOut);
     } catch (error) {
       console.log(error);
       throw new InternalServerErrorException(`ErrGetHtmlById: ${error}`);
     }
+
     return pathHtmlOut;
   }
 }

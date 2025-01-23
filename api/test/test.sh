@@ -1,3 +1,5 @@
+#!/bin/bash
+
 curl -X POST localhost:3000/api/v0/admin/reset-all -d '{}' && \
 echo && \
 sleep .001 && \
@@ -12,3 +14,4 @@ curl -X POST localhost:3000/api/v0/company/data -F 'file=@../template/data.json'
   -F 'params={"docAddress":"'${ADDR_DOCS}'","docTokenId":0,"dataAddress":"'${ADDR_DATA}'"}' && \
 curl -X GET localhost:3000/api/v0/client/data/0 && \
 echo
+rm /tmp/o.json

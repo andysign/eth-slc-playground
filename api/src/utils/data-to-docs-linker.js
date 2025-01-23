@@ -1,5 +1,5 @@
 /**
- * Data to rest linker.
+ * Captures and removes the link between the data and the documents
  *
  * usageJS: import { linkData } from "./data-to-docs-linker"; // ...
  */
@@ -7,36 +7,25 @@
 import * as fs from "fs";
 import * as path from "path";
 
-export async function linkData(GRAMMAR_N_CTO_ADDR, INPUT_NAME, OUTPUT_NAME) {
-  if (!GRAMMAR_N_CTO_ADDR || !INPUT_NAME || !OUTPUT_NAME) throw new Error(`InvalidArgs`);
-
-  if (!fs.existsSync(path.resolve(INPUT_NAME))) {
-    console.log("ERROR:InputFileDoesNotExist");
-    throw new Error("ERROR:InputFileDoesNotExist");
-  }
-  let dataStr;
-  try {
-    dataStr = fs.readFileSync(path.resolve(INPUT_NAME), "utf8");
-  } catch (e) {
-    console.log("Error reading file: " + e);
-    throw new Error("Error reading file: " + e);
-  }
+export async function linkData(GRAMMAR_N_CTO_ADDR, DATA_FILE) {
+  if (!GRAMMAR_N_CTO_ADDR || !DATA_FILE) throw new Error(`InvalidArgs`);
 
   let data;
   try {
-    data = JSON.parse(dataStr);
-  } catch (e) {
-    console.log("Error parse data obj: " + e);
-    throw new Error("Error parse data obj: " + e);
+    if (!fs.existsSync(path.resolve(DATA_FILE))) {
+      console.log("ERROR:InputFileDoesNotExist");
+      throw new Error("ERROR:InputFileDoesNotExist");
+    } else {
+      const dataStr = fs.readFileSync(path.resolve(DATA_FILE), "utf8");
+      data = JSON.parse(dataStr);
+    }
+  } catch (error) {
+    console.log("ErrorLoadingDataFile:", JSON.stringify(error));
+    throw new Error("ErrorLoadingDataFile: " + JSON.stringify(error));
   }
 
   data["grammarAndCtoAddress"] = GRAMMAR_N_CTO_ADDR;
-  try {
-    fs.writeFileSync(path.resolve(OUTPUT_NAME), `${JSON.stringify(data, "", "  ")}\n`);
+  const output = `${JSON.stringify(data, "", "  ")}\n`;
 
-    return OUTPUT_NAME;
-  } catch (error) {
-    console.log("Error writing file: " + error);
-    throw new Error("Error writing file: " + error);
-  }
+  return output;
 }
