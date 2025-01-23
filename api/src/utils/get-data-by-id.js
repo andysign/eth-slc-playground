@@ -21,10 +21,10 @@ export async function getData(ADDRESS, ID) {
     throw new Error("ErrorGetCid: " + error);
   }
 
-  let dataMetaAddress, json, dataCID;
+  let dealDataMetadata, json, dataCID;
   try {
-    dataMetaAddress = await ipfsGet(cid);
-    json = await JSON.parse(dataMetaAddress);
+    dealDataMetadata = await ipfsGet(cid);
+    json = await JSON.parse(dealDataMetadata);
     dataCID = json?.file_url;
     if (!dataCID) {
       console.log("NoMetaFileURL");
@@ -32,7 +32,7 @@ export async function getData(ADDRESS, ID) {
     }
   } catch (error) {
     console.log("ErrorIpfsGetMeta:", JSON.stringify(error));
-    throw new Error("ErrorIpfsGetMeta:", JSON.stringify(error));
+    throw new Error("ErrorIpfsGetMeta: " + JSON.stringify(error));
   }
 
   let dataWithAddress;
@@ -40,7 +40,7 @@ export async function getData(ADDRESS, ID) {
     dataWithAddress = await ipfsGet(dataCID);
   } catch (error) {
     console.log("ErrorIpfsGetData:", JSON.stringify(error));
-    throw new Error("ErrorIpfsGetData:", JSON.stringify(error));
+    throw new Error("ErrorIpfsGetData: " + JSON.stringify(error));
   }
 
   return dataWithAddress;
