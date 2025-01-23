@@ -32,13 +32,13 @@ export async function getSlcByDataId(ADDRESS, ID, OUTPUT_PATH) {
     throw new Error("Error executing getData: " + JSON.stringify(error));
   }
 
-  let data, link, dataStr;
+  let dataProcessed, link, dealData;
   try {
-    data = JSON.parse(dataWithAddress);
-    link = data.grammarAndCtoAddress;
-    delete data.grammarAndCtoAddress;
-    dataStr = `${JSON.stringify(data, null, "  ")}\n`;
-    fs.writeFileSync(dataPath, dataStr);
+    dataProcessed = JSON.parse(dataWithAddress);
+    link = dataProcessed.grammarAndCtoAddress;
+    delete dataProcessed.grammarAndCtoAddress;
+    dealData = `${JSON.stringify(dataProcessed, null, "  ")}\n`;
+    fs.writeFileSync(dataPath, dealData);
   } catch (error) {
     console.log("Error executing unlinkData:", JSON.stringify(error));
     throw new Error("Error executing unlinkData: " + JSON.stringify(error));
